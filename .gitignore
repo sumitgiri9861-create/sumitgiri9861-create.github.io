@@ -1,0 +1,6 @@
+.agents/
+.netlify/
+.taste-skill/
+source-media/
+node_modules/
+.DS_Store

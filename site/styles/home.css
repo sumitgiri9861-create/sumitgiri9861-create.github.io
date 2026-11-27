@@ -1,0 +1,157 @@
+#posters { --h: 1; }
+#posters .tile--portrait { --tile-ratio: 10 / 11; }
+#services { --h: 1; --hm: 2; }
+#services .frame--photo { --ratio: 72%; }
+#campaigns .panel { --p-h: 260px; }
+#contact .contact-art { --ratio: 74%; margin-top: var(--s-5); }
+#contact .field textarea { min-height: 152px; }
+
+.tile__media > picture,
+.frame > picture,
+.panel > picture,
+.mo-ph__pic > picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.tile__media > picture > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 600ms var(--ease);
+}
+
+.mo-ph__pic > picture > img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  a.tile:hover .tile__media > picture > img {
+    transform: scale(1.03);
+  }
+}
+
+:is(.frame, .panel) > picture {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+:is(.frame, .panel) > picture > img.frame__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+
+#services .rows li[data-peek-to] {
+  cursor: pointer;
+  position: relative;
+}
+
+#services .rows li[data-peek-to]::before {
+  content: "";
+  position: absolute;
+  left: calc(-1 * var(--s-3));
+  top: var(--s-4);
+  bottom: var(--s-4);
+  width: 2px;
+  background: var(--p-accent);
+  opacity: 0;
+  transition: opacity 180ms var(--ease);
+}
+
+#services .rows li[data-peek-to]:first-child::before {
+  top: 0;
+}
+
+#services .rows li[data-peek-to]:is(:hover, :focus-visible, .is-active)::before {
+  opacity: 1;
+}
+
+#services .rows li[data-peek-to]:focus-visible {
+  outline: 2px solid var(--p-accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes service-img-in {
+    from { opacity: 0.45; }
+    to { opacity: 1; }
+  }
+
+  #services .frame__img:not([hidden]) {
+    animation: service-img-in 260ms var(--ease);
+  }
+}
+
+.campaign-card {
+  cursor: pointer;
+}
+
+.campaign-card h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.campaign-card h3 a:hover,
+.campaign-card h3 a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.campaign-card .panel img {
+  transition: transform 600ms var(--ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .campaign-card:hover .panel img {
+    transform: scale(1.03);
+  }
+}
+
+.campaign-card:has(h3 a:focus-visible) {
+  outline: 2px solid var(--p-accent);
+  outline-offset: 4px;
+}
+
+#f-scope.is-prefilled {
+  outline: 2px solid var(--p-accent);
+  outline-offset: 2px;
+}
+
+.tool-note { margin-top: var(--s-3); }
+.about-tools { margin-top: var(--s-5); }
+.about-reel { margin-top: var(--s-5); }
+.spec-gap { margin-top: var(--s-5); }
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  #services { --h: 2; }
+  #services .frame--photo { --ratio: 75%; }
+}
+
+@media (max-width: 1023px) {
+  #posters .tile--portrait:last-child { --tile-ratio: 16 / 10; }
+}
+
+@media (max-width: 639px) {
+  #services .frame--photo { --ratio: 150%; }
+  #campaigns .panel { --p-h: 104px; }
+  #craft.is-live .mo-ph__stage { height: 420px; flex: 0 0 auto; }
+  #contact .contact-art { --ratio: 105%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile__media > picture > img,
+  .campaign-card .panel img,
+  #services .rows li[data-peek-to],
+  #services .rows li[data-peek-to]::before {
+    transition: none;
+  }
+}

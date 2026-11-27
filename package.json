@@ -1,0 +1,15 @@
+{
+  "name": "sumit-giri-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "python3 -m http.server 5321 --directory site",
+    "build:images": "python3 scripts/build-images.py",
+    "check:audit": "node scripts/audit-site.mjs",
+    "check:copy": "node .agents/skills/taste-skill/scripts/copy-lint.mjs site/index.html --kind service",
+    "check:layout": "node .agents/skills/taste-skill/assets/layout/check.mjs --url site/index.html --root site --sizes 1440x900,1024x768,820x1180,768x1024,390x844 --shots .taste-skill/shots/layout",
+    "check:perf": "node .agents/skills/taste-skill/scripts/perf.mjs site/index.html --root site --profile .taste-skill/chrome-perf",
+    "check:gate": "node .agents/skills/taste-skill/scripts/gate.mjs site/index.html"
+  }
+}

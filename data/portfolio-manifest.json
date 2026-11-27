@@ -1,0 +1,589 @@
+{
+  "designer": {
+    "name": "Sumit Giri",
+    "full_name": "Sumit Raj Giri",
+    "brand_handle": "@thingsidesign.np",
+    "headline": "Graphic Designer & Visual Storyteller",
+    "availability": "Available for Freelance & Full-Time",
+    "location": "Bhaktapur, Nepal",
+    "bio": "Graphic designer crafting posters, visual identities, commercial campaigns, and print collateral that translate brand messages into memorable visuals\u2014across hospitality, fintech, consumer electronics, and cultural events.",
+    "experience_highlights": [
+      {
+        "role": "Graphic Designer",
+        "organization": "Sudha Solution",
+        "clients": [
+          "Soaltee Hotels & Resorts",
+          "NIC Asia Capital",
+          "Luminous"
+        ]
+      },
+      {
+        "role": "Designer (Brand & Merch)",
+        "organization": "Yirifi",
+        "focus": [
+          "Apparel Merch",
+          "Fintech Editorial",
+          "Infographics"
+        ]
+      },
+      {
+        "role": "Designer (Commercial Campaigns)",
+        "organization": "Out Box Creatives",
+        "clients": [
+          "Elephu",
+          "Natures Earth",
+          "Mesauda",
+          "Fujix",
+          "Silvertek",
+          "Daisuke"
+        ]
+      },
+      {
+        "role": "Mid-Level Graphic Designer",
+        "organization": "Ezer Commerce",
+        "focus": [
+          "Brochures",
+          "Digital Assets",
+          "Website Elements"
+        ]
+      },
+      {
+        "role": "Junior Graphic Designer",
+        "organization": "Project A",
+        "duration": "9 months"
+      },
+      {
+        "role": "Graphic Design Intern",
+        "organization": "Ads Market",
+        "duration": "6 months"
+      },
+      {
+        "role": "Freelance Graphic Designer",
+        "organization": "Things I Design (@thingsidesign.np)",
+        "clients": [
+          "HAMS Hospital",
+          "United Insurance (UIC)",
+          "Sprite Nepal",
+          "Bishwojyoti Cineplex",
+          "KCM"
+        ]
+      }
+    ],
+    "education_highlights": [
+      "MSc UX Design (Current)",
+      "Bachelors in Multimedia \u2014 Islington College, Kathmandu"
+    ],
+    "links": {
+      "behance": "https://www.behance.net/SumitGiri_",
+      "linkedin": "https://www.linkedin.com/in/sumit-giri-4b048321b",
+      "instagram": "http://instagram.com/thingsidesign.np"
+    },
+    "public_contact": {},
+    "tools": [
+      "Adobe Photoshop",
+      "Adobe Illustrator",
+      "Adobe After Effects",
+      "Adobe Media Encoder",
+      "Autodesk Maya"
+    ]
+  },
+  "curated_items": [
+    {
+      "id": "the-runner",
+      "slug": "gdrive-concept-the-runner",
+      "title": "The Runner \u2014 Editorial Concept Poster",
+      "category": "Posters & Art Direction",
+      "client": "Personal / Concept",
+      "source": "Google Drive",
+      "curated_path": "source-media/curated/gdrive-concept-the-runner.png",
+      "dimensions": {
+        "width": 4134,
+        "height": 5846
+      },
+      "bytes": 31893289,
+      "why_selected": "Cinematic double-exposure film poster blending moody portraiture with high-contrast runner photography.",
+      "flags": []
+    },
+    {
+      "id": "valentines-rotary",
+      "slug": "ssd-personal-valentines-phone",
+      "title": "Check In On Your Loved Ones \u2014 Editorial Poster",
+      "category": "Posters & Art Direction",
+      "client": "Things I Design (Personal)",
+      "source": "Sumit's SSD",
+      "curated_path": "source-media/curated/ssd-personal-valentines-phone.png",
+      "dimensions": {
+        "width": 3240,
+        "height": 4050
+      },
+      "bytes": 37594858,
+      "why_selected": "Minimalist Swiss-editorial grid using sharp negative space, one crimson focal object, and understated typography.",
+      "flags": []
+    },
+    {
+      "id": "nepali-girl-bruise",
+      "slug": "gdrive-concept-nepali-girl",
+      "title": "Blood Bruise \u2014 Cultural Typographic Poster",
+      "category": "Posters & Art Direction",
+      "client": "Personal / Concept",
+      "source": "Google Drive",
+      "curated_path": "source-media/curated/gdrive-concept-nepali-girl.png",
+      "dimensions": {
+        "width": 1080,
+        "height": 1350
+      },
+      "bytes": 3897240,
+      "why_selected": "Striking dark-toned portrait manipulation combining traditional Nepali attire, custom Devanagari lettering, and distressed display type.",
+      "flags": []
+    },
+    {
+      "id": "beatles-beauty",
+      "slug": "gdrive-concept-beatles",
+      "title": "The Beatles \u2014 Psychedelic Tribute Poster",
+      "category": "Posters & Art Direction",
+      "client": "Personal / Concept",
+      "source": "Google Drive",
+      "curated_path": "source-media/curated/gdrive-concept-beatles.png",
+      "dimensions": {
+        "width": 1018,
+        "height": 1350
+      },
+      "bytes": 3569852,
+      "why_selected": "Rich retro stage-curtain color grading and Abbey Road silhouette composition with vintage editorial typography.",
+      "flags": []
+    },
+    {
+      "id": "suzuki-katana",
+      "slug": "behance-poster-katana",
+      "title": "Suzuki Katana \u2014 Automotive Spec Poster",
+      "category": "Posters & Art Direction",
+      "client": "Concept / Automotive",
+      "source": "Behance",
+      "curated_path": "source-media/curated/behance-poster-katana.webp",
+      "dimensions": {
+        "width": 1080,
+        "height": 1350
+      },
+      "bytes": 182498,
+      "why_selected": "Crisp dark-ground motorcycle isolation paired with hand-brushed display type and clean 4-column spec hierarchy.",
+      "flags": []
+    },
+    {
+      "id": "nike-zoomx",
+      "slug": "behance-poster-nike-zoomx",
+      "title": "Nike ZoomX \u2014 Mixed-Media Sneaker Poster",
+      "category": "Posters & Art Direction",
+      "client": "Concept / Footwear",
+      "source": "Behance",
+      "curated_path": "source-media/curated/behance-poster-nike-zoomx.webp",
+      "dimensions": {
+        "width": 1080,
+        "height": 1350
+      },
+      "bytes": 743180,
+      "why_selected": "Playful blend of product retouching, 2D lime cartoon illustration, 3D bubble typography, and grainy gradient.",
+      "flags": []
+    },
+    {
+      "id": "feeling-lost",
+      "slug": "behance-poster-astronaut",
+      "title": "Feeling Lost? \u2014 Surreal Space Manipulation",
+      "category": "Posters & Art Direction",
+      "client": "Things I Design (Personal)",
+      "source": "Behance",
+      "curated_path": "source-media/curated/behance-poster-astronaut.webp",
+      "dimensions": {
+        "width": 3240,
+        "height": 4050
+      },
+      "bytes": 6552352,
+      "why_selected": "Atmospheric black-hole lighting and surreal depth compositing with clean minimalist footer typography.",
+      "flags": [
+        "Large 6.2 MB source \u2014 will compress for web deploy."
+      ]
+    },
+    {
+      "id": "f1-leclerc",
+      "slug": "behance-f1-leclerc",
+      "title": "Charles Leclerc \u00d7 Scuderia Ferrari",
+      "category": "Posters & Art Direction",
+      "client": "Motorsport Tribute",
+      "source": "Behance",
+      "curated_path": "source-media/curated/behance-f1-leclerc.webp",
+      "dimensions": {
+        "width": 3240,
+        "height": 4050
+      },
+      "bytes": 6961810,
+      "why_selected": "High-contrast crimson smoke compositing and strong visual hierarchy between driver helmet and F1 chassis.",
+      "flags": [
+        "Large 6.6 MB source \u2014 will compress for web deploy."
+      ]
+    },
+    {
+      "id": "f1-hamilton",
+      "slug": "behance-f1-hamilton",
+      "title": "Lewis Hamilton \u00d7 Scuderia Ferrari",
+      "category": "Posters & Art Direction",
+      "client": "Motorsport Tribute",
+      "source": "Behance",
+      "curated_path": "source-media/curated/behance-f1-hamilton.webp",
+      "dimensions": {
+        "width": 3240,
+        "height": 4050
+      },
+      "bytes": 8160888,
+      "why_selected": "Warm amber silhouette double-exposure on textured grain paper pairing as a tonal counterpoint to the Leclerc piece.",
+      "flags": [
+        "Note: Poster subtitle says '8 TIMES WORLD CHAMPION' \u2014 verify if keeping as-is.",
+        "Large 7.8 MB source \u2014 will compress for web deploy."
+      ]
+    },
+    {
+      "id": "nepathya-boston",
+      "slug": "ssd-nepathya-concert",
+      "title": "Nepathya \u2014 Live in Boston 2025 Concert Poster",
+      "category": "Posters & Art Direction",
+      "client": "Nepathya / Event",
+      "source": "Sumit's SSD",
+      "curated_path": "source-media/curated/ssd-nepathya-concert.png",
+      "dimensions": {
+        "width": 1080,
+        "height": 1350
+      },
+      "bytes": 2655986,
+      "why_selected": "Warm stage-lit concert poster featuring Nepali brush typography, crowd energy, and balanced bilingual lyrics.",
+      "flags": []
+    },
+    {
+      "id": "jcole-dreamer",
+      "slug": "behance-poster-jcole",
+      "title": "J. Cole 'Dreamer' \u2014 Editorial Collage",
+      "category": "Posters & Art Direction",
+      "client": "Music / Editorial",
+      "source": "Behance",
+      "curated_path": "source-media/curated/behance-poster-jcole.webp",
+      "dimensions": {
+        "width": 1080,
+        "height": 1350
+      },
+      "bytes": 544904,
+      "why_selected": "Layered monochrome cutouts, cyan brush accents, and halftone grain showing modern hip-hop art direction.",
+      "flags": []
+    },
+    {
+      "id": "sanders-identity",
+      "slug": "behance-sanders-bento",
+      "title": "Sanders Credit Repair \u2014 Brand Identity System",
+      "category": "Brand Identity, Merch & Illustration",
+      "client": "Sanders Credit Repair",
+      "source": "Behance",
+      "curated_path": "source-media/curated/behance-sanders-bento.webp",
+      "dimensions": {
+        "width": 3508,
+        "height": 2481
+      },
+      "bytes": 388738,
+      "why_selected": "Complete bento identity showcase covering geometric T+S mark construction, app icon, stationery, and Snug/Clash Display type system.",
+      "flags": [
+        "Behance title says 'Sander's Tax Pro' while lockups inside read 'SANDERS CREDIT REPAIR' \u2014 confirm preferred title."
+      ]
+    },
+    {
+      "id": "yirifi-samurai-merch",
+      "slug": "ssd-yirifi-samurai-tee",
+      "title": "Yirifi \u2014 Cyber-Samurai Apparel Graphic",
+      "category": "Brand Identity, Merch & Illustration",
+      "client": "Yirifi",
+      "source": "Sumit's SSD",
+      "curated_path": "source-media/curated/ssd-yirifi-samurai-tee.png",
+      "dimensions": {
+        "width": 1024,
+        "height": 1536
+      },
+      "bytes": 2959151,
+      "why_selected": "High-impact illustrated brand merch combining bold cyber-samurai artwork with crisp Japanese/English lockup.",
+      "flags": []
+    },
+    {
+      "id": "yirifi-kumari-merch",
+      "slug": "ssd-yirifi-kumari-tee",
+      "title": "Yirifi \u2014 'Crypto Runs Wild' Merch Edition",
+      "category": "Brand Identity, Merch & Illustration",
+      "client": "Yirifi",
+      "source": "Sumit's SSD",
+      "curated_path": "source-media/curated/ssd-yirifi-kumari-tee.png",
+      "dimensions": {
+        "width": 7282,
+        "height": 4096
+      },
+      "bytes": 13953300,
+      "why_selected": "Cultural fintech streetwear illustration presented cleanly on a production front/back apparel flatlay.",
+      "flags": []
+    },
+    {
+      "id": "bishwojyoti-cards",
+      "slug": "gdrive-print-bishwojyoti-cards",
+      "title": "Bishwojyoti Cineplex \u2014 Business Card System",
+      "category": "Brand Identity, Merch & Illustration",
+      "client": "Bishwojyoti Cineplex",
+      "source": "Google Drive",
+      "curated_path": "source-media/curated/gdrive-print-bishwojyoti-cards.png",
+      "dimensions": {
+        "width": 3003,
+        "height": 2001
+      },
+      "bytes": 730646,
+      "why_selected": "Individual full-res stationery mockup showing clean minimalist card layout with subtle brand red accents.",
+      "flags": []
+    },
+    {
+      "id": "sushi-crave",
+      "slug": "gdrive-social-sushi",
+      "title": "Crave Fresh Sushi \u2014 Food Manipulation",
+      "category": "Commercial Campaigns & Social Media",
+      "client": "Concept / Hospitality",
+      "source": "Google Drive",
+      "curated_path": "source-media/curated/gdrive-social-sushi.png",
+      "dimensions": {
+        "width": 1080,
+        "height": 1080
+      },
+      "bytes": 1621746,
+      "why_selected": "Dramatic dark culinary lighting with glowing cyan rim highlights and tight typographic integration behind the chopsticks.",
+      "flags": []
+    },
+    {
+      "id": "pizza-kid",
+      "slug": "behance-social-pizza-kid",
+      "title": "Pizza Kid \u2014 'Unleash Your Cravings' Campaign",
+      "category": "Commercial Campaigns & Social Media",
+      "client": "Pizza Kid",
+      "source": "Behance",
+      "curated_path": "source-media/curated/behance-social-pizza-kid.webp",
+      "dimensions": {
+        "width": 1080,
+        "height": 1080
+      },
+      "bytes": 277054,
+      "why_selected": "Clever visual pun blending a twin-bell alarm clock with a pizza face, sharp studio shadows, and authentic brand copy.",
+      "flags": []
+    },
+    {
+      "id": "ak820-keyboard",
+      "slug": "gdrive-social-ak820-retro",
+      "title": "Ajazz AK820 Retro \u2014 Product Feature Poster",
+      "category": "Commercial Campaigns & Social Media",
+      "client": "Backseat Gaming",
+      "source": "Google Drive",
+      "curated_path": "source-media/curated/gdrive-social-ak820-retro.png",
+      "dimensions": {
+        "width": 1080,
+        "height": 1350
+      },
+      "bytes": 2820951,
+      "why_selected": "Editorial blueprint-inspired tech hardware layout showcasing crisp grid framing and clean product photography.",
+      "flags": []
+    },
+    {
+      "id": "elephu-gaming-buds",
+      "slug": "ssd-outbox-elephu-buds",
+      "title": "Elephu Gaming Buds \u2014 'Sound So Real'",
+      "category": "Commercial Campaigns & Social Media",
+      "client": "Elephu (Out Box Creatives)",
+      "source": "Sumit's SSD",
+      "curated_path": "source-media/curated/ssd-outbox-elephu-buds.png",
+      "dimensions": {
+        "width": 1080,
+        "height": 1350
+      },
+      "bytes": 2627491,
+      "why_selected": "Dynamic floating-hand consumer electronics composite with atmospheric cyan glow and clean focal lighting.",
+      "flags": []
+    },
+    {
+      "id": "soaltee-kebab",
+      "slug": "ssd-sudha-soaltee-kebab",
+      "title": "The Soaltee \u2014 Culinary Promo Creative",
+      "category": "Commercial Campaigns & Social Media",
+      "client": "Soaltee Hotels (Sudha Solutions)",
+      "source": "Sumit's SSD",
+      "curated_path": "source-media/curated/ssd-sudha-soaltee-kebab.jpg",
+      "dimensions": {
+        "width": 1080,
+        "height": 1350
+      },
+      "bytes": 1233206,
+      "why_selected": "Rich luxury hospitality food campaign balancing appetizing macro photography with crisp serif/sans offer lockups.",
+      "flags": []
+    },
+    {
+      "id": "luminous-optimus",
+      "slug": "ssd-sudha-luminous-optimus",
+      "title": "Luminous Optimus \u2014 Productivity Campaign",
+      "category": "Commercial Campaigns & Social Media",
+      "client": "Luminous (Sudha Solutions)",
+      "source": "Sumit's SSD",
+      "curated_path": "source-media/curated/ssd-sudha-luminous-optimus.png",
+      "dimensions": {
+        "width": 1080,
+        "height": 1350
+      },
+      "bytes": 3325815,
+      "why_selected": "Sharp dark-navy commercial electronics visual with bold yellow-accented typography and clean spec iconography.",
+      "flags": []
+    },
+    {
+      "id": "natures-earth-lipbalm",
+      "slug": "ssd-outbox-natures-lipbalm",
+      "title": "Natures Earth \u2014 Strawberry Lip Balm Ad",
+      "category": "Commercial Campaigns & Social Media",
+      "client": "Natures Earth (Out Box Creatives)",
+      "source": "Sumit's SSD",
+      "curated_path": "source-media/curated/ssd-outbox-natures-lipbalm.png",
+      "dimensions": {
+        "width": 1080,
+        "height": 1350
+      },
+      "bytes": 2244856,
+      "why_selected": "Clean editorial beauty-product presentation with soft shadows, minimal callouts, and refined serif headline.",
+      "flags": []
+    },
+    {
+      "id": "signature-whiskey",
+      "slug": "behance-social-whiskey",
+      "title": "Master Blender's Signature Whiskey",
+      "category": "Commercial Campaigns & Social Media",
+      "client": "Nepal Liquors Pvt. Ltd.",
+      "source": "Behance",
+      "curated_path": "source-media/curated/behance-social-whiskey.webp",
+      "dimensions": {
+        "width": 1080,
+        "height": 1350
+      },
+      "bytes": 496266,
+      "why_selected": "High-craft beverage compositing in crushed ice with cool studio rim lighting and commercial tagline lockup.",
+      "flags": [
+        "Alcohol brand creative \u2014 confirm you want alcohol/beverage ads included."
+      ]
+    },
+    {
+      "id": "united-insurance-grid",
+      "slug": "gdrive-social-united-grid",
+      "title": "United Insurance \u2014 Social Campaign System",
+      "category": "Commercial Campaigns & Social Media",
+      "client": "United Insurance (UIC)",
+      "source": "Google Drive",
+      "curated_path": "source-media/curated/gdrive-social-united-grid.png",
+      "dimensions": {
+        "width": 2095,
+        "height": 1398
+      },
+      "bytes": 3328684,
+      "why_selected": "Clean isometric campaign showcase demonstrating multi-post visual consistency across motor, travel, and awareness themes.",
+      "flags": []
+    },
+    {
+      "id": "soaltee-magazine",
+      "slug": "gdrive-print-soaltee-magazine",
+      "title": "The Soaltee \u2014 Editorial Magazine Spread",
+      "category": "Print, Packaging & Out-of-Home",
+      "client": "Soaltee Hotels",
+      "source": "Google Drive",
+      "curated_path": "source-media/curated/gdrive-print-soaltee-magazine.png",
+      "dimensions": {
+        "width": 4500,
+        "height": 3500
+      },
+      "bytes": 16596988,
+      "why_selected": "Polished hospitality print spread with dramatic lighting, clean editorial columns, and realistic print mockup presentation.",
+      "flags": []
+    },
+    {
+      "id": "aprilia-print",
+      "slug": "gdrive-print-aprilia",
+      "title": "Aprilia SR 150 \u2014 Outdoor Print Poster",
+      "category": "Print, Packaging & Out-of-Home",
+      "client": "Aprilia Nepal",
+      "source": "Google Drive",
+      "curated_path": "source-media/curated/gdrive-print-aprilia.png",
+      "dimensions": {
+        "width": 2099,
+        "height": 1575
+      },
+      "bytes": 4032248,
+      "why_selected": "Punchy headline ('Don't be a gas-hole.'), bold brand red framing, and sharp scooter front-cowl isolation.",
+      "flags": []
+    },
+    {
+      "id": "hams-packaging-bag",
+      "slug": "gdrive-print-hams-bag",
+      "title": "HAMS Wellness Center \u2014 25th Anniversary Packaging",
+      "category": "Print, Packaging & Out-of-Home",
+      "client": "HAMS Hospital",
+      "source": "Google Drive",
+      "curated_path": "source-media/curated/gdrive-print-hams-bag.png",
+      "dimensions": {
+        "width": 3000,
+        "height": 2000
+      },
+      "bytes": 2789994,
+      "why_selected": "Clean architectural line-art and brand identity system applied to physical healthcare packaging.",
+      "flags": []
+    },
+    {
+      "id": "sprite-truck-ooh",
+      "slug": "gdrive-ooh-sprite-truck",
+      "title": "Sprite Nepal \u2014 Fleet & OOH Campaign",
+      "category": "Print, Packaging & Out-of-Home",
+      "client": "Sprite Nepal",
+      "source": "Google Drive",
+      "curated_path": "source-media/curated/gdrive-ooh-sprite-truck.png",
+      "dimensions": {
+        "width": 10000,
+        "height": 6500
+      },
+      "bytes": 20980280,
+      "why_selected": "Large-scale commercial vehicle wrap and Nepali outdoor campaign visualization showing real-world scale.",
+      "flags": []
+    },
+    {
+      "id": "bird-cage-3d",
+      "slug": "behance-3d-bird-cage",
+      "title": "Bird Cage \u2014 Surreal 3D Environment Render",
+      "category": "3D & Motion (Optional)",
+      "client": "Personal / Autodesk Maya",
+      "source": "Behance",
+      "curated_path": "source-media/curated/behance-3d-bird-cage.webp",
+      "dimensions": {
+        "width": 1920,
+        "height": 1080
+      },
+      "bytes": 100346,
+      "why_selected": "Serene 16:9 3D environment render showing spatial modeling, lighting, and reflective shader craft beyond 2D design.",
+      "flags": [
+        "Optional 3D & Motion highlight \u2014 confirm inclusion."
+      ]
+    }
+  ],
+  "motion_and_video_candidates": [
+    {
+      "title": "Behance Motion Design Reel (2023)",
+      "source": "Behance",
+      "url": "https://www.behance.net/gallery/124832925/Motion-Design",
+      "note": "11 motion clips embedded on Behance; local cover thumbnail is low-res (404x316)."
+    },
+    {
+      "title": "Mother's Day Motion Piece",
+      "source": "Sumit's SSD",
+      "path": "Mother's day.mp4",
+      "bytes": 16403456
+    },
+    {
+      "title": "Yirifi Animated Carousel Clip",
+      "source": "Sumit's SSD",
+      "path": "0401.mp4",
+      "bytes": 15486976
+    }
+  ]
+}
