@@ -33,6 +33,24 @@
   status = 301
   force = true
 
+[[redirects]]
+  from = "/case-studies"
+  to = "/case-studies.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/work"
+  to = "/work.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/photos"
+  to = "/photos.html"
+  status = 301
+  force = true
+
 [[headers]]
   for = "/*"
   [headers.values]

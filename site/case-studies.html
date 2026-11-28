@@ -3,39 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>MSc UX Case Studies [5] · Sumit Raj Giri</title>
-<meta name="description" content="Five UX case studies &amp; ongoing dissertation by Sumit Raj Giri (MSc UX Design, Birmingham City University): Homescreen+, Drift, AccoBus (WCAG 2.2 AAA), Navigating the City Field Study, and MSc Dissertation.">
+<title>MSc UX Case Studies — Sumit Raj Giri</title>
+<meta name="description" content="Five UX research and design case studies from Birmingham City University: Homescreen+, Navigating the City, Drift, MSc Dissertation, and AccoBus.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="MSc UX Case Studies [5] · Sumit Raj Giri">
+<meta property="og:title" content="MSc UX Case Studies — Sumit Raj Giri">
 <meta property="og:url" content="https://sumitgiri.com.np/case-studies.html">
 <meta property="og:image" content="https://sumitgiri.com.np/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#fafafa">
+<meta name="theme-color" content="#faf7f2">
 <link rel="canonical" href="https://sumitgiri.com.np/case-studies.html">
+<link rel="preload" href="assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/instrument-serif-400i.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles/exhibition.css">
 </head>
 <body>
-<a class="skip-link" href="#main-content">Skip to UX studies</a>
+<a class="skip-link" href="#main-content">Skip to case studies</a>
 
-<header class="site-header" aria-label="Primary site header">
+<header class="site-header" aria-label="Site header">
   <div class="container site-header__inner">
     <a class="brand-link" href="index.html">
       <span class="live-dot" aria-hidden="true"></span>
       <span>Sumit Raj Giri</span>
     </a>
-    <div class="header-meta">
-      <span>MSc UX Monographs · Birmingham City University</span>
-    </div>
-    <nav class="header-nav" aria-label="Main navigation">
-      <a href="index.html#stories">Stories</a>
-      <a href="index.html#playground">Playground</a>
-      <a href="case-studies.html" aria-current="page">UX Studies [5]</a>
-      <a href="work.html">Design Work [29]</a>
-      <a href="assets/cv/Sumit-Raj-Giri-CV.pdf" target="_blank" rel="noopener noreferrer">Download CV (PDF) &#8599;</a>
-      <a class="pill-btn pill-btn--dark" href="index.html#contact">Say hello</a>
+    <nav class="header-nav" aria-label="Primary navigation">
+      <a href="case-studies.html" aria-current="page">Case studies</a>
+      <a href="work.html">Visual work</a>
+      <a href="index.html#human-story">About</a>
+      <a href="assets/cv/Sumit-Raj-Giri-CV.pdf" target="_blank" rel="noopener noreferrer">Download CV (PDF)</a>
+      <a class="pill-btn pill-btn--dark" href="index.html#contact">Contact</a>
     </nav>
     <button class="pill-btn mobile-menu-btn" type="button" data-menu-open aria-expanded="false" aria-controls="nav-drawer">Menu</button>
   </div>
@@ -43,363 +39,57 @@
 
 <aside class="nav-drawer" id="nav-drawer" hidden aria-label="Mobile menu">
   <div style="display:flex;justify-content:space-between;align-items:center;">
-    <span class="mono">UX Case Studies</span>
+    <span style="font-weight:700;">MSc UX case studies</span>
     <button class="pill-btn" type="button" data-menu-close>Close</button>
   </div>
   <nav class="nav-drawer__links" aria-label="Mobile links">
-    <a href="index.html">Home &amp; Playground</a>
-    <a href="#homescreen-plus">01 · Homescreen+</a>
-    <a href="#drift">02 · Drift Boundaries</a>
-    <a href="#accobus">03 · AccoBus AAA</a>
-    <a href="#navigation-study">04 · Navigation Study</a>
-    <a href="#dissertation">05 · Dissertation</a>
-    <a href="work.html">Design Work [29]</a>
+    <a href="case-studies/homescreen/">Homescreen+</a>
+    <a href="case-studies/navigating-the-city/">Navigating the City</a>
+    <a href="case-studies/drift/">Drift</a>
+    <a href="case-studies/dissertation/">MSc dissertation</a>
+    <a href="case-studies/accobus/">AccoBus</a>
+    <a href="work.html">Visual work</a>
+    <a href="assets/cv/Sumit-Raj-Giri-CV.pdf" target="_blank" rel="noopener noreferrer">Download CV (PDF)</a>
   </nav>
-  <span class="mono" style="color:var(--muted);">sumit.giri9861@gmail.com</span>
+  <span style="font-size:14px;color:var(--muted);">sumit.giri9861@gmail.com</span>
 </aside>
-
-<!-- Sticky Mobile Case-Study Quick Jump (<= 960px) -->
-<nav class="cs-mobile-jump" aria-label="Jump to UX case study">
-  <a href="#homescreen-plus">01 · Homescreen+</a>
-  <a href="#drift">02 · Drift</a>
-  <a href="#accobus">03 · AccoBus AAA</a>
-  <a href="#navigation-study">04 · Nav Study</a>
-  <a href="#dissertation">05 · Dissertation</a>
-</nav>
 
 <main id="main-content">
   <section class="subpage-hero container">
-    <p class="mono" style="color:var(--muted);">Birmingham City University · MSc User Experience Design (Jan 2026 Cohort)</p>
-    <h1>Primary Research &amp; <span class="serif-i">Method Trade-Offs</span></h1>
-    <p class="section-desc" style="max-width:66ch;">
-      Five BCU MSc projects covering dementia care, late-night scrolling, WCAG 2.2 AAA bus ticketing, pedestrian wayfinding, and ongoing dissertation research, with my specific role and study limits noted on each.
+    <p style="margin:0 0 8px;color:var(--brick);font-weight:700;">Birmingham City University</p>
+    <h1>MSc UX case studies</h1>
+    <p class="section-desc" style="max-width:62ch;">
+      What I researched, what I found, and what I changed because of it.
     </p>
   </section>
 
-  <div class="container cs-shell">
-    <div class="cs-main">
-
-      <!-- CASE 01: HOMESCREEN+ -->
-      <article class="cs-article" id="homescreen-plus">
-        <div>
-          <span class="mono" style="color:var(--signal);">Case 01 · 2nd Place · BCU Dementia Design Challenge Day (12 Feb 2026)</span>
-          <h2>Homescreen+: Fixed Home Screen for Dementia</h2>
-          <p class="section-desc" style="max-width:66ch;">
-            One-day inclusive design hackathon completed in a team of four, focused on keeping shared tablet interfaces predictable for older adults living with moderate dementia.
-          </p>
-        </div>
-
-        <div class="ux-meta-grid">
-          <div class="ux-meta-cell"><span>TEAM &amp; ROLE</span><strong>Team of 4 · Home-screen concept &amp; UI screens</strong></div>
-          <div class="ux-meta-cell"><span>RECOGNITION</span><strong>2nd Place Award (BCU Hackathon)</strong></div>
-          <div class="ux-meta-cell"><span>METHODS</span><strong>Lived-experience listening, Persona (Aisha, 75), Lo-fi &rarr; Hi-fi Figma</strong></div>
-          <div class="ux-meta-cell"><span>PROTOTYPE</span><strong><a href="https://www.figma.com/proto/4cCdoKbX5x7e59eHLn2idn/Hackathon-2026?node-id=6-5&t=t8eUGSPUklerj63P-1" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">Open Figma Prototype &#8599;</a></strong></div>
-        </div>
-
-        <div class="decision-row">
-          <div class="decision-card">
-            <h4>LIVED-EXPERIENCE INSIGHT</h4>
-            <p>A carer we spoke to shared that her husband with vascular dementia could no longer follow multi-step TV or phone menus. Yet he still recognised and enjoyed a <strong>digital family photo frame</strong>.</p>
-          </div>
-          <div class="decision-card">
-            <h4>THE SHARED-TABLET GAP</h4>
-            <p>Existing senior launchers (BIG Launcher, ONY) shuffle icons when family updates arrive on a shared tablet. One bad failure caused a person with dementia to stop using their banking app completely.</p>
-          </div>
-          <div class="decision-card">
-            <h4>HOME ANCHOR ARCHITECTURE</h4>
-            <p>Locked 3&times;3 photo grid with zero reshuffling, a time and place banner ("Friday 1:30pm, you are at HOME"), a permanent HOME button, 10-second auto-return, and remote carer controls.</p>
-          </div>
-        </div>
-
-        <div class="stepper-box">
-          <div class="stepper-stage">
-            <div class="stepper-img">
-              <img src="assets/ux/hackathon-needhelp.jpg" alt="Homescreen+ Need Help paper sketch showing Back arrow, Call Daughter, Call Caregiver, and Emergency Call cards" width="830" height="842" loading="lazy">
-            </div>
-            <div style="display:grid;gap:12px;">
-              <h3 style="margin:0;font-size:24px;font-weight:500;">Need Help Paper Sketch &amp; Next Steps</h3>
-              <p style="margin:0;color:var(--muted);font-size:15px;">
-                This early lo-fi paper sketch keeps each screen to one decision: a back arrow, a "Need Help" header, "Call Daughter" and "Call Caregiver" cards with person icons, and an "Emergency Call" card at the bottom. Hi-fi screens later added familiar family portraits and a pinned HOME button.
-              </p>
-              <p style="margin:0;color:var(--muted);font-size:14px;">
-                <strong>Scope limits:</strong> A one-day hackathon establishes direction and prototypes for review while leaving clinical outcomes untested. Next steps require co-design sessions with people living with dementia and carers, plus an ethical review of AI-cloned family voices.
-              </p>
-              <div>
-                <button class="pill-btn" type="button" data-ux-inspect="assets/ux/hackathon-needhelp.jpg" data-ux-folio="UX 01" data-ux-title="Homescreen+ Need Help Card Sketch" data-ux-note="Early lo-fi hackathon sketch showing Back arrow, Call Daughter, Call Caregiver, and Emergency Call cards before hi-fi family photo integration.">Inspect sketch plate</button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <!-- CASE 02: DRIFT -->
-      <article class="cs-article" id="drift">
-        <div>
-          <span class="mono" style="color:var(--signal);">Case 02 · CMP7215 HCD + CMP7217 VID · Group 6 (Team of 3 · May 2026)</span>
-          <h2>Drift: Four Dynamic Island Boundaries for Late-Night Scrolling</h2>
-          <p class="section-desc" style="max-width:66ch;">
-            Sumit led primary research insights, the Drift cycle problem statement, persona scenarios, the L1–L4 escalation model, HTA and user flows, competitor analysis, and the hi-fi iOS screens.
-          </p>
-        </div>
-
-        <div class="ux-meta-grid">
-          <div class="ux-meta-cell"><span>RESEARCH SAMPLE</span><strong>n=20 survey + 4 semi-structured interviews (18–28 yrs)</strong></div>
-          <div class="ux-meta-cell"><span>BEHAVIOUR FINDING</span><strong>75% bored/stressed pickup · 65% 1h+ after 9 PM</strong></div>
-          <div class="ux-meta-cell"><span>TOOL FAILURE</span><strong>0/20 helped · 4/4 deleted restriction blockers</strong></div>
-          <div class="ux-meta-cell"><span>FIGMA FLOWS</span><strong><a href="https://www.figma.com/proto/YxgsVMyhgkaw4o9MnNVh0E/HCD-APP?node-id=652-4778&starting-point-node-id=652%3A4778&show-proto-sidebar=1&page-id=0%3A1" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">Main &#8599;</a> · <a href="https://www.figma.com/proto/YxgsVMyhgkaw4o9MnNVh0E/HCD-APP?node-id=797-4635&starting-point-node-id=797%3A4635&show-proto-sidebar=1&page-id=0%3A1" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">Island &#8599;</a></strong></div>
-        </div>
-
-        <div class="decision-row">
-          <div class="decision-card">
-            <h4>THE REFRAME: BOUNDARY EROSION</h4>
-            <p>People rarely struggle to open an app; they lack cues signalling when to stop. Boredom or stress triggers pickup, weak stopping cues drive temporal drift, cross-app switching extends the loop, and guilt follows.</p>
-          </div>
-          <div class="decision-card">
-            <h4>USABILITY ITERATION (n=2, 2 ROUNDS)</h4>
-            <p>In round 1, P1 found L4 ("5m vs 3m") repetitive. Redesigning L4 from timer delays to deliberate effort (hold to continue) led P1 to rate round 2 "A lot better." We also replaced internal jargon ("Peak window", "Containment") and merged 5 tabs into Overview + Controls.</p>
-          </div>
-          <div class="decision-card">
-            <h4>STUDY LIMITATIONS</h4>
-            <p>Figma prototypes could not execute native iOS Screen Time freezing or physical haptic feedback. Usability testing covered n=2 lab participants on an iPhone 15+ Dynamic Island concept, leaving Android and older iOS fallbacks unbuilt.</p>
-          </div>
-        </div>
-
-        <div class="stepper-box" id="drift-stepper">
-          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
-            <span class="mono" style="color:var(--signal);">Hi-Fi Figma Flow · All 9 Exported Screens</span>
-            <div style="display:flex;gap:8px;">
-              <button class="pill-btn" type="button" id="drift-step-prev" aria-label="Previous Drift screen">&larr;</button>
-              <button class="pill-btn" type="button" id="drift-step-next" aria-label="Next Drift screen">&rarr;</button>
-            </div>
-          </div>
-          <div class="filter-pills" id="drift-step-tabs" role="group" aria-label="Select Drift screen"></div>
-          <div class="stepper-stage">
-            <div class="stepper-img">
-              <img id="drift-step-img" src="assets/ux/drift-welcome.jpg" alt="Drift iOS screen" width="415" height="900">
-            </div>
-            <div style="display:grid;gap:10px;">
-              <h3 id="drift-step-title" style="margin:0;font-size:26px;font-weight:500;">01 · Welcome</h3>
-              <p id="drift-step-cap" style="margin:0;color:var(--muted);"></p>
-              <div style="padding-top:8px;">
-                <a class="pill-btn" href="index.html#toy-drift">Test live Dynamic Island simulator &#8599;</a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <!-- CASE 03: ACCOBUS -->
-      <article class="cs-article" id="accobus">
-        <div>
-          <span class="mono" style="color:var(--signal);">Case 03 · Solo · CMP7219 Accessibility &amp; Assistive Technology (Jul–Aug 2026)</span>
-          <h2>AccoBus: Accessible Bus Ticketing Built to WCAG 2.2 Level AAA</h2>
-          <p class="section-desc" style="max-width:66ch;">
-            NXWM mTicket handled 43M journeys in 2023 (Masabi and NXWM) with zero declared accessibility features on its App Store listing. AccoBus addresses wheelchair bay uncertainty, 10m+ GPS stop drift, silent disruption alerts, multi-tap boarding stress, and dyslexia contrast.
-          </p>
-        </div>
-
-        <div class="ux-meta-grid">
-          <div class="ux-meta-cell"><span>SCOPE</span><strong>Solo: Research, WCAG AAA Audit, Sketches, Figma, Maze</strong></div>
-          <div class="ux-meta-cell"><span>CONTRAST RIGOUR</span><strong>Programmatic SC 1.4.6 (7:1) fixed 3 AAA failures + AR 9.79:1</strong></div>
-          <div class="ux-meta-cell"><span>MAZE TEST (n=6)</span><strong>SUS 76.7 / 100 (65–90) · 7.8 / 10 accessibility vs peers</strong></div>
-          <div class="ux-meta-cell"><span>BEYOND MOBILE</span><strong>Wheelchair 1024&times;768 Tablet + Speculative AR Glasses</strong></div>
-        </div>
-
-        <div class="stepper-box" id="bus-personas">
-          <div class="filter-pills" id="bus-persona-tabs" role="group" aria-label="Select AccoBus research persona"></div>
-          <div class="stepper-stage">
-            <div class="stepper-img">
-              <img id="bus-wire-img" src="assets/ux/accobus-core.jpg" alt="AccoBus accessible interface plate" width="1252" height="830">
-            </div>
-            <div style="display:grid;gap:12px;">
-              <span class="mono" id="bus-p-badge" style="color:var(--signal);"></span>
-              <p class="serif-i" id="bus-p-quote" style="margin:0;font-size:24px;line-height:1.22;"></p>
-              <span class="mono" style="color:var(--muted);">Mapped WCAG 2.2 Criteria:</span>
-              <div class="filter-pills" id="bus-p-wcag"></div>
-              <div class="filter-pills" role="group" aria-label="Switch AccoBus plate">
-                <button class="pill-btn" type="button" data-bus-wire="assets/ux/accobus-core.jpg" data-bus-cap="Home &amp; Settings: 44&times;44px targets, Atkinson Hyperlegible type, and 16:1 dyslexia themes.">Home &amp; Settings</button>
-                <button class="pill-btn" type="button" data-bus-wire="assets/ux/accobus-journey.jpg" data-bus-cap="Journey, Bay Status &amp; 9.79:1 AR Camera Mode for low-vision stop confirmation.">Journey &amp; AR</button>
-                <button class="pill-btn" type="button" data-bus-wire="assets/ux/accobus-alerts.jpg" data-bus-cap="Persistent Service Alert &amp; SC 2.2.6 Offline QR Ticket that stays visible until dismissed.">Alerts &amp; Offline</button>
-                <button class="pill-btn" type="button" data-bus-wire="assets/ux/accobus-tickets.jpg" data-bus-cap="Peach Dyslexia Theme Ticket Flow, iterated to clarify View Ticket and My Tickets.">Ticket Flow</button>
-                <button class="pill-btn" type="button" data-bus-wire="assets/ux/accobus-tablet.jpg" data-bus-cap="Wheelchair-mounted 1024&times;768 Tablet split view pairing live AR feed beside bay status.">Tablet Mount</button>
-                <button class="pill-btn" type="button" data-bus-wire="assets/ux/accobus-glasses.jpg" data-bus-cap="Speculative AR Glasses HUD concept (untested) for voice boarding and spatial bay guidance.">AR Glasses Concept</button>
-                <button class="pill-btn" type="button" data-bus-wire="assets/ux/bus-route126.jpg" data-bus-cap="Annotated Paper Prototype: Route 126 Bay &amp; Ramp Status (SC 1.4.1 / 1.3.3 / 1.4.3 / 2.5.8 / 4.1.3).">Paper: Route 126</button>
-              </div>
-              <p id="bus-wire-cap" style="margin:0;font-size:14px;color:var(--muted);"></p>
-              <div style="display:flex;flex-wrap:wrap;gap:8px;">
-                <button class="pill-btn" type="button" data-ux-inspect="assets/ux/bus-route126.jpg" data-ux-folio="UX 03" data-ux-title="AccoBus Route 126 Annotated Sketch" data-ux-note="Route 126 paper prototype annotated with WCAG 2.2 criteria SC 1.4.1, 1.3.3, 1.4.3, 2.5.8, and 4.1.3.">Annotated paper sketch</button>
-                <a class="pill-btn pill-btn--dark" href="index.html#toy-wcag">Try live WCAG Contrast Sandbox &#8599;</a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="decision-row">
-          <div class="decision-card">
-            <h4>PROGRAMMATIC AAA AUDIT FIXES</h4>
-            <p>Checked every colour pair against 7:1 contrast, fixing green status text (6.72:1 to 7.66:1), two other AAA failures, and non-text card borders (1.23:1 to 3.1:1).</p>
-          </div>
-          <div class="decision-card">
-            <h4>MAZE USABILITY ITERATIONS</h4>
-            <p>Added helper copy "Tap to show your QR ticket to the driver", standardised "My Tickets", and surfaced a secondary "Buy a Ticket" button alongside 1-tap My Route.</p>
-          </div>
-          <div class="decision-card">
-            <h4>STUDY LIMITATION</h4>
-            <p>Remote Maze participants (n=6 BCU students) completed simulated tasks from personas. Testing with disabled bus passengers in Birmingham is the required next validation step.</p>
-          </div>
-        </div>
-      </article>
-
-      <!-- CASE 04: NAVIGATING THE CITY -->
-      <article class="cs-article" id="navigation-study">
-        <div>
-          <span class="mono" style="color:var(--signal);">Case 04 · Solo Evaluation · CMP7217/7218 Research Methods (Jul–Aug 2026)</span>
-          <h2>Navigating the City: Field Evaluation of 2D Map vs AR Live View vs Audio-Only</h2>
-          <p class="section-desc" style="max-width:66ch;">
-            Within-subjects outdoor field study around BCU STEAMhouse (6 MSc UX participants, 18 recorded walks) analysing NASA-TLX workload, SUS usability, task time, navigation errors, and SPSS statistics.
-          </p>
-        </div>
-
-        <div class="stepper-box">
-          <div class="stepper-stage" style="grid-template-columns:1fr;">
-            <div class="stepper-img" style="background:#fff;">
-              <img src="assets/ux/nav-routes.jpg" alt="Map of three walking routes from STEAMhouse on the BCU campus" width="1400" height="467" loading="lazy">
-            </div>
-            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
-              <p style="margin:0;color:var(--muted);font-size:14px;">Counterbalanced field routes starting from STEAMhouse: 2D Map to University Locks, AR Live View to Millennium Point, and Audio-Only to Coleshill St.</p>
-              <button class="pill-btn" type="button" data-ux-inspect="assets/ux/nav-routes.jpg" data-ux-folio="UX 05A" data-ux-title="BCU Campus Walking Study Routes" data-ux-note="Within-subjects route map across Eastside Birmingham.">Zoom route map</button>
-            </div>
-          </div>
-        </div>
-
-        <div style="overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:18px;">
-          <span class="mono" style="display:block;margin-bottom:10px;color:var(--signal);">Quantitative Field Results (Friedman &amp; Kendall’s W · SPSS)</span>
-          <table class="study-table">
-            <thead>
-              <tr><th>Measure</th><th>2D Map</th><th>AR Live View</th><th>Audio-Only</th><th>Friedman Test</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>NASA-TLX Workload (lower = better)</td><td><strong>28.3</strong></td><td>36.1</td><td>51.1</td><td>&chi;&sup2;(2)=9.33, p=.009, W=.78</td></tr>
-              <tr><td>SUS Usability (higher = better)</td><td><strong>80.4</strong></td><td>75.0</td><td>40.4</td><td>&chi;&sup2;(2)=9.00, p=.011, W=.75</td></tr>
-              <tr><td>Task Time (s)</td><td><strong>245.3</strong></td><td>297.6</td><td>279.5</td><td>n.s.</td></tr>
-              <tr><td>Mean Navigation Errors</td><td><strong>0.00</strong></td><td>0.33</td><td>3.83</td><td>&chi;&sup2;(2)=11.47, p=.003, W=.96</td></tr>
-              <tr><td>Walks Needing a Hint</td><td><strong>0 / 6</strong></td><td>1 / 6</td><td>5 / 6</td><td>All 6 ranked Audio last</td></tr>
-            </tbody>
-          </table>
-
-          <div class="stat-bars" aria-label="Accessible SUS Usability Score comparison">
-            <span class="mono" style="color:var(--muted);margin-top:6px;">SUS Usability Comparison (0–100)</span>
-            <div class="stat-bar-row"><strong>2D Map</strong><div class="stat-bar-track"><div class="stat-bar-fill stat-bar-fill--best" style="width:80.4%;"></div></div><span>80.4 / 100</span></div>
-            <div class="stat-bar-row"><strong>AR Live View</strong><div class="stat-bar-track"><div class="stat-bar-fill" style="width:75%;"></div></div><span>75.0 / 100</span></div>
-            <div class="stat-bar-row"><strong>Audio-Only</strong><div class="stat-bar-track"><div class="stat-bar-fill stat-bar-fill--warn" style="width:40.4%;"></div></div><span>40.4 / 100</span></div>
-          </div>
-
-          <p style="margin:14px 0 0;font-size:13px;color:var(--muted);">
-            <strong>Study caveats:</strong> No pairwise Wilcoxon test survived Bonferroni correction (&alpha;=.017, n=6), so pairwise contrasts remain trends. Fixed mode-to-route pairing also meant route complexity could confound mode effects, so future runs should rotate routes across modes. These findings directly shaped my MSc dissertation.
-          </p>
-          <div style="padding-top:12px;">
-            <button class="pill-btn" type="button" data-ux-inspect="assets/ux/nav-chart.jpg" data-ux-folio="UX 05B" data-ux-title="NASA-TLX &amp; SUS Mean Scores Chart" data-ux-note="Audio-only produced the highest workload (51.1) and lowest usability (40.4), disproving my H1 hypothesis that AR would rank worst.">View original TLX/SUS chart</button>
-          </div>
-        </div>
-      </article>
-
-      <!-- CASE 05: MSC DISSERTATION (IN PROGRESS) -->
-      <article class="cs-article" id="dissertation">
-        <div>
-          <span class="mono" style="color:var(--signal);">Case 05 · Ongoing MSc Dissertation · Sep 2026 to Jan 2027 (Data Collection Active)</span>
-          <h2>Spoken Environmental Alerts in Smartphone Navigation for Visually Impaired Pedestrians</h2>
-          <p class="section-desc" style="max-width:66ch;">
-            Approved dissertation under supervisor Chris Creed (BCU), investigating the balance between helpful spatial detail and auditory overload when phones describe busy street scenes aloud.
-          </p>
-        </div>
-
-        <div class="ux-meta-grid">
-          <div class="ux-meta-cell"><span>STATUS</span><strong>Ethics signed (Nov 2026) · Data collection in progress</strong></div>
-          <div class="ux-meta-cell"><span>COMPARISON</span><strong>Detailed vs Priority-Filtered spoken street scenes</strong></div>
-          <div class="ux-meta-cell"><span>PROTOTYPE</span><strong>Python YOLOv8n + left/centre/right spatial TTS filter</strong></div>
-          <div class="ux-meta-cell"><span>OUTREACH</span><strong>Recruiting through local sight-loss charities (e.g. WECIL)</strong></div>
-        </div>
-
-        <div class="decision-row">
-          <div class="decision-card">
-            <h4>STUDY DESIGN</h4>
-            <p>Counterbalanced within-subjects listening study across realistic street scenes (bus stop, plaza, corridor, station) comparing detailed vs priority-filtered ElevenLabs narration before WECIL follow-up sessions.</p>
-          </div>
-          <div class="decision-card">
-            <h4>TECHNICAL PROTOTYPE</h4>
-            <p>Supporting Python pipeline using YOLOv8n detection, spatial left/centre/right bucketing, and priority confidence filtering (detecting a bus and 3 people while dropping 2 low-confidence noise boxes).</p>
-          </div>
-          <div class="decision-card">
-            <h4>WHY IT CONNECTS</h4>
-            <p>Bridges my quantitative finding from Case 04 (why distance-only audio failed pedestrians) with Case 03 (Amara's bus stop navigation needs).</p>
-          </div>
-        </div>
-      </article>
-
-    </div>
-
-    <!-- Sticky Right Table of Contents (Desktop) -->
-    <aside class="cs-toc" aria-label="Case study table of contents">
-      <span class="mono" style="color:var(--muted);">5 UX Studies</span>
-      <a href="#homescreen-plus">01 · Homescreen+ (2nd)</a>
-      <a href="#drift">02 · Drift iOS</a>
-      <a href="#accobus">03 · AccoBus AAA</a>
-      <a href="#navigation-study">04 · Navigating City</a>
-      <a href="#dissertation">05 · MSc Dissertation</a>
-      <a href="index.html#toy-wcag" style="margin-top:8px;">Try WCAG Tool &#8599;</a>
-      <a href="work.html">Design Work [29] &#8599;</a>
-      <a href="assets/cv/Sumit-Raj-Giri-CV.pdf" target="_blank" rel="noopener noreferrer">Download CV (PDF) &#8599;</a>
-    </aside>
-  </div>
+  <section class="container" style="padding-bottom:72px;" aria-label="Case study index">
+    <div class="stories-grid stories-grid--featured" id="stories-featured"></div>
+    <div class="stories-grid stories-grid--secondary" id="stories-secondary"></div>
+  </section>
 </main>
 
 <footer class="site-footer container">
   <div class="footer-inner">
-    <span>&copy; 2026 Sumit Raj Giri · Things I Design</span>
-    <span data-studio-clock>BKT --:--</span>
+    <span>&copy; 2026 Sumit Raj Giri · Bristol &amp; Birmingham, UK · Body text set in Atkinson Hyperlegible.</span>
     <div class="footer-links">
       <a href="index.html">Home</a>
-      <a href="work.html">Design Work [29]</a>
+      <a href="work.html">Visual work</a>
+      <a href="photos.html">Hike photos</a>
       <a href="assets/cv/Sumit-Raj-Giri-CV.pdf" target="_blank" rel="noopener noreferrer">Download CV (PDF)</a>
-      <a href="https://www.linkedin.com/in/sumit-giri-4b048321b" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://www.linkedin.com/in/sumitrajgiri" target="_blank" rel="noopener noreferrer">LinkedIn</a>
     </div>
   </div>
 </footer>
 
-<nav class="floating-dock" aria-label="Quick navigation dock">
-  <img class="floating-dock__avatar" src="assets/personal/portrait-sumit.jpg" alt="Sumit Raj Giri" width="34" height="34">
-  <div class="floating-dock__marquee" aria-hidden="true">
-    <div class="floating-dock__track">
-      TEMPLE COLORS &rarr; YOUTUBE SELF-TAUGHT · MSC UX @ BCU · HIKES · STARGAZING · MOVIES · ANIME · GAMES &nbsp;&bull;&nbsp; TEMPLE COLORS &rarr; YOUTUBE SELF-TAUGHT · MSC UX @ BCU · HIKES · STARGAZING · MOVIES · ANIME · GAMES &nbsp;&bull;&nbsp;
-    </div>
-  </div>
+<nav class="floating-dock" aria-label="Mobile quick navigation">
   <div class="floating-dock__links">
     <a href="index.html">Home</a>
-    <a href="index.html#playground">Play</a>
-    <a href="case-studies.html">UX [5]</a>
-    <a href="work.html">Work [29]</a>
+    <a href="case-studies.html">Case studies</a>
+    <a href="work.html">Visual work</a>
+    <a href="index.html#contact">Contact</a>
   </div>
 </nav>
-
-<dialog class="media-viewer" id="media-viewer" aria-labelledby="mv-title">
-  <div class="viewer-bar">
-    <div>
-      <span class="mono" id="mv-folio" style="color:#a1a1aa;">UX</span>
-      <strong id="mv-title" style="margin-left:10px;font-weight:500;">UX Artifact</strong>
-    </div>
-    <div style="display:flex;gap:8px;">
-      <button class="viewer-btn" type="button" id="mv-zoom-btn" aria-pressed="false">Zoom</button>
-      <button class="viewer-btn" type="button" id="mv-close-btn">Close (Esc)</button>
-    </div>
-  </div>
-  <div class="viewer-stage" id="mv-stage">
-    <img id="mv-img" src="" alt="">
-  </div>
-  <div class="viewer-foot">
-    <span id="mv-note"></span>
-    <span class="mono" id="mv-specs"></span>
-  </div>
-</dialog>
 
 <script type="module" src="scripts/exhibition.js"></script>
 </body>

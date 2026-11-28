@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Homescreen+: tablet launcher for dementia — Sumit Raj Giri</title>
+<meta name="description" content="2nd place hackathon case study at Birmingham City University: a locked family-photo home screen on shared tablets for people living with dementia.">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#faf7f2">
+<link rel="stylesheet" href="../../styles/exhibition.css">
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to case study</a>
+
+<header class="site-header" aria-label="Site header">
+  <div class="container site-header__inner">
+    <a class="brand-link" href="../../index.html">
+      <span class="live-dot" aria-hidden="true"></span>
+      <span>Sumit Raj Giri</span>
+    </a>
+    <nav class="header-nav" aria-label="Primary navigation">
+      <a href="../../case-studies.html" aria-current="page">Case studies</a>
+      <a href="../../work.html">Visual work</a>
+      <a href="../../index.html#human-story">About</a>
+      <a href="../../assets/cv/Sumit-Raj-Giri-CV.pdf" target="_blank" rel="noopener noreferrer">Download CV (PDF)</a>
+      <a class="pill-btn pill-btn--dark" href="../../index.html#contact">Contact</a>
+    </nav>
+    <button class="pill-btn mobile-menu-btn" type="button" data-menu-open aria-expanded="false" aria-controls="nav-drawer">Menu</button>
+  </div>
+</header>
+
+<aside class="nav-drawer" id="nav-drawer" hidden aria-label="Mobile menu">
+  <div style="display:flex;justify-content:space-between;align-items:center;">
+    <span style="font-weight:700;">Homescreen+</span>
+    <button class="pill-btn" type="button" data-menu-close>Close</button>
+  </div>
+  <nav class="nav-drawer__links" aria-label="Mobile links">
+    <a href="../../index.html">Home</a>
+    <a href="../../case-studies.html">Case studies</a>
+    <a href="../../work.html">Visual work</a>
+    <a href="../../index.html#contact">Contact</a>
+  </nav>
+</aside>
+
+<main id="main-content" class="container cs-page-wrap">
+  <a class="cs-breadcrumb" href="../../case-studies.html">&larr; All case studies</a>
+
+  <section class="cs-page-hero" data-tint="peach">
+    <p class="availability-pill" style="margin:0 0 14px;">2nd place, Dementia Design Challenge</p>
+    <h1>Homescreen+: a shared tablet home screen that stays put</h1>
+    <p class="cs-page-lead">
+      A home screen that keeps family photos in fixed places so someone with dementia doesn't panic when an update changes the layout.
+    </p>
+
+    <div class="cs-tldr-strip">
+      <div class="cs-tldr-cell"><span>My role</span><strong>Home-screen concept &amp; UI screens</strong></div>
+      <div class="cs-tldr-cell"><span>Team</span><strong>Team of 4 (hackathon)</strong></div>
+      <div class="cs-tldr-cell"><span>Time</span><strong>One-day sprint, Feb 2026</strong></div>
+      <div class="cs-tldr-cell"><span>Tools</span><strong>Figma, paper sketching</strong></div>
+    </div>
+
+    <div class="topic-pills" style="margin-bottom:18px;">
+      <span class="topic-pill">Accessibility</span>
+      <span class="topic-pill">Co-design</span>
+    </div>
+
+    <div class="cs-hero-frame" style="background:#fbe8dd;">
+      <img src="../../assets/ux/homescreen-hero.jpg" alt="Homescreen+ hi-fi Home, Call, and Photos screens on a calm background" width="1440" height="900">
+    </div>
+  </section>
+
+  <section class="cs-prose-section">
+    <h2>The problem</h2>
+    <p>
+      Many older adults share a family tablet instead of owning a dedicated phone. Whenever family updates arrive or apps move, the home screen looks unfamiliar the next morning.
+    </p>
+    <p>
+      We also heard an example from the organisers that stuck with me: someone living with dementia abandoned their banking app completely after one unresolved error.
+    </p>
+  </section>
+
+  <section class="cs-prose-section">
+    <h2>What I did</h2>
+    <p>
+      Working in a team of four across a single day at Birmingham City University, we listened to carers talk about daily life at home. I contributed to the home-screen concept and designed the core tablet screens from paper sketches through to a clickable Figma prototype.
+    </p>
+  </section>
+
+  <section class="cs-prose-section">
+    <h2>What I found</h2>
+    <p>
+      A carer we spoke to explained that her husband could no longer follow menu steps to dial a phone or turn on the television. Yet he still recognised and enjoyed looking at a digital photo frame of his family.
+    </p>
+    <p>
+      Familiar faces still worked when multi-step navigation broke down. That gave us our persona, Aisha (75, living at home in Birmingham with moderate dementia), who trusts faces she knows and gets anxious when screens shift.
+    </p>
+  </section>
+
+  <section class="cs-prose-section">
+    <h2>Design decisions</h2>
+    <ul>
+      <li><strong>Locked nine-tile photo grid:</strong> family shortcuts stay in the same spot regardless of tablet updates.</li>
+      <li><strong>Context banner at the top:</strong> shows day, time, and location in plain words so someone doesn't have to guess where they are.</li>
+      <li><strong>One task per screen:</strong> tapping Call opens photographs of her daughter, son, spouse, and doctor instead of a scrolling phonebook.</li>
+      <li><strong>Permanent HOME bar:</strong> every screen keeps a purple HOME bar at the bottom, with an automatic return timer if the screen sits idle.</li>
+      <li><strong>Separate carer editor:</strong> carers update tiles safely on their own screen so nothing shifts unexpectedly for Aisha.</li>
+    </ul>
+
+    <div class="cs-evidence-grid">
+      <figure class="cs-figure">
+        <img src="../../assets/ux/homescreen-home.jpg" alt="Locked nine-tile Home screen with time banner and permanent HOME button" width="650" height="1044" loading="lazy">
+        <figcaption>Why it works: fixed positions and plain labels stop accidental taps from feeling like a dead end.</figcaption>
+      </figure>
+      <figure class="cs-figure">
+        <img src="../../assets/ux/homescreen-call.jpg" alt="Who do you want to call screen displaying large portraits for Daughter, Son, Spouse, and Doctor" width="652" height="1040" loading="lazy">
+        <figcaption>Why it works: tapping a familiar face is faster and safer than hunting through text contacts.</figcaption>
+      </figure>
+      <figure class="cs-figure">
+        <img src="../../assets/ux/homescreen-photos.jpg" alt="Photos screen showing Family Trip, Grandchildren, and Home Memories albums" width="650" height="1038" loading="lazy">
+        <figcaption>Why it works: large family albums mirror the digital photo frame that still brings comfort.</figcaption>
+      </figure>
+      <figure class="cs-figure">
+        <img src="../../assets/ux/homescreen-carer.jpg" alt="Carer edit screen with arrows to reorder family shortcuts safely" width="652" height="1040" loading="lazy">
+        <figcaption>Why it works: changes happen behind a carer view rather than on the live home screen.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="cs-prose-section">
+    <h2>Testing and what changed</h2>
+    <p>
+      On paper, I first drew the Need help screen with an emergency button front and centre. During critique, we saw that showing familiar family faces first—Daughter and Caregiver above 999—prevents panic and cuts false emergency calls.
+    </p>
+
+    <div class="cs-evidence-grid">
+      <figure class="cs-figure">
+        <img src="../../assets/ux/hackathon-needhelp.jpg" alt="Before sketch of the Need Help screen showing Call Daughter, Call Caregiver, and Emergency Call" width="830" height="842" loading="lazy">
+        <figcaption>Early paper layout: placed Call Daughter and Call Caregiver ahead of Emergency Call before moving to hi-fi photos.</figcaption>
+      </figure>
+      <figure class="cs-figure" style="align-content:center;">
+        <h3 style="margin:0 0 8px;">What changed in hi-fi</h3>
+        <p style="margin:0 0 10px;color:var(--muted);"><strong>Before:</strong> generic icon cards and no obvious reset path back to the start.</p>
+        <p style="margin:0;color:var(--muted);"><strong>After:</strong> large real photographs, calm pastel context banner, and a full-width purple HOME bar pinned across every view.</p>
+        <div style="margin-top:16px;">
+          <a class="pill-btn" href="https://www.figma.com/proto/4cCdoKbX5x7e59eHLn2idn/Hackathon-2026?node-id=6-5&t=t8eUGSPUklerj63P-1" target="_blank" rel="noopener noreferrer">Open Figma prototype</a>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="cs-prose-section">
+    <h2>Outcome and next steps</h2>
+    <p>
+      Our team finished 2nd overall out of the hackathon entries at Birmingham City University.
+    </p>
+    <p>
+      <strong>Limits &amp; next steps:</strong> Because this was a one-day event, judges reviewed the prototype rather than people living with dementia. Next, I would run gentle sessions alongside carers to test whether AI-assisted family voice prompts feel warm or unsettling in daily use.
+    </p>
+
+    <details class="research-details">
+      <summary>Research details</summary>
+      <div class="research-details__body">
+        <p><strong>Event:</strong> Dementia Design Challenge Day, Birmingham City University, 12 February 2026.</p>
+        <p><strong>Competitor gap we mapped:</strong> Senior launchers like BIG Launcher and ONY enlarge buttons but still let shared tablets reshuffle layouts. Staff software like PointClickCare serves care workers, not residents.</p>
+        <p><strong>Design rule:</strong> 10-second auto-return timer brings Aisha safely back to her home screen if she pauses mid-flow.</p>
+      </div>
+    </details>
+  </section>
+
+  <nav class="cs-next-grid" aria-label="Case study navigation">
+    <a class="cs-next-card" href="../../case-studies.html">
+      <span>Index</span>
+      <strong>&larr; All case studies</strong>
+    </a>
+    <a class="cs-next-card" href="../navigating-the-city/">
+      <span>Next case study</span>
+      <strong>Navigating the City &rarr;</strong>
+    </a>
+  </nav>
+</main>
+
+<footer class="site-footer container">
+  <div class="footer-inner">
+    <span>&copy; 2026 Sumit Raj Giri · Bristol &amp; Birmingham, UK · Body text set in Atkinson Hyperlegible.</span>
+    <div class="footer-links">
+      <a href="../../index.html">Home</a>
+      <a href="../../case-studies.html">Case studies</a>
+      <a href="../../work.html">Visual work</a>
+      <a href="../../assets/cv/Sumit-Raj-Giri-CV.pdf" target="_blank" rel="noopener noreferrer">Download CV (PDF)</a>
+      <a href="https://www.linkedin.com/in/sumitrajgiri" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </div>
+  </div>
+</footer>
+
+<nav class="floating-dock" aria-label="Mobile quick navigation">
+  <div class="floating-dock__links">
+    <a href="../../index.html">Home</a>
+    <a href="../../case-studies.html">Case studies</a>
+    <a href="../../work.html">Visual work</a>
+    <a href="../../index.html#contact">Contact</a>
+  </div>
+</nav>
+
+<script type="module" src="../../scripts/exhibition.js"></script>
+</body>
+</html>

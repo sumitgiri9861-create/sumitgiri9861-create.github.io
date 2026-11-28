@@ -3,44 +3,38 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Sumit Raj Giri · UX Designer, Researcher &amp; Art Director</title>
-<meta name="description" content="Sumit Raj Giri · UX designer and researcher in Bristol, UK (MSc UX, Birmingham City University) with 4+ years in Nepal and remote Singapore design. Available for a 20-week UK UX placement from 25 January 2027 (no visa sponsorship required).">
+<title>Sumit Raj Giri · UX Designer &amp; Researcher</title>
+<meta name="description" content="Sumit Raj Giri is a UX designer and researcher in Bristol studying at Birmingham City University. Looking for a 20-week UX placement from 25 January 2027 (no visa sponsorship needed).">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Sumit Raj Giri · UX Designer, Researcher &amp; Art Director">
-<meta property="og:description" content="Homescreen+ (2nd Place), Drift, AccoBus WCAG AAA, Navigation Field Study, Ongoing MSc Dissertation, live WCAG contrast sandbox, and 29 verified design works.">
+<meta property="og:title" content="Sumit Raj Giri · UX Designer &amp; Researcher">
+<meta property="og:description" content="Homescreen+, Navigating the City, Drift, ongoing MSc dissertation, and AccoBus WCAG 2.2 AAA.">
 <meta property="og:url" content="https://sumitgiri.com.np/">
 <meta property="og:image" content="https://sumitgiri.com.np/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#fafafa">
+<meta name="theme-color" content="#faf7f2">
 <link rel="canonical" href="https://sumitgiri.com.np/">
+<link rel="preload" href="assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/instrument-serif-400i.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles/exhibition.css">
 </head>
 <body>
-<a class="skip-link" href="#main-content">Skip to main story</a>
+<a class="skip-link" href="#main-content">Skip to main content</a>
 
-<header class="site-header" aria-label="Primary site header">
+<header class="site-header" aria-label="Site header">
   <div class="container site-header__inner">
     <a class="brand-link" href="index.html">
       <span class="live-dot" aria-hidden="true"></span>
       <span>Sumit Raj Giri</span>
     </a>
 
-    <div class="header-meta" aria-label="Location and studio time">
-      <span>Bristol, UK · BCU Birmingham</span>
-      <span aria-hidden="true">/</span>
-      <span data-studio-clock>BKT --:--</span>
-    </div>
-
-    <nav class="header-nav" aria-label="Main navigation">
-      <a href="#stories">Stories</a>
-      <a href="#playground">Playground</a>
-      <a href="case-studies.html">UX Studies [5]</a>
-      <a href="work.html">Design Work [29]</a>
-      <a href="assets/cv/Sumit-Raj-Giri-CV.pdf" target="_blank" rel="noopener noreferrer">Download CV (PDF) &#8599;</a>
-      <a class="pill-btn pill-btn--dark" href="#contact">Say hello</a>
+    <nav class="header-nav" aria-label="Primary navigation">
+      <a href="case-studies.html">Case studies</a>
+      <a href="work.html">Visual work</a>
+      <a href="#human-story">About</a>
+      <a href="assets/cv/Sumit-Raj-Giri-CV.pdf" target="_blank" rel="noopener noreferrer">Download CV (PDF)</a>
+      <a class="pill-btn pill-btn--dark" href="#contact">Contact</a>
     </nav>
 
     <button class="pill-btn mobile-menu-btn" type="button" data-menu-open aria-expanded="false" aria-controls="nav-drawer">Menu</button>
@@ -49,458 +43,325 @@
 
 <aside class="nav-drawer" id="nav-drawer" hidden aria-label="Mobile menu">
   <div style="display:flex;justify-content:space-between;align-items:center;">
-    <span class="mono">Sumit Raj Giri</span>
+    <span style="font-weight:700;">Sumit Raj Giri</span>
     <button class="pill-btn" type="button" data-menu-close>Close</button>
   </div>
   <nav class="nav-drawer__links" aria-label="Mobile links">
-    <a href="#stories">UX &amp; Design Stories</a>
-    <a href="#playground">Interactive Playground</a>
-    <a href="case-studies.html">MSc UX Studies [5] &#8599;</a>
-    <a href="#human-story">Bhaktapur &rarr; Bristol</a>
-    <a href="work.html">Personal &amp; Brand Work [29]</a>
-    <a href="assets/cv/Sumit-Raj-Giri-CV.pdf" target="_blank" rel="noopener noreferrer">Download CV (PDF) &#8599;</a>
-    <a href="#contact">Say hello</a>
+    <a href="case-studies.html">Case studies</a>
+    <a href="#playground">Try it yourself</a>
+    <a href="work.html">Visual work</a>
+    <a href="#human-story">About</a>
+    <a href="photos.html">More photos</a>
+    <a href="assets/cv/Sumit-Raj-Giri-CV.pdf" target="_blank" rel="noopener noreferrer">Download CV (PDF)</a>
+    <a href="#contact">Contact</a>
   </nav>
-  <div style="display:flex;justify-content:space-between;align-items:center;font-family:var(--font-mono);font-size:11px;color:var(--muted);flex-wrap:wrap;gap:8px;">
+  <div style="display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--muted);flex-wrap:wrap;gap:8px;">
     <span>sumit.giri9861@gmail.com</span>
-    <span>20-week UX placement · Jan 2027</span>
+    <span>20-week UX placement from 25 Jan 2027</span>
   </div>
 </aside>
 
 <main id="main-content">
 
-  <!-- CHAPTER 01: STORY HERO + MOUSE-REACTIVE VISUAL SHOWREEL -->
-  <section class="hero container" aria-label="Introduction and visual reel">
+  <!-- HERO -->
+  <section class="hero container" aria-label="Introduction">
     <div class="hero__eyebrow-row">
-      <span class="mono" style="color:var(--muted);">Bristol &amp; Birmingham, UK · 20-Week UX Placement from 25 Jan 2027</span>
-      <span class="egg-pill" id="egg-counter" title="Explore hidden studio details across the page">
-        Studio details: <strong id="egg-count">0 / 4</strong>
-      </span>
+      <p class="availability-pill" style="margin:0;">Looking for a 20-week UX placement from 25 January 2027 · no visa sponsorship needed</p>
     </div>
 
     <div class="hero__statement-wrap">
-      <h1 class="hero__headline" id="manifesto-headline" data-scrub-manifesto>
-        UX designer and researcher building <span class="serif-i">accessible software</span> and print systems.
+      <h1 class="hero__headline" id="manifesto-headline">
+        I'm Sumit, a UX designer and researcher in <span class="serif-i hero-highlight">Bristol</span>.
       </h1>
 
-      <button class="hero__stamp-btn" type="button" id="stamp-egg-btn" aria-label="Flip handwritten studio stamp for an interactive detail">
-        <img src="assets/personal/mark-dsgn.png" alt="Things Dsygn handwritten monogram" width="640" height="555">
+      <button class="hero__stamp-btn" type="button" id="stamp-egg-btn" aria-label="Sumit hand-drawn mark">
+        <img src="assets/personal/mark-dsgn.png" alt="Things Design hand-drawn mark" width="640" height="555">
       </button>
     </div>
 
     <div class="hero__subrow">
       <p class="hero__subcopy">
-        Raised around Bhaktapur temple colors, I taught myself design from YouTube and spent four years designing for Nepal brands and Yirifi.ai (Singapore, remote). Now at BCU in Birmingham, my MSc UX work focuses on dementia care, accessible transit, and field-tested research.
+        I spent four years designing brands, packaging and campaigns in Nepal (plus remote work for Yirifi.ai). At Birmingham City University I design and test for <span class="hero-highlight">people technology often leaves out</span>: people living with dementia, wheelchair users, and visually impaired pedestrians.
       </p>
       <div class="hero__actions">
-        <a class="pill-btn pill-btn--dark" href="#playground">Try the playground &#8595;</a>
-        <a class="pill-btn" href="case-studies.html">5 MSc UX studies &#8599;</a>
-        <a class="pill-btn" href="assets/cv/Sumit-Raj-Giri-CV.pdf" target="_blank" rel="noopener noreferrer">Download CV (PDF) &#8599;</a>
+        <a class="pill-btn pill-btn--dark" href="#stories">Read my case studies &darr;</a>
+        <a class="pill-btn" href="assets/cv/Sumit-Raj-Giri-CV.pdf" target="_blank" rel="noopener noreferrer">Download CV (PDF)</a>
       </div>
     </div>
   </section>
 
-  <!-- 10-Second Horizontal Visual Hook -->
-  <div class="reel-strip-wrap" aria-label="Selected visual stream">
-    <div class="container reel-strip-head">
-      <span class="mono" style="color:var(--muted);">Selected Work Stream · Tap any frame to inspect &amp; read the craft story</span>
-      <a class="mono" href="work.html" style="color:var(--ink);">View all 29 &rarr;</a>
-    </div>
-    <div class="hero-reel" id="hero-reel">
-      <button class="reel-tile" type="button" data-story-open="accobus-story">
-        <div class="reel-tile__frame"><img src="assets/ux/accobus-tablet.jpg" alt="AccoBus WCAG 2.2 AAA wheelchair tablet interface" width="1400" height="898" fetchpriority="high"></div>
-        <div class="reel-tile__meta"><span class="reel-tile__title">AccoBus WCAG AAA</span><span class="reel-tile__cat">Solo UX</span></div>
-      </button>
-      <button class="reel-tile" type="button" data-work-open="valentines-rotary">
-        <div class="reel-tile__frame">
-          <picture>
-            <source type="image/webp" srcset="assets/work/s/ssd-personal-valentines-phone-560.webp 560w, assets/work/ssd-personal-valentines-phone.webp 1120w" sizes="280px">
-            <img src="assets/work/s/ssd-personal-valentines-phone-560.jpg" alt="Check In On Your Loved Ones red rotary telephone poster" width="1120" height="1400">
-          </picture>
-        </div>
-        <div class="reel-tile__meta"><span class="reel-tile__title">Check In On Your Loved Ones</span><span class="reel-tile__cat">Personal</span></div>
-      </button>
-      <button class="reel-tile" type="button" data-story-open="drift-story">
-        <div class="reel-tile__frame"><img src="assets/ux/drift-level3.jpg" alt="Drift iOS Dynamic Island boundary prototype screen" width="415" height="900"></div>
-        <div class="reel-tile__meta"><span class="reel-tile__title">Drift iOS Boundaries</span><span class="reel-tile__cat">MSc UX</span></div>
-      </button>
-      <button class="reel-tile" type="button" data-work-open="tattva-jaggery-packaging">
-        <div class="reel-tile__frame"><img src="assets/work/s/tattva-jaggery-packaging-560.jpg" alt="Tattva Farms Jaggery packaging and campaign visual" width="1600" height="864"></div>
-        <div class="reel-tile__meta"><span class="reel-tile__title">Tattva Farms Packaging</span><span class="reel-tile__cat">Brand</span></div>
-      </button>
-      <button class="reel-tile" type="button" data-work-open="nepali-girl-bruise">
-        <div class="reel-tile__frame"><img src="assets/work/s/gdrive-concept-nepali-girl-560.jpg" alt="Blood Bruise Devanagari typography poster" width="960" height="1200"></div>
-        <div class="reel-tile__meta"><span class="reel-tile__title">Blood Bruise</span><span class="reel-tile__cat">Personal</span></div>
-      </button>
-      <button class="reel-tile" type="button" data-work-open="f1-leclerc">
-        <div class="reel-tile__frame"><img src="assets/work/s/behance-f1-leclerc-560.jpg" alt="Charles Leclerc Scuderia Ferrari crimson smoke poster" width="1152" height="1440"></div>
-        <div class="reel-tile__meta"><span class="reel-tile__title">Charles Leclerc &times; Ferrari</span><span class="reel-tile__cat">Personal</span></div>
-      </button>
-      <button class="reel-tile" type="button" data-work-open="soaltee-magazine">
-        <div class="reel-tile__frame"><img src="assets/work/s/gdrive-print-soaltee-magazine-560.jpg" alt="Soaltee Hotels six-property wedding print advertisement mockup" width="1920" height="1493"></div>
-        <div class="reel-tile__meta"><span class="reel-tile__title">Soaltee Wedding Print Ad</span><span class="reel-tile__cat">Brand</span></div>
-      </button>
-      <button class="reel-tile" type="button" data-work-open="f1-hamilton">
-        <div class="reel-tile__frame"><img src="assets/work/s/behance-f1-hamilton-560.jpg" alt="Lewis Hamilton Scuderia Ferrari amber silhouette poster" width="1152" height="1440"></div>
-        <div class="reel-tile__meta"><span class="reel-tile__title">Lewis Hamilton &times; Ferrari</span><span class="reel-tile__cat">Personal</span></div>
-      </button>
-    </div>
-  </div>
-
-  <!-- CHAPTER 02: SELECTED STORIES (2-UP CARDS OR INLINE LIST ACCORDIONS) -->
+  <!-- SECTION 1: CASE STUDIES -->
   <section class="section-band container" id="stories" aria-labelledby="stories-h">
     <div class="section-top">
       <div>
-        <p class="mono section-kicker">01 / UX &amp; Design Stories</p>
-        <h2 class="section-title" id="stories-h">Five projects: what we tested and what changed.</h2>
+        <p class="section-kicker" style="color:var(--brick);font-weight:700;">Selected work</p>
+        <h2 class="section-title" id="stories-h">Case studies</h2>
+        <p class="section-desc" style="margin-top:8px;">What I researched, what I found, and what I changed because of it.</p>
       </div>
-      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;">
-        <div class="segmented" role="group" aria-label="Switch stories display mode">
-          <button type="button" data-stories-view="cards" aria-pressed="true">Visual Stories</button>
-          <button type="button" data-stories-view="list" aria-pressed="false">List Index</button>
-        </div>
+      <div class="stories-controls">
+        <a class="pill-btn" href="case-studies.html">All 5 case studies</a>
+        <a class="pill-btn" href="work.html">Visual work</a>
       </div>
     </div>
 
-    <div class="stories-grid" id="stories-cards"></div>
-    <div class="story-accordion-list" id="stories-list" hidden></div>
-    <div class="row-hover-preview" id="row-hover-preview" data-visible="false" aria-hidden="true">
-      <img id="row-hover-img" src="" alt="">
+    <div class="stories-grid stories-grid--featured" id="stories-featured"></div>
+    <div class="stories-grid stories-grid--secondary" id="stories-secondary"></div>
+
+    <div class="visual-strip-block">
+      <div class="visual-strip-head">
+        <div>
+          <p class="section-kicker" style="margin-bottom:4px;font-weight:700;color:var(--brick);">Visual work</p>
+          <h3 style="margin:0;font-size:clamp(22px,2.4vw,30px);">Posters &amp; brand work</h3>
+          <p style="margin:6px 0 0;color:var(--muted);">Four years of client and personal work: packaging, hotel campaigns, healthcare print and posters.</p>
+        </div>
+        <a class="pill-btn" href="work.html">See all visual work &rarr;</a>
+      </div>
+      <div class="visual-strip-grid" id="visual-work-strip"></div>
     </div>
   </section>
 
-  <!-- CHAPTER 03: THE DESIGNER'S PLAYGROUND -->
-  <section class="section-band playground-section" id="playground" aria-labelledby="play-h">
-    <div class="container">
-      <div class="section-top">
-        <div>
-          <p class="mono section-kicker">02 / The Designer's Playground</p>
-          <h2 class="section-title" id="play-h">Test the prototypes and tools live in your browser.</h2>
+  <!-- SECTION 2: TRY IT YOURSELF -->
+  <section class="section-band container" id="playground" aria-labelledby="play-h">
+    <div class="section-top">
+      <div>
+        <p class="section-kicker" style="color:var(--brick);font-weight:700;">Interactive prototypes</p>
+        <h2 class="section-title" id="play-h">Try it yourself</h2>
+        <p class="section-desc" style="margin-top:8px;">Three small prototypes that run in your browser.</p>
+      </div>
+    </div>
+
+    <div class="play-mobile-tabs" role="tablist" aria-label="Switch prototype">
+      <button type="button" role="tab" data-play-tab="drift" aria-selected="true">Drift cues</button>
+      <button type="button" role="tab" data-play-tab="wcag" aria-selected="false">Colour checker</button>
+      <button type="button" role="tab" data-play-tab="desk" aria-selected="false">Print table</button>
+    </div>
+
+    <div class="playground-stack" id="playground-stack" data-mobile-toy="drift">
+      <!-- TOY 1: DRIFT -->
+      <article class="play-module" id="drift-toy" data-toy="drift">
+        <div class="play-module__top">
+          <div>
+            <h3 class="play-module__title">Drift: stopping cues in the Dynamic Island</h3>
+            <p class="play-module__sub">All four interviewees had deleted strict phone blockers. Try steps one to four, or hold to feel the bedtime check-in.</p>
+            <div class="topic-pills" style="margin-top:10px;">
+              <span class="topic-pill">iOS Interaction</span>
+              <span class="topic-pill">Dynamic Island</span>
+            </div>
+          </div>
+          <a class="pill-btn" href="case-studies/drift/">Read Drift case study &rarr;</a>
         </div>
-        <p class="section-desc">
-          Three live interactive pieces right in your browser: Drift's 4-stage Dynamic Island prototype, a public WCAG 2.2 AAA dyslexia tool from AccoBus, and an uncropped print carousel.
-        </p>
-      </div>
 
-      <!-- Dedicated Mobile Switcher (<= 768px) -->
-      <div class="play-mobile-tabs" id="playground-mobile-tabs" role="group" aria-label="Switch playground tool on phone">
-        <button type="button" data-play-tab="drift" aria-pressed="true">01 · Drift iOS</button>
-        <button type="button" data-play-tab="wcag" aria-pressed="false">02 · WCAG AAA</button>
-        <button type="button" data-play-tab="desk" aria-pressed="false">03 · Prints</button>
-      </div>
+        <div class="drift-toy-grid" data-island-sim>
+          <div style="display:grid;gap:12px;">
+            <div class="island-controls" role="group" aria-label="Drift nudge level">
+              <button class="island-btn" type="button" data-island-lvl="L1" aria-pressed="true">
+                <span class="island-btn__k">Step 1 · Gentle</span>
+                <span class="island-btn__v">18m time nudge</span>
+              </button>
+              <button class="island-btn" type="button" data-island-lvl="L2" aria-pressed="false">
+                <span class="island-btn__k">Step 2 · Choice</span>
+                <span class="island-btn__v">10-second breather</span>
+              </button>
+              <button class="island-btn" type="button" data-island-lvl="L3" aria-pressed="false">
+                <span class="island-btn__k">Step 3 · Structure</span>
+                <span class="island-btn__v">3-minute wrap-up</span>
+              </button>
+              <button class="island-btn" type="button" data-island-lvl="L4" aria-pressed="false">
+                <span class="island-btn__k">Step 4 · Bedtime</span>
+                <span class="island-btn__v">Hold to continue</span>
+              </button>
+            </div>
 
-      <div class="playground-stack" id="playground-stack" data-mobile-toy="drift">
+            <div class="island-readout">
+              <strong style="font-size:16px;" data-island-code>Step 1: Notice</strong>
+              <p style="margin:0;color:var(--muted);" data-island-body>The Dynamic Island shows your active minutes briefly without locking the screen.</p>
+              <button class="hold-unlock-btn" type="button" id="hold-unlock-btn">
+                <span class="hold-unlock-btn__fill" id="hold-unlock-fill" aria-hidden="true"></span>
+                <span id="hold-unlock-label" style="position:relative;">Press &amp; hold 1.5s to test the step 4 pause</span>
+              </button>
+            </div>
+          </div>
 
-        <!-- TOY 01: DRIFT DYNAMIC ISLAND + HOLD-TO-UNLOCK -->
-        <article class="play-module" id="toy-drift">
-          <div class="play-module__top">
+          <div class="phone-wrap">
+            <div class="phone-shell">
+              <div class="phone-screen">
+                <div class="dyn-island" data-island-pill data-mode="compact">
+                  <div class="dyn-island__row">
+                    <span>DRIFT</span>
+                    <span class="dyn-island__dot" data-island-badge>18m active</span>
+                  </div>
+                  <p class="dyn-island__title" data-island-title>18 minutes continuous</p>
+                  <div class="dyn-island__pills" data-island-pills></div>
+                </div>
+                <img data-island-screen src="assets/ux/drift-level3.jpg" alt="Drift app interface screen" width="415" height="900">
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- TOY 2: WCAG CONTRAST & DYSLEXIA CHECKER -->
+      <article class="play-module" id="toy-wcag" data-toy="wcag">
+        <div class="play-module__top">
+          <div>
+            <h3 class="play-module__title">Contrast and dyslexia colour checker</h3>
+            <p class="play-module__sub">Built for AccoBus to check Level AAA contrast, text zoom, and warm backgrounds from Rello &amp; Bigham (2017).</p>
+            <div class="topic-pills" style="margin-top:10px;">
+              <span class="topic-pill">WCAG 2.2 AAA</span>
+              <span class="topic-pill">Dyslexia readability</span>
+            </div>
+          </div>
+          <a class="pill-btn" href="case-studies/accobus/">Read AccoBus case study &rarr;</a>
+        </div>
+
+        <div class="wcag-grid">
+          <div class="wcag-controls">
             <div>
-              <span class="mono" style="color:var(--muted);">Toy 01 · Micro-Interaction Prototype</span>
-              <h3 class="play-module__title">Drift: 4-Stage Dynamic Island Escalation</h3>
-              <p class="play-module__sub">From our BCU primary research (n=20 survey, 4 interviews): 65% scrolled 1h+ past 9 PM, and 0 of 20 felt helped by blockers. Test stages L1 to L4 and hold L4 to feel effort-based friction.</p>
-            </div>
-            <a class="pill-btn" href="case-studies.html#drift">Full Drift case study &#8599;</a>
-          </div>
-
-          <div class="drift-toy-grid" data-island-sim>
-            <div style="display:grid;gap:14px;">
-              <div class="island-controls" role="group" aria-label="Test Drift escalation stages">
-                <button class="island-btn" type="button" data-island-lvl="L1" aria-pressed="true">
-                  <span class="island-btn__k">L1 · NOTICE</span>
-                  <span class="island-btn__v">18m Gentle Haptic Cue</span>
-                </button>
-                <button class="island-btn" type="button" data-island-lvl="L2" aria-pressed="false">
-                  <span class="island-btn__k">L2 · PAUSE</span>
-                  <span class="island-btn__v">10-Second Conscious Reset</span>
-                </button>
-                <button class="island-btn" type="button" data-island-lvl="L3" aria-pressed="false">
-                  <span class="island-btn__k">L3 · STRUCTURE</span>
-                  <span class="island-btn__v">3-Minute Finish Mode</span>
-                </button>
-                <button class="island-btn" type="button" data-island-lvl="L4" aria-pressed="false">
-                  <span class="island-btn__k">L4 · CONTAIN</span>
-                  <span class="island-btn__v">Hold to Override</span>
-                </button>
-              </div>
-
-              <div class="island-readout">
-                <span class="mono" data-island-code style="color:var(--signal);">L1 · NOTICE</span>
-                <p style="margin:0;font-size:14px;" data-island-body>Dynamic Island expands for 1–2s with "18m active" and a soft haptic cue, then auto-shrinks. Restores time awareness on screen.</p>
-                <button class="hold-unlock-btn" type="button" id="hold-unlock-btn">
-                  <span class="hold-unlock-btn__fill" id="hold-unlock-fill" aria-hidden="true"></span>
-                  <span id="hold-unlock-label" style="position:relative;z-index:1;">Press &amp; hold 1.25s to test L4 deliberate override</span>
-                </button>
-              </div>
+              <p style="margin:0 0 8px;font-size:14px;font-weight:700;">Background presets</p>
+              <div class="preset-strip" id="wcag-presets"></div>
             </div>
 
-            <div class="phone-wrap">
-              <div class="phone-shell" aria-label="Interactive iPhone Dynamic Island simulation">
-                <div class="phone-screen">
-                  <div class="dyn-island" data-island-pill data-mode="compact">
-                    <div class="dyn-island__row">
-                      <span><span class="dyn-island__dot">&#9632;</span> DRIFT</span>
-                      <span data-island-badge>18m active</span>
-                    </div>
-                    <p class="dyn-island__title" data-island-title>18 Minutes Continuous</p>
-                    <div class="dyn-island__pills" data-island-pills>
-                      <span class="dyn-island__pill">Auto-shrinks 2s</span>
-                      <span class="dyn-island__pill dyn-island__pill--hi">No lock</span>
-                    </div>
-                  </div>
-                  <img data-island-screen src="assets/ux/drift-level3.jpg" alt="Drift iOS screen" width="415" height="900">
-                </div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- TOY 02: SOFTWARE AS A GIFT · ACCOBUS WCAG 2.2 AAA TOOL -->
-        <article class="play-module" id="toy-wcag">
-          <div class="play-module__top">
-            <div>
-              <span class="mono" style="color:var(--signal);">Toy 02 · Software as a Gift (Built from AccoBus WCAG 2.2 AAA)</span>
-              <h3 class="play-module__title">Dyslexia Tint &amp; WCAG 2.2 Contrast Sandbox</h3>
-              <p class="play-module__sub">Born from Kieran (ADHD &amp; dyslexia, warm tints backed by Rello &amp; Baeza-Yates) and Marcus (44&times;44px targets) in AccoBus. Test 7:1 AAA pairs, 200% zoom reflow, and copy ready-to-use CSS tokens.</p>
-            </div>
-            <button class="pill-btn pill-btn--dark" type="button" id="wcag-copy-btn">Copy CSS Tokens</button>
-          </div>
-
-          <div class="wcag-grid">
-            <div class="wcag-controls">
-              <div>
-                <span class="mono" style="display:block;margin-bottom:8px;color:var(--muted);">Research &amp; Studio Presets</span>
-                <div class="preset-strip" id="wcag-presets" role="group" aria-label="Accessible palette presets"></div>
-              </div>
-
-              <div class="wcag-inputs">
-                <div class="wcag-input-box">
-                  <label class="mono" for="wcag-bg-hex">Surface Hex</label>
-                  <div class="wcag-color-row">
-                    <input type="color" id="wcag-bg-picker" value="#FBE7D0" aria-label="Surface color picker">
-                    <input type="text" id="wcag-bg-hex" value="#FBE7D0" maxlength="7">
-                  </div>
-                </div>
-                <div class="wcag-input-box">
-                  <label class="mono" for="wcag-ink-hex">Ink Hex</label>
-                  <div class="wcag-color-row">
-                    <input type="color" id="wcag-ink-picker" value="#1A1A1F" aria-label="Ink color picker">
-                    <input type="text" id="wcag-ink-hex" value="#1A1A1F" maxlength="7">
-                  </div>
-                </div>
-              </div>
-
+            <div class="wcag-inputs">
               <div class="wcag-input-box">
-                <div style="display:flex;justify-content:space-between;">
-                  <label class="mono" for="wcag-zoom-range">SC 1.4.4 / 1.4.10 Zoom Reflow</label>
-                  <span class="mono" id="wcag-zoom-label">115%</span>
+                <label for="wcag-bg-hex">Background colour</label>
+                <div class="wcag-color-row">
+                  <input id="wcag-bg-picker" type="color" value="#FBE7D0" aria-label="Background colour picker">
+                  <input id="wcag-bg-hex" type="text" value="#FBE7D0" maxlength="7" aria-label="Background hex code">
                 </div>
-                <input type="range" id="wcag-zoom-range" min="100" max="200" step="5" value="115">
               </div>
-
-              <div class="wcag-toggles">
-                <button class="pill-btn" type="button" id="wcag-spacing-btn" aria-pressed="true">Dyslexia Tracking On</button>
-                <button class="pill-btn" type="button" id="wcag-targets-btn" aria-pressed="false">Show 44px Targets (SC 2.5.8)</button>
+              <div class="wcag-input-box">
+                <label for="wcag-ink-hex">Text colour</label>
+                <div class="wcag-color-row">
+                  <input id="wcag-ink-picker" type="color" value="#1A1A1F" aria-label="Text colour picker">
+                  <input id="wcag-ink-hex" type="text" value="#1A1A1F" maxlength="7" aria-label="Text hex code">
+                </div>
               </div>
-              <p class="mono" id="wcag-copy-status" role="status" aria-live="polite" style="margin:0;color:var(--muted);"></p>
             </div>
 
-            <div class="wcag-preview is-dyslexia" id="wcag-preview" style="background:#FBE7D0;color:#1A1A1F;">
-              <div class="wcag-scorebar">
-                <div>
-                  <span class="mono" style="display:block;opacity:0.75;">Contrast Ratio</span>
-                  <span class="wcag-ratio" id="wcag-ratio-num">14.2 : 1</span>
-                </div>
-                <div class="wcag-badges">
-                  <span class="wcag-badge" id="wcag-aa-normal">AA Normal PASS</span>
-                  <span class="wcag-badge" id="wcag-aaa-normal">AAA Normal PASS</span>
-                  <span class="wcag-badge" id="wcag-aa-large">AA Large PASS</span>
-                </div>
-              </div>
+            <div class="wcag-input-box">
+              <label for="wcag-zoom-range" style="display:flex;justify-content:space-between;">
+                <span>Text size zoom (SC 1.4.4)</span>
+                <strong id="wcag-zoom-label">100%</strong>
+              </label>
+              <input id="wcag-zoom-range" type="range" min="100" max="200" step="10" value="100">
+            </div>
 
-              <div id="wcag-sample-copy" style="font-size:18px;">
-                <strong style="display:block;font-size:1.25em;margin-bottom:6px;">Route 126 · Stop D · Wheelchair Bay Free</strong>
-                <p style="margin:0;">Warm peach and cream grounds cut pure-white glare for dyslexic readers while keeping 7:1 AAA contrast outdoors.</p>
-              </div>
+            <div class="wcag-toggles">
+              <button class="pill-btn" type="button" id="wcag-spacing-btn" aria-pressed="false">Wide letter spacing: off</button>
+              <button class="pill-btn" type="button" id="wcag-targets-btn" aria-pressed="false">Show 44px touch targets</button>
+              <button class="pill-btn pill-btn--dark" type="button" id="wcag-copy-btn">Copy CSS</button>
+            </div>
+            <p class="brief-status" id="wcag-copy-status" role="status" aria-live="polite"></p>
+          </div>
 
-              <div style="display:flex;flex-wrap:wrap;gap:10px;padding-top:6px;">
-                <button class="wcag-demo-btn" type="button">Pre-activate Ticket</button>
-                <button class="wcag-demo-btn" type="button">AR Camera Mode</button>
+          <div class="wcag-preview" id="wcag-preview" style="background:#FBE7D0;color:#1A1A1F;">
+            <div class="wcag-scorebar">
+              <span class="wcag-ratio" id="wcag-ratio-num">14.25 : 1</span>
+              <div class="wcag-badges">
+                <span class="wcag-badge" id="wcag-aa-normal">AA Normal (4.5) PASS</span>
+                <span class="wcag-badge" id="wcag-aaa-normal">AAA Normal (7.0) PASS</span>
+                <span class="wcag-badge" id="wcag-aa-large">AA Large (3.0) PASS</span>
               </div>
+            </div>
+
+            <div class="wcag-sample">
+              <h4 style="margin:0 0 8px;">Route 126 to Birmingham (Stop D)</h4>
+              <p id="wcag-sample-copy" style="margin:0;">
+                Wheelchair bay is free. Ramp working. Warm tinted backgrounds help reduce visual glare when reading bus updates at a busy stop.
+              </p>
+            </div>
+
+            <div class="wcag-target-demo" style="display:flex;flex-wrap:wrap;gap:12px;">
+              <button class="wcag-demo-btn" type="button">Pre-activate ticket (44px)</button>
+              <button class="wcag-demo-btn" type="button">Speak stop update (44px)</button>
             </div>
           </div>
-        </article>
+        </div>
+      </article>
 
-        <!-- TOY 03: TACTILE STUDIO DESK + LOUPE (DESKTOP) / SWIPE DECK (PHONE) -->
-        <article class="play-module" id="toy-desk">
-          <div class="play-module__top">
-            <div>
-              <span class="mono" style="color:var(--muted);">Toy 03 · Tactile Studio Table</span>
-              <h3 class="play-module__title">Inspect Uncropped Print &amp; Campaign Plates</h3>
-              <p class="play-module__sub">On desktop: drag prints or toggle the loupe lens. On phones: swipe smoothly through 10 uncropped prints and tap any frame to read its full design story.</p>
-            </div>
-            <div style="display:flex;flex-wrap:wrap;gap:8px;">
-              <button class="pill-btn" type="button" id="lt-loupe-btn" aria-pressed="false">Loupe Lens</button>
-              <button class="pill-btn" type="button" id="lt-shuffle-btn">Shuffle</button>
-              <button class="pill-btn pill-btn--dark" type="button" id="lt-tidy-btn">Tidy Desk</button>
+      <!-- TOY 3: PRINT & BRAND TABLE -->
+      <article class="play-module" id="studio-desk" data-toy="desk">
+        <div class="play-module__top">
+          <div>
+            <h3 class="play-module__title">Print and brand work: drag the prints around</h3>
+            <p class="play-module__sub">Drag the prints on the table, hover with the magnifier on desktop to check print details, or tap View to inspect full size.</p>
+            <p class="desktop-best-note">Drag &amp; magnifier work best on desktop — swipe left or right here on phone.</p>
+            <div class="topic-pills" style="margin-top:10px;">
+              <span class="topic-pill">Print &amp; Packaging</span>
+              <span class="topic-pill">Poster Craft</span>
             </div>
           </div>
-          <div class="light-table-stage" id="light-table-stage" aria-label="Interactive gallery table of 10 featured designs"></div>
-        </article>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="pill-btn" type="button" id="lt-loupe-btn" aria-pressed="false">Magnifier on hover</button>
+            <button class="pill-btn" type="button" id="lt-shuffle-btn">Scatter</button>
+            <button class="pill-btn" type="button" id="lt-tidy-btn">Line up</button>
+          </div>
+        </div>
 
+        <div class="light-table-stage" id="light-table-stage" aria-label="Interactive print and poster table"></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- SECTION 3: ABOUT ME -->
+  <section class="section-band story-band container" id="human-story" data-sky="daylight" aria-labelledby="story-h">
+    <div class="section-top">
+      <div>
+        <p class="section-kicker" style="color:var(--brick);font-weight:700;">About me</p>
+        <h2 class="section-title" id="story-h">Bhaktapur temples to UK UX research</h2>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="pill-btn" type="button" id="sky-toggle-btn" aria-pressed="false">Dusk mode</button>
+        <a class="pill-btn" href="photos.html">Hike photos</a>
+      </div>
+    </div>
+
+    <div class="human-spread">
+      <figure class="portrait-card" style="margin:0;">
+        <img src="assets/personal/portrait-sumit.jpg" alt="Sumit Raj Giri looking out over the ocean at sunset" width="576" height="768" loading="lazy">
+        <figcaption style="padding-top:10px;font-size:14px;color:var(--muted);">
+          Evening walk by the water
+        </figcaption>
+      </figure>
+
+      <div class="story-prose">
+        <p>
+          I grew up in Bhaktapur and used to walk round the temples just to look at the colours and carving. That's what got me into design. I taught myself Photoshop and Illustrator from YouTube, then spent four years as a designer in Nepal: at Project A, Sudha Group and, remotely, Yirifi.ai in Singapore, plus freelance work for Tattva Farms, HAMS Hospital, WiFi Nepal and Outbox Creatives.
+        </p>
+        <p>
+          In 2026 I moved to the UK to study UX at Birmingham City University, and I live in Bristol. My dissertation looks at how phones can describe busy streets to visually impaired people without overwhelming them. I'm looking for a 20-week, full-time UX placement starting 25 January 2027 (no visa sponsorship needed), then graduate UX roles.
+        </p>
+        <p>
+          Outside work I hike, photograph the night sky, and watch more anime than I should.
+        </p>
+        <div class="topic-pills">
+          <span class="topic-pill">Bhaktapur &rarr; Bristol</span>
+          <span class="topic-pill">4 Years Brand &amp; Product</span>
+          <span class="topic-pill">BCU MSc UX</span>
+        </div>
+        <div style="padding-top:8px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;">
+          <img class="brush-signoff mark-day-only" src="assets/personal/mark-brush.png" alt="Design Things hand-drawn red and black logo" width="640" height="447">
+          <img class="brush-signoff mark-dusk-only" src="assets/personal/mark-brush-dark.png" alt="Design Things hand-drawn light and red logo" width="640" height="447">
+          <a class="pill-btn" href="photos.html">See Annapurna hike clips &amp; photos &rarr;</a>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- CHAPTER 04: THE HUMAN STORY + DAYLIGHT/DUSK HIMALAYAN FIELD FILMS -->
-  <section class="section-band story-band" id="human-story" data-sky="daylight" aria-labelledby="human-h">
-    <div class="container">
-      <div class="section-top">
-        <div>
-          <p class="mono section-kicker">03 / The Person Behind The Work</p>
-          <h2 class="section-title" id="human-h">Bhaktapur &rarr; Kathmandu &rarr; Bristol &amp; Birmingham.</h2>
-        </div>
-        <button class="pill-btn" type="button" id="sky-toggle-btn" aria-pressed="false">Stargazing Sky: Dusk</button>
-      </div>
-
-      <div class="human-spread">
-        <div class="portrait-card">
-          <img src="assets/personal/portrait-sumit.jpg" alt="Sumit Raj Giri looking out over the ocean at sunset" width="576" height="768" loading="lazy">
-        </div>
-
-        <div class="story-prose">
-          <div class="brush-signoff">
-            <img class="mark-day-only" src="assets/personal/mark-brush.png" alt="Design Things handwritten brush signature" width="640" height="471" loading="lazy">
-            <img class="mark-dusk-only" src="assets/personal/mark-brush-dark.png" alt="Design Things handwritten brush signature" width="640" height="471" loading="lazy">
-          </div>
-          <p class="story-prose__lead">
-            “I visited Bhaktapur temples as a kid just for the colors and craft. Learning Photoshop from YouTube turned that curiosity into how I design today.”
-          </p>
-          <p>
-            Growing up in Bhaktapur around brick temples, I learned Photoshop and Illustrator from YouTube tutorials. Over four years in Nepal, including remote work for Yirifi.ai in Singapore, I designed for Sudha Group, Project A, and Ezer Commerce. Freelance clients included Tattva Farms, HAMS Hospital, WiFi Nepal, and Outbox Creatives, alongside my personal poster studies.
-          </p>
-          <p>
-            Now in Bristol, I am completing my MSc in User Experience Design at Birmingham City University. My studies focus on accessibility, assistive technology, and outdoor field evaluation using SUS, NASA-TLX, and SPSS. I'm looking for a 20-week, full-time UX placement starting 25 January 2027 (no visa sponsorship required), then graduate product or research roles.
-          </p>
-          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-top:2px;" aria-label="Off-screen interests">
-            <span class="mono" style="color:var(--muted);">Off-screen:</span>
-            <span class="egg-pill">Hikes &amp; Long Walks</span>
-            <span class="egg-pill">Stargazing</span>
-            <span class="egg-pill">Movies &amp; Anime</span>
-            <span class="egg-pill">Video Games</span>
-          </div>
-          <div style="display:flex;flex-wrap:wrap;gap:10px;padding-top:6px;">
-            <a class="pill-btn" href="assets/cv/Sumit-Raj-Giri-CV.pdf" target="_blank" rel="noopener noreferrer">Download CV (PDF) &#8599;</a>
-            <a class="pill-btn" href="https://www.linkedin.com/in/sumit-giri-4b048321b" target="_blank" rel="noopener noreferrer">LinkedIn &#8599;</a>
-            <a class="pill-btn" href="https://www.behance.net/SumitGiri_" target="_blank" rel="noopener noreferrer">Behance &#8599;</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- 3 Himalayan Field Loops (Balanced 3fr-6fr-3fr Grid) -->
-      <div class="reels-grid">
-        <article class="video-card" data-video-reel>
-          <div class="video-card__box">
-            <video muted loop playsinline preload="none" width="360" height="640">
-              <source src="assets/video/phewa-boat.mp4" type="video/mp4">
-            </video>
-            <img class="video-card__poster" src="assets/video/phewa-boat-poster.jpg" alt="Solitary red boat drifting across misty Phewa Lake" width="506" height="900" loading="lazy">
-            <span class="video-card__status">LOOPING</span>
-            <span class="video-card__progress" aria-hidden="true"></span>
-          </div>
-          <div class="plate-meta"><h4>Phewa Lake Mist</h4><span>Pokhara · 9:16</span></div>
-        </article>
-
-        <div class="reels-center-stack">
-          <article class="video-card" data-video-reel>
-            <div class="video-card__box">
-              <video muted loop playsinline preload="none" width="640" height="360">
-                <source src="assets/video/annapurna-dawn.mp4" type="video/mp4">
-              </video>
-              <img class="video-card__poster" src="assets/video/annapurna-dawn-poster.jpg" alt="First light across Annapurna and Machapuchare peaks" width="900" height="506" loading="lazy">
-              <span class="video-card__status">LOOPING</span>
-              <span class="video-card__progress" aria-hidden="true"></span>
-            </div>
-            <div class="plate-meta"><h4>Twin Peak Dawn Alpenglow</h4><span>Annapurna · 16:9</span></div>
-          </article>
-
-          <div class="reels-note-card">
-            <span class="mono" style="color:var(--signal);">Off The Clock · Hikes, Walks &amp; Night Skies</span>
-            <h3>Trails, stargazing, cinema, and outdoor light</h3>
-            <p>Dawn hikes in Annapurna and night-sky photography taught me how natural light and pacing work outdoors. Tap any clip to pause, or switch Dusk mode on above.</p>
-            <div style="display:flex;flex-wrap:wrap;gap:8px;padding-top:4px;">
-              <a class="pill-btn" href="https://www.behance.net/gallery/124832925/Motion-Design" target="_blank" rel="noopener noreferrer">Motion Reel on Behance &#8599;</a>
-            </div>
-          </div>
-        </div>
-
-        <article class="video-card" data-video-reel>
-          <div class="video-card__box">
-            <video muted loop playsinline preload="none" width="360" height="640">
-              <source src="assets/video/ghandruk-peak.mp4" type="video/mp4">
-            </video>
-            <img class="video-card__poster" src="assets/video/ghandruk-peak-poster.jpg" alt="Ghandruk slate roofs under sunlit snow ridge" width="506" height="900" loading="lazy">
-            <span class="video-card__status">LOOPING</span>
-            <span class="video-card__progress" aria-hidden="true"></span>
-          </div>
-          <div class="plate-meta"><h4>Slate Roofs &amp; Snow Ridge</h4><span>Ghandruk · 9:16</span></div>
-        </article>
-      </div>
-
-      <!-- 8 Uncropped Himalayan Stills (Swipe Carousel on Mobile <= 600px) -->
-      <div style="margin-bottom:16px;display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;">
-        <span class="mono" style="color:var(--muted);">Field Index [F01–F08] · Pokhara &amp; Annapurna Massif (Tap any frame to inspect)</span>
-      </div>
-      <div class="field-grid">
-        <button class="field-btn" type="button" data-field-id="field-machapuchare-glow">
-          <img src="assets/personal/field-machapuchare-glow.jpg" alt="Machapuchare sunrise alpenglow" width="800" height="1200" loading="lazy">
-          <span class="mono">F01 · Alpenglow</span>
-        </button>
-        <button class="field-btn" type="button" data-field-id="field-ice-wall">
-          <img src="assets/personal/field-ice-wall.jpg" alt="Annapurna South glacier wall" width="800" height="1200" loading="lazy">
-          <span class="mono">F02 · Glacier Wall</span>
-        </button>
-        <button class="field-btn" type="button" data-field-id="field-snow-dome">
-          <img src="assets/personal/field-snow-dome.jpg" alt="Rounded snow crest under overcast sky" width="800" height="1200" loading="lazy">
-          <span class="mono">F03 · Cloud Dome</span>
-        </button>
-        <button class="field-btn" type="button" data-field-id="field-dusk-spire">
-          <img src="assets/personal/field-dusk-spire.jpg" alt="Machapuchare spire at dusk" width="800" height="1200" loading="lazy">
-          <span class="mono">F04 · Dusk Spire</span>
-        </button>
-        <button class="field-btn" type="button" data-field-id="field-ink-peak">
-          <img src="assets/personal/field-ink-peak.jpg" alt="Monochrome silver mist mountain study" width="800" height="1200" loading="lazy">
-          <span class="mono">F05 · Ink Peak</span>
-        </button>
-        <button class="field-btn" type="button" data-field-id="field-annapurna-dawn">
-          <img src="assets/personal/field-annapurna-dawn.jpg" alt="Wide Annapurna sunrise panorama" width="1200" height="800" loading="lazy">
-          <span class="mono">F06 · Panorama</span>
-        </button>
-        <button class="field-btn" type="button" data-field-id="field-ghandruk-slate">
-          <img src="assets/personal/field-ghandruk-slate.jpg" alt="Ghandruk stone roof village" width="1200" height="800" loading="lazy">
-          <span class="mono">F07 · Slate Village</span>
-        </button>
-        <button class="field-btn" type="button" data-field-id="field-glacial-crest">
-          <img src="assets/personal/field-glacial-crest.jpg" alt="Annapurna South valley cloud crest" width="1200" height="800" loading="lazy">
-          <span class="mono">F08 · Valley Crest</span>
-        </button>
-      </div>
-    </div>
-  </section>
-
-  <!-- CHAPTER 05: ALWAYS-OPEN NETLIFY CONTACT -->
+  <!-- SECTION 4: CONTACT -->
   <section class="section-band container" id="contact" aria-labelledby="contact-h" style="border-bottom:0;">
     <div class="contact-layout">
       <div>
-        <p class="mono section-kicker">04 / Let's Talk</p>
-        <h2 class="section-title" id="contact-h">Hiring a UX Placement, UX Researcher, or Visual Designer?</h2>
+        <p class="section-kicker" style="color:var(--brick);font-weight:700;">Contact</p>
+        <h2 class="section-title" id="contact-h">Hiring for a UX placement or graduate UX role?</h2>
         <a class="contact-mail" href="mailto:sumit.giri9861@gmail.com">sumit.giri9861@gmail.com</a>
         <p class="section-desc" style="margin-bottom:20px;">
-          Based in Bristol (studying at BCU Birmingham) and open to Bristol, Bath, Birmingham, London, or anywhere in the UK. Available for a 20-week, full-time UX placement starting 25 January 2027 (no visa sponsorship required).
+          Looking for a 20-week UX placement from 25 January 2027 (no visa sponsorship needed). Open to Bristol, Bath, Birmingham or anywhere in the UK.
         </p>
         <div style="display:flex;flex-wrap:wrap;gap:10px;">
-          <button class="pill-btn" type="button" id="copy-mail-btn">Copy Email</button>
-          <a class="pill-btn" href="assets/cv/Sumit-Raj-Giri-CV.pdf" target="_blank" rel="noopener noreferrer">Download CV (PDF) &#8599;</a>
-          <a class="pill-btn" href="work.html">Personal &amp; Brand Work [29] &#8599;</a>
+          <button class="pill-btn" type="button" id="copy-mail-btn">Copy email</button>
+          <a class="pill-btn" href="assets/cv/Sumit-Raj-Giri-CV.pdf" target="_blank" rel="noopener noreferrer">Download CV (PDF)</a>
+          <a class="pill-btn" href="https://www.linkedin.com/in/sumitrajgiri" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         </div>
       </div>
 
@@ -510,33 +371,33 @@
         <p hidden><label>Do not fill this out: <input name="bot-field"></label></p>
 
         <div class="brief-field">
-          <label for="bf-name">Your Name / Studio</label>
-          <input id="bf-name" name="name" type="text" placeholder="Alex / Hiring Team" required>
+          <label for="bf-name">Your name or team</label>
+          <input id="bf-name" name="name" type="text" placeholder="Hiring team / company" required>
         </div>
         <div class="brief-field">
-          <label for="bf-email">Reply Email</label>
+          <label for="bf-email">Reply email</label>
           <input id="bf-email" name="email" type="email" placeholder="you@company.com" required>
         </div>
         <div class="brief-field">
-          <label for="bf-scope">What Are We Working On?</label>
+          <label for="bf-scope">Role or topic</label>
           <select id="bf-scope" name="scope">
-            <option>UK UX Design / Research Placement</option>
-            <option>Product / UX Design Role</option>
-            <option>Art Direction &amp; Brand Design</option>
-            <option>Accessibility Audit (WCAG 2.2)</option>
+            <option>20-week UX placement (25 Jan 2027)</option>
+            <option>Graduate UX design / research role</option>
+            <option>Accessibility audit (WCAG 2.2)</option>
+            <option>Visual or brand design</option>
           </select>
         </div>
         <div class="brief-field">
-          <label for="bf-timeline">Timeline</label>
-          <input id="bf-timeline" name="timeline" type="text" placeholder="Late Jan 2027 · 20 weeks">
+          <label for="bf-timeline">Start date or timeline</label>
+          <input id="bf-timeline" name="timeline" type="text" placeholder="25 Jan 2027 · 20 weeks">
         </div>
         <div class="brief-field brief-field--full">
-          <label for="bf-notes">Message or Role Details</label>
-          <textarea id="bf-notes" name="notes" rows="4" placeholder="Say hello, share a role link, or describe the project..." required></textarea>
+          <label for="bf-notes">Message</label>
+          <textarea id="bf-notes" name="notes" rows="4" placeholder="Tell me a little about the role, team, or project..." required></textarea>
         </div>
         <div class="brief-field--full" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
           <p class="brief-status" id="brief-status" role="status" aria-live="polite"></p>
-          <button class="pill-btn pill-btn--dark" type="submit">Send Message &rarr;</button>
+          <button class="pill-btn pill-btn--dark" type="submit">Send message &rarr;</button>
         </div>
       </form>
     </div>
@@ -546,79 +407,37 @@
 
 <footer class="site-footer container">
   <div class="footer-inner">
-    <span>&copy; 2026 Sumit Raj Giri · Things I Design</span>
-    <span data-studio-clock>BKT --:--</span>
+    <span>&copy; 2026 Sumit Raj Giri · Bristol &amp; Birmingham, UK · Body text set in Atkinson Hyperlegible.</span>
     <div class="footer-links">
-      <a href="case-studies.html">UX Studies [5]</a>
-      <a href="work.html">Design Work [29]</a>
+      <a href="case-studies.html">Case studies</a>
+      <a href="work.html">Visual work</a>
+      <a href="photos.html">Hike photos</a>
       <a href="assets/cv/Sumit-Raj-Giri-CV.pdf" target="_blank" rel="noopener noreferrer">Download CV (PDF)</a>
-      <a href="https://www.linkedin.com/in/sumit-giri-4b048321b" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://www.linkedin.com/in/sumitrajgiri" target="_blank" rel="noopener noreferrer">LinkedIn</a>
       <a href="https://www.behance.net/SumitGiri_" target="_blank" rel="noopener noreferrer">Behance</a>
-      <a href="https://instagram.com/thingsidesign.np" target="_blank" rel="noopener noreferrer">Instagram</a>
     </div>
   </div>
 </footer>
 
-<!-- Floating Pill Dock (Desktop) / Full-Width App Tab Bar (Mobile <= 768px) -->
-<nav class="floating-dock" aria-label="Quick navigation dock">
-  <img class="floating-dock__avatar" src="assets/personal/portrait-sumit.jpg" alt="Sumit Raj Giri" width="34" height="34">
-  <div class="floating-dock__marquee" aria-hidden="true">
-    <div class="floating-dock__track">
-      TEMPLE COLORS &rarr; YOUTUBE SELF-TAUGHT · MSC UX @ BCU · HIKES · STARGAZING · MOVIES · ANIME · GAMES &nbsp;&bull;&nbsp; TEMPLE COLORS &rarr; YOUTUBE SELF-TAUGHT · MSC UX @ BCU · HIKES · STARGAZING · MOVIES · ANIME · GAMES &nbsp;&bull;&nbsp;
-    </div>
-  </div>
+<!-- Mobile Only Bottom Bar -->
+<nav class="floating-dock" aria-label="Mobile quick navigation">
   <div class="floating-dock__links">
     <a href="#main-content">Home</a>
-    <a href="#playground">Play</a>
-    <a href="case-studies.html">UX [5]</a>
-    <a href="work.html">Work [29]</a>
+    <a href="case-studies.html">Case studies</a>
+    <a href="work.html">Visual work</a>
+    <a href="#contact">Contact</a>
   </div>
 </nav>
 
-<!-- Pacôme Color-Blocked Slide-Up Story Sheet -->
-<dialog class="story-sheet" id="story-sheet" aria-labelledby="sheet-title">
-  <div class="story-sheet__bar">
-    <span class="mono" id="sheet-meta">01 · STORY</span>
-    <div style="display:flex;align-items:center;gap:10px;">
-      <a class="story-sheet__close" id="sheet-deep-link" href="case-studies.html">Open full study &#8599;</a>
-      <button class="story-sheet__close" type="button" id="sheet-close-btn">Close (Esc)</button>
-    </div>
-  </div>
-  <div class="story-sheet__wrap">
-    <div class="story-sheet__hero">
-      <div>
-        <p class="mono" id="sheet-role" style="margin:0 0 10px;opacity:0.8;"></p>
-        <h2 class="story-sheet__title" id="sheet-title">Story Title</h2>
-        <p class="mono" id="sheet-proof" style="margin:16px 0 0;opacity:0.9;"></p>
-      </div>
-      <div class="story-sheet__blocks">
-        <div class="story-sheet__card">
-          <h4>01 · REAL HUMAN CONTEXT</h4>
-          <p id="sheet-context"></p>
-        </div>
-        <div class="story-sheet__card">
-          <h4>02 · THE CRAFT DECISION</h4>
-          <p id="sheet-craft"></p>
-        </div>
-      </div>
-    </div>
-    <div class="story-sheet__gallery" id="sheet-gallery"></div>
-    <div style="display:flex;justify-content:space-between;align-items:center;padding-top:20px;border-top:1px solid rgba(255,255,255,0.18);">
-      <img src="assets/personal/mark-dsgn-dark.png" alt="Things Dsygn studio stamp" width="74" height="64" style="width:74px;height:auto;opacity:0.9;">
-      <button class="story-sheet__close" type="button" id="sheet-next-btn">Next story &rarr;</button>
-    </div>
-  </div>
-</dialog>
-
-<!-- Uncropped Media Lightbox -->
+<!-- Uncropped Lightbox -->
 <dialog class="media-viewer" id="media-viewer" aria-labelledby="mv-title">
   <div class="viewer-bar">
     <div>
-      <span class="mono" id="mv-folio" style="color:#a1a1aa;">01 / 29</span>
-      <strong id="mv-title" style="margin-left:10px;font-weight:500;">Plate</strong>
+      <span class="mono" id="mv-folio" style="color:#d4d4d8;">01 / 29</span>
+      <strong id="mv-title" style="margin-left:10px;font-weight:500;">Work preview</strong>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
-      <button class="viewer-btn" type="button" id="mv-wall-btn" aria-pressed="false" hidden>Wall Mockup</button>
+      <button class="viewer-btn" type="button" id="mv-wall-btn" aria-pressed="false" hidden>Wall mockup</button>
       <button class="viewer-btn" type="button" id="mv-zoom-btn" aria-pressed="false">Zoom</button>
       <button class="viewer-btn" type="button" id="mv-prev-btn" aria-label="Previous item">&larr;</button>
       <button class="viewer-btn" type="button" id="mv-next-btn" aria-label="Next item">&rarr;</button>
@@ -626,7 +445,7 @@
     </div>
   </div>
   <div class="viewer-stage" id="mv-stage">
-    <img id="mv-img" src="" alt="">
+    <img id="mv-img" src="assets/personal/mark-brush.png" alt="Full-size preview">
   </div>
   <div class="viewer-foot">
     <span id="mv-note"></span>

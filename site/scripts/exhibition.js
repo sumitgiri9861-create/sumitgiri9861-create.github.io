@@ -8,27 +8,23 @@ import {
   BUS_PERSONAS,
   FIELD_NOTES,
   STORIES,
+  VISUAL_HIGHLIGHTS,
+  DESK_SHORT_TITLES,
   WCAG_PRESETS,
 } from './works-data.js';
 
 const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
-
-function initStudioClock() {
-  const els = document.querySelectorAll('[data-studio-clock]');
-  if (!els.length) return;
-  const fmt = new Intl.DateTimeFormat('en-GB', {
-    timeZone: 'Asia/Kathmandu',
-    hour: '2-digit',
-    minute: '2-digit',
-    hour12: false,
-  });
-  const tick = () => {
-    const str = `BKT ${fmt.format(new Date())} +05:45`;
-    els.forEach((el) => { el.textContent = str; });
-  };
-  tick();
-  setInterval(tick, 15000);
-}
+const ROOT = document.documentElement.dataset.root || '';
+const assetUrl = (p) => {
+  if (!p) return '';
+  if (p.startsWith('http') || p.startsWith('data:') || p.startsWith('/')) return p;
+  return `${ROOT}${p}`;
+};
+const rootSrcset = (w) => {
+  const s = buildSrcset(w);
+  if (!ROOT || !s) return s;
+  return s.replaceAll('assets/', `${ROOT}assets/`);
+};
 
 function initNavDrawer() {
   const drawer = document.getElementById('nav-drawer');
@@ -52,18 +48,7 @@ function initNavDrawer() {
   });
 }
 
-function createEggTracker() {
-  const countEl = document.getElementById('egg-count');
-  const found = new Set();
-  const mark = (id) => {
-    if (!id || found.has(id)) return;
-    found.add(id);
-    if (countEl) {
-      countEl.textContent = found.size === 4 ? '4 / 4 unlocked' : `${found.size} / 4`;
-    }
-  };
-  return mark;
-}
+function markNoop() {}
 
 /* --------------------------------------------------------------------------
    Unified Uncropped Lightbox Viewer (#media-viewer)
@@ -99,7 +84,7 @@ function initMediaViewer() {
       mvStage.classList.remove('is-wall-mode');
       wallBtn?.setAttribute('aria-pressed', 'false');
     }
-    mvImg.src = item.full;
+    mvImg.src = assetUrl(item.full);
     mvImg.alt = `${item.title}${item.medium ? ` — ${item.medium}` : ''}`;
     if (mvFolio) mvFolio.textContent = `${item.folio || '01'} / ${String(list.length).padStart(2, '0')}`;
     if (mvTitle) mvTitle.textContent = item.title;
@@ -190,27 +175,9 @@ function initHeroStage(viewer, markEgg) {
     stampBtn.addEventListener('click', () => {
       flipped = !flipped;
       stampBtn.style.transform = flipped ? 'rotate(6deg) scale(1.06)' : 'rotate(-4deg)';
-      stampBtn.style.borderColor = flipped ? '#d92626' : '';
+      stampBtn.style.borderColor = flipped ? '#b23a2b' : '';
       markEgg('stamp');
     });
-  }
-
-  const reel = document.getElementById('hero-reel');
-  if (reel && !prefersReduced) {
-    let isDown = false;
-    let startX = 0;
-    let scrollL = 0;
-    reel.addEventListener('pointerdown', (e) => {
-      if (e.target.closest('button')) return;
-      isDown = true;
-      startX = e.pageX;
-      scrollL = reel.scrollLeft;
-    });
-    reel.addEventListener('pointermove', (e) => {
-      if (!isDown) return;
-      reel.scrollLeft = scrollL - (e.pageX - startX);
-    });
-    window.addEventListener('pointerup', () => { isDown = false; });
   }
 
   document.querySelectorAll('[data-work-open]').forEach((btn) =>
@@ -219,187 +186,54 @@ function initHeroStage(viewer, markEgg) {
 }
 
 /* --------------------------------------------------------------------------
-   Chapter 2: Selected Stories (Visual Cards, List Accordions & Color Sheet)
+   Chapter 2: Selected Work (2-Tier UX Case Studies + Visual Craft Strip)
    -------------------------------------------------------------------------- */
-function initStories(markEgg) {
-  const cardsEl = document.getElementById('stories-cards');
-  const listEl = document.getElementById('stories-list');
-  const viewBtns = document.querySelectorAll('[data-stories-view]');
-  const hoverBox = document.getElementById('row-hover-preview');
-  const hoverImg = document.getElementById('row-hover-img');
+function initStories() {
+  const featuredEl = document.getElementById('stories-featured');
+  const secondaryEl = document.getElementById('stories-secondary');
+  const visualEl = document.getElementById('visual-work-strip');
 
-  const sheet = document.getElementById('story-sheet');
-  const sheetMeta = document.getElementById('sheet-meta');
-  const sheetRole = document.getElementById('sheet-role');
-  const sheetTitle = document.getElementById('sheet-title');
-  const sheetProof = document.getElementById('sheet-proof');
-  const sheetContext = document.getElementById('sheet-context');
-  const sheetCraft = document.getElementById('sheet-craft');
-  const sheetGallery = document.getElementById('sheet-gallery');
-  const sheetDeep = document.getElementById('sheet-deep-link');
-  const sheetClose = document.getElementById('sheet-close-btn');
-  const sheetNext = document.getElementById('sheet-next-btn');
-
-  let activeStoryIdx = 0;
-  let lastTrigger = null;
-
-  function openStorySheet(id, triggerEl = null) {
-    if (!sheet) return;
-    const i = STORIES.findIndex((s) => s.id === id);
-    activeStoryIdx = i >= 0 ? i : 0;
-    const s = STORIES[activeStoryIdx];
-    lastTrigger = triggerEl || document.activeElement;
-
-    sheet.style.setProperty('--sheet-bg', s.sheetBg);
-    sheet.style.setProperty('--sheet-ink', s.sheetInk);
-    sheet.style.setProperty('--sheet-muted', s.sheetMuted);
-    sheet.style.setProperty('--sheet-accent', s.sheetAccent);
-    sheet.style.setProperty('--sheet-card', s.sheetCardBg);
-
-    if (sheetMeta) sheetMeta.textContent = `${s.index} · ${s.discipline} · ${s.year}`;
-    if (sheetRole) sheetRole.textContent = s.role;
-    if (sheetTitle) sheetTitle.textContent = s.title;
-    if (sheetProof) sheetProof.textContent = s.proof;
-    if (sheetContext) sheetContext.textContent = s.context;
-    if (sheetCraft) sheetCraft.textContent = s.craftMove;
-    if (sheetDeep) sheetDeep.href = s.deepLink || 'work.html';
-
-    if (sheetGallery) {
-      sheetGallery.innerHTML = s.gallery.map((g) => `
-        <figure class="story-sheet__fig">
-          <img src="${g.src}" alt="${g.caption}" width="${g.w}" height="${g.h}" loading="lazy">
-          <figcaption>${g.caption}</figcaption>
-        </figure>
-      `).join('');
-    }
-
-    if (!sheet.open) sheet.showModal();
-    sheet.scrollTop = 0;
-  }
-
-  sheetClose?.addEventListener('click', () => {
-    sheet?.close();
-    if (lastTrigger && typeof lastTrigger.focus === 'function') lastTrigger.focus({ preventScroll: true });
-  });
-  sheetNext?.addEventListener('click', () => {
-    const next = STORIES[(activeStoryIdx + 1) % STORIES.length];
-    openStorySheet(next.id, lastTrigger);
-  });
-  sheet?.addEventListener('cancel', (e) => {
-    e.preventDefault();
-    sheet.close();
-    if (lastTrigger && typeof lastTrigger.focus === 'function') lastTrigger.focus({ preventScroll: true });
-  });
-
-  document.querySelectorAll('[data-story-open]').forEach((btn) =>
-    btn.addEventListener('click', () => openStorySheet(btn.dataset.storyOpen, btn))
-  );
-
-  if (cardsEl) {
-    cardsEl.innerHTML = STORIES.map((s) => `
-      <article class="story-card">
-        <div class="story-card__media">
-          <img src="${s.cover}" alt="${s.title}" width="${s.coverW}" height="${s.coverH}" loading="lazy">
+  const cardHtml = (s, eager = false) => `
+    <article class="story-card" data-tint="${s.tint || 'paper'}">
+      <a class="story-card__media" data-tint="${s.tint || 'paper'}" href="${assetUrl(s.deepLink)}">
+        <img src="${assetUrl(s.cover)}" alt="${s.title}" width="${s.coverW}" height="${s.coverH}" loading="${eager ? 'eager' : 'lazy'}">
+      </a>
+      <div class="story-card__body">
+        <div>
+          <p class="story-card__kicker">${s.kicker}</p>
+          <h3 class="story-card__title"><a href="${assetUrl(s.deepLink)}">${s.title}</a></h3>
         </div>
-        <div class="story-card__body">
-          <div class="story-card__meta">
-            <span class="mono">${s.index} · ${s.discipline}</span>
-            <span class="mono">${s.year}</span>
-          </div>
-          <h3 class="story-card__title">${s.title}</h3>
-          <p class="story-card__tagline">${s.tagline}</p>
-          <div class="story-card__foot">
-            <button class="pill-btn pill-btn--dark" type="button" data-story-trigger="${s.id}">Read story sheet &rarr;</button>
-            <a class="mono" href="${s.deepLink}" style="color:var(--muted);">Details &#8599;</a>
-          </div>
-        </div>
-      </article>
-    `).join('');
-
-    cardsEl.addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-story-trigger]');
-      if (btn) openStorySheet(btn.dataset.storyTrigger, btn);
-    });
-  }
-
-  if (listEl) {
-    listEl.innerHTML = STORIES.map((s) => `
-      <div class="story-row" data-story-id="${s.id}">
-        <button class="story-row__trigger" type="button" aria-expanded="false" aria-controls="panel-${s.id}">
-          <span class="story-row__num">${s.index}</span>
-          <span class="story-row__title">${s.title}</span>
-          <span class="story-row__disc">${s.discipline}</span>
-          <span class="story-row__year">${s.year}</span>
-          <span class="story-row__plus" aria-hidden="true">+</span>
-        </button>
-        <div class="story-row__panel" id="panel-${s.id}" hidden>
-          <div class="story-row__copy">
-            <p><strong>Context</strong>${s.context}</p>
-            <p><strong>Craft Move</strong>${s.craftMove}</p>
-          </div>
-          <div class="story-row__strip">
-            ${s.gallery.map((g) => `<div class="story-row__slide"><img src="${g.src}" alt="${g.caption}" width="${g.w}" height="${g.h}" loading="lazy"></div>`).join('')}
-          </div>
-          <div>
-            <button class="pill-btn pill-btn--dark" type="button" data-list-sheet="${s.id}">Open color-blocked story sheet &rarr;</button>
-          </div>
+        <p class="story-card__tagline">${s.tagline}</p>
+        ${Array.isArray(s.topics) && s.topics.length ? `<div class="topic-pills">${s.topics.map((t) => `<span class="topic-pill">${t}</span>`).join('')}</div>` : ''}
+        <div class="story-card__foot">
+          <span style="font-size:14px;color:var(--muted);">${s.discipline} · ${s.year}</span>
+          <a class="pill-btn pill-btn--dark" href="${assetUrl(s.deepLink)}" aria-label="Read case study: ${s.title}">Read case study &rarr;</a>
         </div>
       </div>
-    `).join('');
+    </article>
+  `;
 
-    listEl.addEventListener('click', (e) => {
-      const openSheetBtn = e.target.closest('[data-list-sheet]');
-      if (openSheetBtn) {
-        openStorySheet(openSheetBtn.dataset.listSheet, openSheetBtn);
-        return;
-      }
-      const triggerBtn = e.target.closest('.story-row__trigger');
-      if (!triggerBtn) return;
-      const row = triggerBtn.closest('.story-row');
-      const panel = row?.querySelector('.story-row__panel');
-      const plus = triggerBtn.querySelector('.story-row__plus');
-      if (!panel) return;
-      const nextOpen = panel.hidden;
-      panel.hidden = !nextOpen;
-      triggerBtn.setAttribute('aria-expanded', String(nextOpen));
-      if (plus) plus.textContent = nextOpen ? '−' : '+';
-    });
-
-    listEl.addEventListener('mouseover', (e) => {
-      if (!hoverBox || !hoverImg) return;
-      const row = e.target.closest('.story-row');
-      if (!row) return;
-      const s = STORIES.find((x) => x.id === row.dataset.storyId);
-      if (!s) return;
-      hoverImg.src = s.cover;
-      hoverBox.setAttribute('data-visible', 'true');
-    });
-
-    listEl.addEventListener('mousemove', (e) => {
-      if (!hoverBox || hoverBox.getAttribute('data-visible') !== 'true') return;
-      const x = Math.min(window.innerWidth - 260, e.clientX + 24);
-      const y = Math.min(window.innerHeight - 310, Math.max(70, e.clientY - 120));
-      hoverBox.style.left = `${x}px`;
-      hoverBox.style.top = `${y}px`;
-    });
-
-    listEl.addEventListener('mouseleave', () => hoverBox?.setAttribute('data-visible', 'false'));
+  if (featuredEl) {
+    featuredEl.innerHTML = STORIES.filter((s) => s.tier === 'featured').map((s, idx) => cardHtml(s, idx === 0)).join('');
   }
-
-  viewBtns.forEach((b) =>
-    b.addEventListener('click', () => {
-      const mode = b.dataset.storiesView;
-      viewBtns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-      if (cardsEl && listEl) {
-        cardsEl.hidden = mode === 'list';
-        listEl.hidden = mode !== 'list';
-        hoverBox?.setAttribute('data-visible', 'false');
-      }
-    })
-  );
-
-  // Return helper just in case external triggers want story sheets
-  return { openStorySheet };
+  if (secondaryEl) {
+    secondaryEl.innerHTML = STORIES.filter((s) => s.tier === 'secondary').map((s) => cardHtml(s, false)).join('');
+  }
+  if (visualEl) {
+    visualEl.innerHTML = VISUAL_HIGHLIGHTS.map((v) => `
+      <a class="visual-strip-card" href="${assetUrl('work.html')}#${v.id}">
+        <div class="visual-strip-card__frame">
+          <img src="${assetUrl(v.img)}" alt="${v.title}" width="${v.w}" height="${v.h}" loading="lazy">
+        </div>
+        <div>
+          <h3 class="visual-strip-card__title">${v.title}</h3>
+          <p class="visual-strip-card__client">${v.client}</p>
+          <div class="topic-pills" style="margin-top:8px;"><span class="topic-pill">${v.topic || 'Visual craft'}</span></div>
+        </div>
+      </a>
+    `).join('');
+  }
+  return null;
 }
 
 /* --------------------------------------------------------------------------
@@ -432,7 +266,7 @@ function initDriftToy(markEgg) {
       }
       const scr = DRIFT_SCREENS.find((d) => d.id === st.screenId);
       if (screenImg && scr) {
-        screenImg.src = scr.img;
+        screenImg.src = assetUrl(scr.img);
         screenImg.alt = `Drift interface: ${scr.label}`;
       }
     };
@@ -447,12 +281,12 @@ function initDriftToy(markEgg) {
     if (holdBtn && holdFill && holdLabel) {
       let timer = null;
       let start = 0;
-      const DURATION = 1250;
+      const DURATION = 1500;
 
       const finish = () => {
         cancelAnimationFrame(timer);
         holdFill.style.width = '100%';
-        holdLabel.textContent = 'Deliberate override unlocked (L4 intentional friction felt)';
+        holdLabel.textContent = 'Opt-in pause unlocked — you felt the deliberate delay';
         applyLevel('L4');
         markEgg('drift-hold');
       };
@@ -489,7 +323,7 @@ function initDriftToy(markEgg) {
 }
 
 /* --------------------------------------------------------------------------
-   Toy 02: "Software as a Gift" — Live WCAG 2.2 Dyslexia & Contrast Tool
+   Toy 02: Live WCAG 2.2 Contrast & Dyslexia Reading Checker
    -------------------------------------------------------------------------- */
 function initWcagGiftTool(markEgg) {
   const presetsEl = document.getElementById('wcag-presets');
@@ -578,7 +412,7 @@ function initWcagGiftTool(markEgg) {
   spacingBtn?.addEventListener('click', () => {
     const on = preview.classList.toggle('is-dyslexia');
     spacingBtn.setAttribute('aria-pressed', String(on));
-    spacingBtn.textContent = on ? 'Dyslexia Tracking On' : 'Dyslexia Tracking Off';
+    spacingBtn.textContent = on ? 'Wide letter spacing: on' : 'Wide letter spacing: off';
   });
 
   targetsBtn?.addEventListener('click', () => {
@@ -608,7 +442,10 @@ function initMobilePlaygroundTabs() {
     btn.addEventListener('click', () => {
       const target = btn.dataset.playTab || 'drift';
       stack.dataset.mobileToy = target;
-      tabs.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      tabs.forEach((b) => {
+        b.setAttribute('aria-selected', String(b === btn));
+        b.removeAttribute('aria-pressed');
+      });
     });
   });
 }
@@ -624,20 +461,20 @@ function initStudioDesk(viewer) {
   const shuffleBtn = document.getElementById('lt-shuffle-btn');
   const tidyBtn = document.getElementById('lt-tidy-btn');
   const deskWorks = [
-    ...WORKS.filter((w) => w.group === 'personal').slice(0, 5),
     ...WORKS.filter((w) => w.group === 'brand').slice(0, 5),
+    ...WORKS.filter((w) => w.group === 'personal').slice(0, 5),
   ];
   let zTop = 20;
   const isPhone = () => window.innerWidth <= 768;
 
-  stage.innerHTML = deskWorks.map((w) => `
+  stage.innerHTML = deskWorks.map((w, i) => `
     <article class="desk-card" data-work-id="${w.id}">
       <div class="desk-card__frame" data-loupe-box>
-        <img src="${w.sm}" alt="${w.title}" width="${w.w}" height="${w.h}" loading="lazy">
-        <div class="desk-loupe" style="background-image:url('${w.full}');background-size:220%;" aria-hidden="true"></div>
+        <img src="${assetUrl(w.sm)}" alt="${w.title}" width="${w.w}" height="${w.h}" loading="lazy">
+        <div class="desk-loupe" style="background-image:url('${assetUrl(w.full)}');background-size:220%;" aria-hidden="true"></div>
       </div>
       <div class="desk-card__foot">
-        <span>${w.folio} · ${w.title.slice(0, 16)}</span>
+        <span>${String(i + 1).padStart(2, '0')} · ${DESK_SHORT_TITLES[w.id] || w.title}</span>
         <button type="button" data-desk-inspect="${w.id}">View</button>
       </div>
     </article>
@@ -755,7 +592,7 @@ function initHumanFieldStudio(viewer, markEgg) {
     const isDusk = band.dataset.sky !== 'dusk';
     band.dataset.sky = isDusk ? 'dusk' : 'daylight';
     skyBtn.setAttribute('aria-pressed', String(isDusk));
-    skyBtn.textContent = isDusk ? 'Stargazing Sky: Daylight' : 'Stargazing Sky: Dusk';
+    skyBtn.textContent = isDusk ? 'Daylight mode' : 'Dusk mode';
     if (isDusk) markEgg('sky-dusk');
   });
 
@@ -839,7 +676,7 @@ function initCaseStudyInteractive(viewer) {
     const showDrift = (idx) => {
       di = (idx + DRIFT_SCREENS.length) % DRIFT_SCREENS.length;
       const item = DRIFT_SCREENS[di];
-      driftImg.src = item.img;
+      driftImg.src = assetUrl(item.img);
       driftImg.alt = `Drift iOS screen — ${item.label}`;
       if (driftTitle) driftTitle.textContent = item.label;
       if (driftCap) driftCap.textContent = item.caption;
@@ -869,7 +706,7 @@ function initCaseStudyInteractive(viewer) {
     `).join('');
 
     const showWire = (src, cap) => {
-      if (busWireImg) busWireImg.src = src;
+      if (busWireImg) busWireImg.src = assetUrl(src);
       if (busWireCap && cap) busWireCap.textContent = cap;
       wireBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.busWire === src)));
     };
@@ -922,19 +759,19 @@ function initArchiveCatalog(viewer) {
   let activeMode = 'sheet';
 
   const cardMarkup = (w) => `
-    <li class="cat-card${w.isPoster ? ' cat-card--poster' : ''}" data-cat-id="${w.id}" tabindex="0" role="button" aria-label="Open ${w.title}">
+    <button type="button" class="cat-card${w.isPoster ? ' cat-card--poster' : ''}" data-cat-id="${w.id}">
       <div class="cat-card__thumb">
-        <img src="${w.thumb}" srcset="${buildSrcset(w)}" sizes="(max-width: 600px) 92vw, 30vw" alt="${w.title} — ${w.medium}" width="${w.w}" height="${w.h}" loading="lazy">
+        <img src="${assetUrl(w.thumb)}" srcset="${rootSrcset(w)}" sizes="(max-width: 600px) 92vw, 30vw" alt="${w.title} — ${w.medium}" width="${w.w}" height="${w.h}" loading="lazy">
       </div>
       <div class="cat-card__headrow">
-        <span class="mono" style="color:var(--muted);">${w.folio} · ${w.discipline}</span>
+        <span style="font-size:13px;font-weight:700;color:var(--brick);">${w.discipline}</span>
         ${w.isPoster ? '<span class="poster-hover-hint">Framed on hover</span>' : ''}
       </div>
-      <strong style="font-size:16px;font-weight:500;">${w.title}</strong>
-      <span class="cat-card__client" style="font-size:13px;color:var(--muted);">${w.client}</span>
+      <strong style="font-size:17px;font-weight:700;">${w.title}</strong>
+      <span class="cat-card__client" style="font-size:14px;color:var(--muted);">${w.client}</span>
       <p class="cat-card__explain">${w.note}</p>
-      <span class="cat-card__disc mono" style="color:var(--muted);">${w.medium} · ${w.dimensions}</span>
-    </li>
+      <div class="topic-pills"><span class="topic-pill">${w.medium}</span></div>
+    </button>
   `;
 
   function renderSection(id, kicker, title, desc, items) {
@@ -942,56 +779,56 @@ function initArchiveCatalog(viewer) {
       <div class="work-section-group" id="section-${id}">
         <div class="work-section-head">
           <div>
-            <p class="mono section-kicker">${kicker}</p>
+            <p class="section-kicker" style="color:var(--brick);font-weight:700;">${kicker}</p>
             <h2 class="work-section-title">${title}</h2>
           </div>
           <p class="section-desc">${desc}</p>
         </div>
-        <ol class="catalog-grid" data-mode="${activeMode}">${items.map(cardMarkup).join('')}</ol>
+        <div class="catalog-grid" data-mode="${activeMode}">${items.map(cardMarkup).join('')}</div>
       </div>
     `;
   }
 
   function render() {
     let totalShown = 0;
-  wrap.innerHTML = '';
+    wrap.innerHTML = '';
     if (activeCat === 'all') {
-      const personal = WORKS.filter((w) => w.group === 'personal');
       const brand = WORKS.filter((w) => w.group === 'brand');
-      totalShown = personal.length + brand.length;
+      const personal = WORKS.filter((w) => w.group === 'personal');
+      totalShown = brand.length + personal.length;
       wrap.innerHTML =
         renderSection(
-          'personal',
-          `01 / Personal Projects [${personal.length}]`,
-          'Personal Posters & Explorations',
-          'Self-initiated posters, F1 studies, music tributes, and 3D work. Hover any poster or toggle Wall Mockup above to view it framed.',
-          personal
+          'brand',
+          `Brand & client work · ${brand.length} pieces`,
+          'Brand campaigns, print & packaging',
+          'Commercial work across Nepal and remote clients in Singapore: Tattva Farms, Soaltee Hotels, HAMS Hospital, Naturo Earth, Daisuke, UIC, Luminous, KCM, and Enagic.',
+          brand
         ) +
         renderSection(
-          'brand',
-          `02 / Brand & Client Work [${brand.length}]`,
-          'Brand Campaigns, Print & Packaging',
-          'Commercial work for Nepal and Singapore brands (Tattva Farms, Soaltee Hotels, HAMS Hospital, Naturo Earth, Daisuke, UIC, Luminous, KCM, Enagic).',
-          brand
+          'personal',
+          `Personal posters & 3D · ${personal.length} pieces`,
+          'Personal posters & 3D studies',
+          'Self-initiated posters, Formula 1 studies, music tributes, and Maya 3D work. Hover a poster or toggle Wall mockup above to view it framed.',
+          personal
         );
-    } else if (activeCat === 'personal') {
-      const items = WORKS.filter((w) => w.group === 'personal');
-      totalShown = items.length;
-      wrap.innerHTML = renderSection(
-        'personal',
-        `01 / Personal Projects [${items.length}]`,
-        'Personal Posters & Explorations',
-        'Self-initiated posters, F1 studies, music tributes, and 3D work. Hover any poster or toggle Wall Mockup above to view it framed.',
-        items
-      );
     } else if (activeCat === 'brand') {
       const items = WORKS.filter((w) => w.group === 'brand');
       totalShown = items.length;
       wrap.innerHTML = renderSection(
         'brand',
-        `02 / Brand & Client Work [${items.length}]`,
-        'Brand Campaigns, Print & Packaging',
-        'Commercial packaging, brochures, hospitality print ads, and product campaigns ordered strongest first.',
+        `Brand & client work · ${items.length} pieces`,
+        'Brand campaigns, print & packaging',
+        'Commercial packaging, hospital leaflets, hotel ads, and product campaigns, strongest work first.',
+        items
+      );
+    } else if (activeCat === 'personal') {
+      const items = WORKS.filter((w) => w.group === 'personal');
+      totalShown = items.length;
+      wrap.innerHTML = renderSection(
+        'personal',
+        `Personal posters & 3D · ${items.length} pieces`,
+        'Personal posters & 3D studies',
+        'Self-initiated posters, Formula 1 studies, music tributes, and Maya 3D work. Hover a poster or toggle Wall mockup above to view it framed.',
         items
       );
     } else {
@@ -999,14 +836,14 @@ function initArchiveCatalog(viewer) {
       totalShown = items.length;
       wrap.innerHTML = renderSection(
         'print',
-        `03 / Print & Packaging [${items.length}]`,
-        'Tangible Print, Packaging & Spreads',
-        'Brochures, hotel print ads, carrier bags, product catalogues, and retail packaging designed for real paper folds and grocery shelves.',
+        `Print & packaging · ${items.length} pieces`,
+        'Print, packaging & spreads',
+        'Brochures, hotel print ads, carrier bags, catalogues, and grocery packaging designed for real print specs.',
         items
       );
     }
 
-    if (countEl) countEl.textContent = `SHOWING ${String(totalShown).padStart(2, '0')} OF ${WORKS.length}`;
+    if (countEl) countEl.textContent = `Showing ${totalShown} of ${WORKS.length}`;
     catBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.catBtn === activeCat)));
     modeBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.modeBtn === activeMode)));
   }
@@ -1042,7 +879,7 @@ function initContactForm() {
     try {
       await navigator.clipboard.writeText(STUDIO.email);
       copyMailBtn.textContent = 'Copied email';
-      setTimeout(() => { copyMailBtn.textContent = 'Copy Email'; }, 1600);
+      setTimeout(() => { copyMailBtn.textContent = 'Copy email'; }, 1600);
     } catch {}
   });
 
@@ -1096,12 +933,11 @@ function initContactForm() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  initStudioClock();
   initNavDrawer();
-  const markEgg = createEggTracker();
+  const markEgg = markNoop;
   const viewer = initMediaViewer();
   initHeroStage(viewer, markEgg);
-  initStories(markEgg);
+  initStories();
   initMobilePlaygroundTabs();
   initDriftToy(markEgg);
   initWcagGiftTool(markEgg);
