@@ -439,7 +439,7 @@ try {
   })()`);
   console.log('CASE STUDIES 1440:', JSON.stringify(csState));
   if (csState.sw > csState.iw || !csState.sections) throw new Error(`Case Studies 1440 check failed: ${JSON.stringify(csState)}`);
-  if (csState.driftTitle !== '06 · Controls (L1/L2)') throw new Error(`Drift stepper failed: ${csState.driftTitle}`);
+  if (csState.driftTitle !== '06 · L1/L2 Trigger Settings') throw new Error(`Drift stepper failed: ${csState.driftTitle}`);
   if (!csState.personaBadge?.includes('PARTIALLY SIGHTED')) throw new Error(`AccoBus persona failed: ${csState.personaBadge}`);
   if (!csState.busSrcAfterPersona?.includes('accobus-journey.jpg') || !csState.busSrcAfterWire?.includes('accobus-tablet.jpg')) {
     throw new Error(`AccoBus wireframe switch failed: ${JSON.stringify(csState)}`);
@@ -466,7 +466,8 @@ try {
     const posterCount = document.querySelectorAll('.cat-card--poster').length;
     const hasTattva = Boolean(document.querySelector('[data-cat-id="tattva-jaggery-packaging"]'));
     const hasLipbalm = Boolean(document.querySelector('[data-cat-id="natures-lipbalm"]'));
-    const hasRemovedFlex = Boolean(document.querySelector('[data-cat-id*="worldlink"], [data-cat-id*="daraz"]'));
+    const hasDaisuke = Boolean(document.querySelector('[data-cat-id="daisuke-ac"]'));
+    const hasRemovedFlex = Boolean(document.querySelector('[data-cat-id*="worldlink"], [data-cat-id*="daraz"], [data-cat-id*="pizza-kid"], [data-cat-id*="arna-lager"], [data-cat-id*="the-runner"], [data-cat-id*="nike-zoomx"]'));
     const croppedBefore = [...document.querySelectorAll('.cat-card__thumb img')].filter((img) => {
       const ir = img.getBoundingClientRect();
       const pr = img.parentElement.getBoundingClientRect();
@@ -490,6 +491,7 @@ try {
       posterCount,
       hasTattva,
       hasLipbalm,
+      hasDaisuke,
       hasRemovedFlex,
       croppedBefore,
       countPersonal,
@@ -501,7 +503,7 @@ try {
     };
   })()`);
   console.log('WORK 1440:', JSON.stringify(workState));
-  if (workState.personalCards !== 12 || workState.brandCards !== 18 || workState.totalCards !== 30 || workState.emptyExplains > 0 || workState.posterCount !== 11 || !workState.hasTattva || !workState.hasLipbalm || workState.hasRemovedFlex || workState.croppedBefore > 0 || workState.countPersonal !== 'SHOWING 12 OF 30' || workState.countBrand !== 'SHOWING 18 OF 30' || workState.countPrint !== 'SHOWING 08 OF 30' || workState.modeList !== 'list' || workState.sw > workState.iw) {
+  if (workState.personalCards !== 11 || workState.brandCards !== 18 || workState.totalCards !== 29 || workState.emptyExplains > 0 || workState.posterCount !== 10 || !workState.hasTattva || !workState.hasLipbalm || !workState.hasDaisuke || workState.hasRemovedFlex || workState.croppedBefore > 0 || workState.countPersonal !== 'SHOWING 11 OF 29' || workState.countBrand !== 'SHOWING 18 OF 29' || workState.countPrint !== 'SHOWING 08 OF 29' || workState.modeList !== 'list' || workState.sw > workState.iw) {
     throw new Error(`Work page check failed: ${JSON.stringify(workState)}`);
   }
   await snap('v7-work-1440.png');

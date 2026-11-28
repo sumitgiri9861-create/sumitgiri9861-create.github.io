@@ -954,6 +954,7 @@ function initArchiveCatalog(viewer) {
 
   function render() {
     let totalShown = 0;
+  wrap.innerHTML = '';
     if (activeCat === 'all') {
       const personal = WORKS.filter((w) => w.group === 'personal');
       const brand = WORKS.filter((w) => w.group === 'brand');
@@ -963,14 +964,14 @@ function initArchiveCatalog(viewer) {
           'personal',
           `01 / Personal Projects [${personal.length}]`,
           'Personal Posters & Explorations',
-          'Self-initiated posters, F1 studies, music tributes, and 3D work. Hover any poster — or switch Wall Mockup on above — to preview it hung inside a framed gallery wall.',
+          'Self-initiated posters, F1 studies, music tributes, and 3D work. Hover any poster or toggle Wall Mockup above to view it framed.',
           personal
         ) +
         renderSection(
           'brand',
           `02 / Brand & Client Work [${brand.length}]`,
           'Brand Campaigns, Print & Packaging',
-          'Commercial work produced for Nepali & Singapore brands (Tattva Farms, Soaltee Hotels, HAMS Hospital, Naturo Earth, Pizza Kid, UIC, Luminous, KCM, Enagic, Arna) telling the story behind every brief.',
+          'Commercial work for Nepal and Singapore brands (Tattva Farms, Soaltee Hotels, HAMS Hospital, Naturo Earth, Daisuke, UIC, Luminous, KCM, Enagic).',
           brand
         );
     } else if (activeCat === 'personal') {
@@ -980,7 +981,7 @@ function initArchiveCatalog(viewer) {
         'personal',
         `01 / Personal Projects [${items.length}]`,
         'Personal Posters & Explorations',
-        'Self-initiated posters, F1 studies, music tributes, and 3D work. Hover any poster — or switch Wall Mockup on above — to preview it framed.',
+        'Self-initiated posters, F1 studies, music tributes, and 3D work. Hover any poster or toggle Wall Mockup above to view it framed.',
         items
       );
     } else if (activeCat === 'brand') {
@@ -990,7 +991,7 @@ function initArchiveCatalog(viewer) {
         'brand',
         `02 / Brand & Client Work [${items.length}]`,
         'Brand Campaigns, Print & Packaging',
-        'Commercial packaging, brochures, hospitality spreads, and digital campaigns ordered strongest first.',
+        'Commercial packaging, brochures, hospitality print ads, and product campaigns ordered strongest first.',
         items
       );
     } else {
@@ -1000,7 +1001,7 @@ function initArchiveCatalog(viewer) {
         'print',
         `03 / Print & Packaging [${items.length}]`,
         'Tangible Print, Packaging & Spreads',
-        'Brochures, magazines, carrier bags, product catalogues, and retail packaging designed for real paper folds and grocery shelves.',
+        'Brochures, hotel print ads, carrier bags, product catalogues, and retail packaging designed for real paper folds and grocery shelves.',
         items
       );
     }

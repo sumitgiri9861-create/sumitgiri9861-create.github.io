@@ -29,6 +29,13 @@ const FORBIDDEN_PATTERNS = [
   'worldlink-stupa-start',
   'daraz-experience-zone',
   'daraz-mahotsav-qr',
+  'gdrive-concept-the-runner',
+  'behance-poster-nike-zoomx',
+  'pizza-kid-alarm',
+  'arna-lager-campaign',
+  'drift-intention',
+  'bus-settings',
+  'bus-stops',
   '80% less frustration',
   '70% of 500k',
 ];
@@ -65,8 +72,8 @@ for (const file of siteFiles) {
 
 // 2. Count curated full-res artworks
 const workFull = siteFiles.filter((f) => /^assets\/work\/[^/]+\.jpg$/i.test(relSite(f)));
-if (workFull.length !== 30) {
-  errors.push(`Expected 30 curated high-res artworks in site/assets/work/, found ${workFull.length}`);
+if (workFull.length !== 29) {
+  errors.push(`Expected 29 curated high-res artworks in site/assets/work/, found ${workFull.length}`);
 }
 
 const referencedAssets = new Set();
