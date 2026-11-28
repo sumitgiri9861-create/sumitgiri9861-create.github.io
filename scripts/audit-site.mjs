@@ -9,6 +9,8 @@ const PAGES = [
   'case-studies.html',
   'work.html',
   'photos.html',
+  'thanks/index.html',
+  '404.html',
   'case-studies/homescreen/index.html',
   'case-studies/navigating-the-city/index.html',
   'case-studies/drift/index.html',
@@ -97,7 +99,7 @@ for (const file of siteFiles) {
 }
 
 // 2. Count curated full-res artworks
-const workFull = siteFiles.filter((f) => /^assets\/work\/[^/]+\.jpg$/i.test(relSite(f)));
+const workFull = siteFiles.filter((f) => /^assets\/work\/[^/]+\.(?:jpg|webp)$/i.test(relSite(f)));
 if (workFull.length !== 34) {
   errors.push(`Expected 34 curated high-res artworks in site/assets/work/, found ${workFull.length}`);
 }
@@ -107,7 +109,7 @@ const referencedAssets = new Set();
 function recordLocalRef(token, origin, baseDir = SITE) {
   const cleanRel = token.split('?')[0].split('#')[0];
   if (!cleanRel) return;
-  const resolved = path.resolve(baseDir, cleanRel);
+  const resolved = cleanRel.startsWith('/') ? path.join(SITE, cleanRel.slice(1)) : path.resolve(baseDir, cleanRel);
   if (!fs.existsSync(resolved)) {
     errors.push(`Broken local reference in ${origin}: ${token}`);
     return;

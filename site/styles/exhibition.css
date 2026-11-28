@@ -159,8 +159,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 .mono {
   font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.06em;
+  font-size: 12px;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
 }
 
@@ -191,9 +191,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   position: sticky;
   top: 0;
   z-index: 60;
-  background: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.98);
   border-bottom: 1px solid var(--line);
 }
 
@@ -370,9 +368,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
     display: flex;
     width: 100%;
     border-top: 1px solid rgba(255, 255, 255, 0.14);
-    background: rgba(20, 20, 20, 0.96);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    background: rgba(18, 18, 18, 0.98);
     color: #ffffff;
     padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
     justify-content: center;
@@ -423,7 +419,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   background: var(--surface-2);
   border: 1px solid var(--line);
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   color: var(--muted);
 }
 
@@ -449,10 +445,6 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .hero__headline .hand-accent {
   font-size: 1.04em;
   letter-spacing: -0.01em;
-}
-
-.scrub-word {
-  transition: color 240ms ease;
 }
 
 .hero__stamp-btn {
@@ -604,7 +596,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 .reel-tile__cat {
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 12px;
   color: var(--muted);
   white-space: nowrap;
 }
@@ -981,7 +973,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   color: inherit;
   padding: 7px 14px;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   cursor: pointer;
 }
 
@@ -1026,7 +1018,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .story-sheet__card h4 {
   margin: 0;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.08em;
   color: var(--sheet-accent, #fde047);
 }
@@ -1148,7 +1140,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 .island-btn:hover { border-color: var(--ink); }
 .island-btn[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: #fff; }
-.island-btn__k { font-family: var(--font-mono); font-size: 10px; color: var(--muted); }
+.island-btn__k { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
 .island-btn[aria-pressed="true"] .island-btn__k { color: #d4d4d8; }
 .island-btn__v { font-size: 14px; font-weight: 500; }
 
@@ -1243,17 +1235,17 @@ button, input, select, textarea { font: inherit; color: inherit; }
   display: flex;
   justify-content: space-between;
   font-family: var(--font-mono);
-  font-size: 9px;
-  color: #a1a1aa;
+  font-size: 12px;
+  color: #d4d4d8;
 }
-.dyn-island__dot { color: #ef4444; }
-.dyn-island__title { margin: 4px 0 6px; font-size: 12px; font-weight: 600; color: #fff; }
+.dyn-island__dot { color: #f87171; }
+.dyn-island__title { margin: 4px 0 6px; font-size: 13px; font-weight: 700; color: #fff; }
 .dyn-island__pills { display: flex; flex-wrap: wrap; gap: 5px; }
 .dyn-island__pill {
   padding: 4px 8px;
   border-radius: 999px;
-  font-size: 10px;
-  background: rgba(255, 255, 255, 0.12);
+  font-size: 12px;
+  background: rgba(255, 255, 255, 0.14);
   color: #f4f4f6;
 }
 .dyn-island__pill--hi { background: #1e6b5c; color: #fff; }
@@ -1366,7 +1358,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   padding: 4px 10px;
   border-radius: 999px;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   background: #146c2e;
   color: #ffffff;
@@ -1456,7 +1448,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   gap: 6px;
   padding: 6px 8px;
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 12px;
   color: var(--muted);
   border-top: 1px solid var(--line);
 }
@@ -1466,7 +1458,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   border-radius: 999px;
   background: var(--surface-2);
   padding: 2px 8px;
-  font-size: 10px;
+  font-size: 12px;
   cursor: pointer;
 }
 
@@ -1720,14 +1712,21 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .header-status-tag {
   display: inline-flex;
   align-items: center;
-  padding: 2px 9px;
+  padding: 3px 11px;
   border-radius: 999px;
   border: 1.5px solid var(--ink);
   background: var(--pop);
   color: var(--ink);
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 700;
   margin-left: 6px;
+}
+
+#playground,
+#human-story,
+#contact {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 700px;
 }
 
 .cs-page-hero[data-tint] .cs-hero-frame {
@@ -1826,7 +1825,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   background: rgba(17, 17, 19, 0.78);
   color: #fff;
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: 12px;
 }
 
 .plate-meta {
@@ -1836,7 +1835,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   gap: 8px;
 }
 .plate-meta h4 { margin: 0; font-size: 14px; font-weight: 500; }
-.plate-meta span { font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
+.plate-meta span { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
 
 .field-grid {
   display: grid;
@@ -1922,7 +1921,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 .brief-field { display: grid; gap: 6px; min-width: 0; }
 .brief-field--full { grid-column: 1 / -1; }
-.brief-field label { font-family: var(--font-mono); font-size: 10px; color: var(--muted); }
+.brief-field label { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
 .brief-field input,
 .brief-field select,
 .brief-field textarea {
@@ -1937,7 +1936,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   font-size: 14px;
 }
 
-.brief-status { margin: 0; font-family: var(--font-mono); font-size: 11px; }
+.brief-status { margin: 0; font-family: var(--font-mono); font-size: 12px; }
 .brief-status a { color: var(--signal); text-decoration: underline; }
 
 .site-footer {
@@ -1955,8 +1954,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
   justify-content: space-between;
   align-items: center;
   gap: 14px 24px;
-  font-family: var(--font-mono);
-  font-size: 11px;
+  font-family: var(--font-sans);
+  font-size: 14px;
   color: var(--muted);
 }
 
@@ -2039,7 +2038,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   color: #fff;
   padding: 6px 12px;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   cursor: pointer;
 }
 
@@ -2254,7 +2253,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   background: var(--surface);
   padding: 16px;
 }
-.decision-card h4 { margin: 0 0 6px; font-family: var(--font-mono); font-size: 11px; color: var(--signal); }
+.decision-card h4 { margin: 0 0 6px; font-family: var(--font-mono); font-size: 12px; color: var(--signal); }
 .decision-card p { margin: 0; font-size: 14px; color: var(--muted); }
 
 .stepper-box {
@@ -2286,7 +2285,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 .study-table { width: 100%; border-collapse: collapse; font-size: 14px; }
 .study-table th, .study-table td { border-bottom: 1px solid var(--line); padding: 10px 12px; text-align: left; }
-.study-table th { font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
+.study-table th { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
 
 /* Mobile Case Study Jump Strip + Accessible Bar Chart + Overview Cards */
 .cs-mobile-jump {
@@ -2307,7 +2306,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   display: grid;
   gap: 4px;
 }
-.ux-meta-cell span { font-family: var(--font-mono); font-size: 10px; color: var(--muted); }
+.ux-meta-cell span { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
 .ux-meta-cell strong { font-size: 13px; font-weight: 500; }
 
 .stat-bars {
@@ -2364,7 +2363,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
     border: 1px solid var(--line-strong);
     background: var(--surface);
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: 12px;
     white-space: nowrap;
   }
   .decision-row, .stepper-stage { grid-template-columns: 1fr; }

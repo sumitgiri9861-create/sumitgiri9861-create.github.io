@@ -330,13 +330,17 @@ try {
   if (workState.groups[0] !== 'section-brand' || workState.groups[1] !== 'section-personal' || workState.brandCards !== 23 || workState.personalCards !== 11 || workState.hasDims || workState.sw > workState.iw) {
     throw new Error(`Work page failed: ${JSON.stringify(workState)}`);
   }
+  const workExplains = await evalJs(`document.querySelectorAll('.cat-card__explain').length`);
+  if (workExplains !== 0) throw new Error(`Expected 0 .cat-card__explain paragraphs on /work, found ${workExplains}`);
   await runAxe('Work desktop');
   await snap('v9-work-1440.png');
 
-  // 4. Case studies hub + Photos + all 5 dedicated Case Study pages
+  // 4. Case studies hub + Photos + /thanks + /404 + all 5 dedicated Case Study pages
   const subUrls = [
     ['/case-studies.html', 'Case Studies Hub', null],
     ['/photos.html', 'Photos', 'v9-photos-1440.png'],
+    ['/thanks/', 'Thanks', null],
+    ['/404.html', 'Custom 404', null],
     ['/case-studies/homescreen/', 'Homescreen+', 'v9-cs-homescreen-1440.png'],
     ['/case-studies/navigating-the-city/', 'Navigating the City', null],
     ['/case-studies/drift/', 'Drift', 'v9-cs-drift-1440.png'],
@@ -375,7 +379,7 @@ try {
     };
   })()`);
   console.log('ACCOBUS INTERACTIVE:', JSON.stringify(accoInt));
-  if (!/Rello & Bigham \(2017\)/i.test(accoInt.badge || '') || !accoInt.src?.includes('../../assets/ux/accobus-tickets.jpg')) {
+  if (!/Rello & Bigham \(2017\)/i.test(accoInt.badge || '') || !accoInt.src?.includes('../../assets/ux/accobus-tickets.webp')) {
     throw new Error(`AccoBus persona switch failed: ${JSON.stringify(accoInt)}`);
   }
 

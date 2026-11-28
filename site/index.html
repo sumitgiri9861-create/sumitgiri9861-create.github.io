@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -12,11 +12,26 @@
 <meta property="og:image" content="https://sumitgiri.com.np/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/personal/mark-dsgn.png">
 <meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://sumitgiri.com.np/">
 <link rel="preload" href="assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/bricolage-grotesque-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="scripts/works-data.js">
 <script src="scripts/motion-init.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Sumit Raj Giri",
+  "jobTitle": "UX Designer & Researcher",
+  "url": "https://sumitgiri.com.np/",
+  "sameAs": [
+    "https://www.linkedin.com/in/sumitrajgiri",
+    "https://www.behance.net/SumitGiri_"
+  ]
+}
+</script>
 <link rel="stylesheet" href="styles/exhibition.css">
 </head>
 <body>
@@ -73,7 +88,7 @@
       </h1>
 
       <button class="hero__stamp-btn" type="button" id="stamp-egg-btn" aria-label="Sumit hand-drawn mark">
-        <img src="assets/personal/mark-dsgn.png" alt="Things Design hand-drawn mark" width="640" height="555">
+        <img src="assets/personal/mark-dsgn.png" alt="Things Design hand-drawn mark" width="192" height="167">
       </button>
     </div>
 
@@ -195,7 +210,7 @@
                   <p class="dyn-island__title" data-island-title>18 minutes continuous</p>
                   <div class="dyn-island__pills" data-island-pills></div>
                 </div>
-                <img data-island-screen src="assets/ux/drift-level3.jpg" alt="Drift app interface screen" width="415" height="900">
+                <img data-island-screen src="assets/ux/drift-level3.webp" alt="Drift app interface screen" width="415" height="900">
               </div>
             </div>
           </div>
@@ -320,7 +335,7 @@
 
     <div class="human-spread">
       <figure class="portrait-card" style="margin:0;">
-        <img src="assets/personal/portrait-sumit.jpg" alt="Sumit Raj Giri looking out over the ocean at sunset" width="576" height="768" loading="lazy">
+        <img src="assets/personal/portrait-sumit.webp" alt="Sumit Raj Giri looking out over the ocean at sunset" width="576" height="768" loading="lazy">
         <figcaption style="padding-top:10px;font-size:14px;color:var(--muted);">
           Sumit Raj Giri
         </figcaption>
@@ -367,7 +382,7 @@
         </div>
       </div>
 
-      <form class="brief-form" id="brief-form" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+      <form class="brief-form" id="brief-form" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/thanks/">
         <input type="hidden" name="form-name" value="contact">
         <input type="hidden" name="subject" value="New portfolio inquiry · sumitgiri.com.np">
         <p hidden><label>Do not fill this out: <input name="bot-field"></label></p>
@@ -382,7 +397,7 @@
         </div>
         <div class="brief-field">
           <label for="bf-scope">Topic</label>
-          <select id="bf-scope" name="scope">
+          <select id="bf-scope" name="topic">
             <option>UX placement (20 weeks, from Jan 2027)</option>
             <option>Product or interface collaboration</option>
             <option>Accessibility review (WCAG 2.2)</option>
@@ -395,7 +410,7 @@
         </div>
         <div class="brief-field brief-field--full">
           <label for="bf-notes">Message</label>
-          <textarea id="bf-notes" name="notes" rows="4" placeholder="Tell me about what you're working on..." required></textarea>
+          <textarea id="bf-notes" name="message" rows="4" placeholder="Tell me about what you're working on..." required></textarea>
         </div>
         <div class="brief-field--full" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
           <p class="brief-status" id="brief-status" role="status" aria-live="polite"></p>

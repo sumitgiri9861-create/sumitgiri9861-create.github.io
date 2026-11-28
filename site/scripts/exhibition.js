@@ -219,7 +219,7 @@ function initStories() {
   const cardHtml = (s, eager = false) => `
     <article class="story-card reveal" data-tint="${s.tint || 'paper'}">
       <a class="story-card__media ${s.vtName || ''}" data-tint="${s.tint || 'paper'}" data-fit="${s.fit || 'cover'}" href="${assetUrl(s.deepLink)}">
-        <img src="${assetUrl(s.cover)}" alt="${s.title}" width="${s.coverW}" height="${s.coverH}" loading="${eager ? 'eager' : 'lazy'}">
+        <img src="${assetUrl(s.cover)}" alt="${s.title}" width="${s.coverW}" height="${s.coverH}" loading="${eager ? 'eager' : 'lazy'}" ${eager ? 'fetchpriority="high"' : 'decoding="async"'}>
       </a>
       <div class="story-card__body">
         <div>
@@ -497,8 +497,8 @@ function initStudioDesk(viewer) {
   stage.innerHTML = deskWorks.map((w, i) => `
     <article class="desk-card" data-work-id="${w.id}">
       <div class="desk-card__frame" data-loupe-box>
-        <img src="${assetUrl(w.sm)}" alt="${w.title}" width="${w.w}" height="${w.h}" loading="lazy">
-        <div class="desk-loupe" style="background-image:url('${assetUrl(w.full)}');background-size:220%;" aria-hidden="true"></div>
+        <img src="${assetUrl(w.sm)}" alt="${w.title}" width="${w.w}" height="${w.h}" loading="lazy" decoding="async">
+        <div class="desk-loupe" data-loupe-src="${assetUrl(w.full)}" style="background-size:220%;" aria-hidden="true"></div>
       </div>
       <div class="desk-card__foot">
         <span>${String(i + 1).padStart(2, '0')} · ${DESK_SHORT_TITLES[w.id] || w.title}</span>
@@ -529,6 +529,9 @@ function initStudioDesk(viewer) {
       const box = card.querySelector('[data-loupe-box]');
       const loupe = card.querySelector('.desk-loupe');
       if (loupe && box && stage.classList.contains('is-loupe')) {
+        if (!loupe.style.backgroundImage && loupe.dataset.loupeSrc) {
+          loupe.style.backgroundImage = `url('${loupe.dataset.loupeSrc}')`;
+        }
         const r = box.getBoundingClientRect();
         const rx = ((e.clientX - r.left) / Math.max(1, r.width)) * 100;
         const ry = ((e.clientY - r.top) / Math.max(1, r.height)) * 100;
@@ -787,14 +790,13 @@ function initArchiveCatalog(viewer) {
   const cardMarkup = (w) => `
     <button type="button" class="cat-card" data-cat-id="${w.id}">
       <div class="cat-card__thumb">
-        <img src="${assetUrl(w.thumb)}" srcset="${rootSrcset(w)}" sizes="(max-width: 600px) 92vw, 30vw" alt="${w.title} — ${w.medium}" width="${w.w}" height="${w.h}" loading="lazy">
+        <img src="${assetUrl(w.thumb)}" srcset="${rootSrcset(w)}" sizes="(max-width: 600px) 92vw, 30vw" alt="${w.title} — ${w.medium}" width="${w.w}" height="${w.h}" loading="lazy" decoding="async">
       </div>
       <div class="cat-card__headrow">
         <span style="font-size:13px;font-weight:700;color:var(--brick);">${w.discipline}</span>
       </div>
       <strong style="font-size:17px;font-weight:700;">${w.title}</strong>
       <span class="cat-card__client" style="font-size:14px;color:var(--muted);">${w.client}</span>
-      <p class="cat-card__explain">${w.note}</p>
       <div class="topic-pills"><span class="topic-pill">${w.medium}</span></div>
     </button>
   `;
@@ -922,13 +924,6 @@ function initContactForm() {
     const submitBtn = form.querySelector('button[type="submit"]');
     const name = String(fd.get('name') || 'Friend').trim();
     const email = String(fd.get('email') || '').trim();
-    const scope = String(fd.get('scope') || 'Inquiry');
-    const timeline = String(fd.get('timeline') || '');
-    const notes = String(fd.get('notes') || '');
-
-    const subj = encodeURIComponent(`[Portfolio Inquiry] ${scope} — ${name}`);
-    const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nScope: ${scope}\nTimeline: ${timeline}\n\n${notes}`);
-    const mailHref = `mailto:${STUDIO.email}?subject=${subj}&body=${body}`;
 
     if (submitBtn) submitBtn.disabled = true;
     if (statusEl) statusEl.textContent = 'Sending inquiry...';
@@ -942,11 +937,11 @@ function initContactForm() {
       if (res.ok) {
         form.reset();
         if (statusEl) statusEl.textContent = `Sent — thank you, ${name}. Sumit will reply to ${email || 'your email'}.`;
-      } else {
-        setFallbackStatus('Direct form endpoint unavailable on this mirror', mailHref);
+      } else if (statusEl) {
+        statusEl.textContent = `Couldn't send. Email me directly at ${STUDIO.email}.`;
       }
     } catch {
-      setFallbackStatus('Network issue submitting form', mailHref);
+      if (statusEl) statusEl.textContent = `Couldn't send. Email me directly at ${STUDIO.email}.`;
     } finally {
       if (submitBtn) submitBtn.disabled = false;
     }
