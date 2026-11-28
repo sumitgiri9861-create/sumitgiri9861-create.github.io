@@ -17,20 +17,44 @@ const MIME = {
   '.css': 'text/css; charset=utf-8',
   '.svg': 'image/svg+xml',
   '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
   '.png': 'image/png',
+  '.mp4': 'video/mp4',
   '.json': 'application/json',
 };
 
 const srv = http.createServer((req, res) => {
-  const urlPath = (req.url || '/').split('?')[0];
+  const urlPath = decodeURIComponent((req.url || '/').split('?')[0]);
   const fp = path.join(SITE, urlPath === '/' ? 'index.html' : urlPath);
   if (!fs.existsSync(fp) || fs.statSync(fp).isDirectory()) {
     res.writeHead(404);
     res.end('Not found');
     return;
   }
+  const stat = fs.statSync(fp);
   const ext = path.extname(fp).toLowerCase();
-  res.writeHead(200, { 'Content-Type': MIME[ext] || 'application/octet-stream' });
+  const ctype = MIME[ext] || 'application/octet-stream';
+  const range = req.headers.range;
+  if (range && ext === '.mp4') {
+    const m = /^bytes=(\d*)-(\d*)$/.exec(range);
+    if (m) {
+      const start = m[1] ? parseInt(m[1], 10) : 0;
+      const end = m[2] ? parseInt(m[2], 10) : stat.size - 1;
+      res.writeHead(206, {
+        'Content-Range': `bytes ${start}-${end}/${stat.size}`,
+        'Accept-Ranges': 'bytes',
+        'Content-Length': String(end - start + 1),
+        'Content-Type': ctype,
+      });
+      fs.createReadStream(fp, { start, end }).pipe(res);
+      return;
+    }
+  }
+  res.writeHead(200, {
+    'Content-Type': ctype,
+    'Content-Length': String(stat.size),
+    'Accept-Ranges': 'bytes',
+  });
   fs.createReadStream(fp).pipe(res);
 });
 
@@ -154,7 +178,7 @@ try {
     const heroBefore = document.getElementById('hero-title')?.textContent;
     document.querySelector('[data-hero-select="f1-leclerc"]').click();
     const heroAfter = document.getElementById('hero-title')?.textContent;
-    document.querySelector('[data-hero-select="the-runner"]').click();
+    document.querySelector('[data-hero-select="valentines-rotary"]').click();
 
     const overflow = document.documentElement.scrollWidth > window.innerWidth;
     const sw = document.documentElement.scrollWidth;
@@ -168,76 +192,185 @@ try {
     document.querySelector('[data-mode-btn="ledger"]').click();
     const modeLedger = document.getElementById('catalog-list')?.dataset.mode;
 
-    document.querySelector('[data-toggle-brief]').click();
-    const briefOpen = document.getElementById('brief-drawer')?.classList.contains('is-open');
-    document.querySelector('[data-toggle-brief]').click();
+    const sfxBtn = document.querySelector('[data-sfx-toggle]');
+    sfxBtn.click();
+    const sfxOn = sfxBtn.getAttribute('aria-pressed');
+    sfxBtn.click();
+
+    document.getElementById('brief-toggle-btn').click();
+    const briefOpen = document.getElementById('brief-drawer')?.hidden === false;
+    document.getElementById('brief-toggle-btn').click();
 
     document.querySelector('[data-menu-open]').click();
-    const menuOpen = document.getElementById('menu-overlay')?.classList.contains('is-open');
+    const menuOpen = document.getElementById('menu-overlay')?.dataset.open === 'true';
     document.querySelector('[data-menu-close]').click();
 
-    return { clock, heroBefore, heroAfter, overflow, sw, iw, countPosters, modeSheet, modeLedger, briefOpen, menuOpen };
+    return { clock, heroBefore, heroAfter, overflow, sw, iw, countPosters, modeSheet, modeLedger, sfxOn, briefOpen, menuOpen };
   })()`);
   console.log('HOME 1440:', JSON.stringify(homeState));
   if (!homeState.clock.includes('+05:45')) throw new Error('Studio clock missing +05:45');
-  if (homeState.heroAfter !== 'Charles Leclerc × Scuderia Ferrari') throw new Error('Hero selector failed');
+  if (homeState.heroBefore !== 'Check In On Your Loved Ones') throw new Error(`Unexpected heroBefore: ${homeState.heroBefore}`);
+  if (homeState.heroAfter !== 'Charles Leclerc × Scuderia Ferrari') throw new Error(`Hero selector failed: ${homeState.heroAfter}`);
   if (homeState.overflow) throw new Error(`Horizontal overflow at 1440px: ${homeState.sw} > ${homeState.iw}`);
-  if (homeState.countPosters !== 'SHOWING 11 OF 29') throw new Error(`Filter failed: ${homeState.countPosters}`);
+  if (homeState.countPosters !== 'SHOWING 11 OF 24') throw new Error(`Filter failed: ${homeState.countPosters}`);
   if (homeState.modeSheet !== 'sheet' || homeState.modeLedger !== 'ledger') throw new Error('Mode switch failed');
+  if (homeState.sfxOn !== 'true') throw new Error('SFX toggle failed');
   if (!homeState.briefOpen || !homeState.menuOpen) throw new Error('Menu or Brief drawer toggle failed');
 
-  await snap('redesign-home-1440.png');
+  await snap('v3-home-1440.png');
 
-  // Scroll to exhibition wall & capture
-  await evalJs(`window.scrollTo(0, document.getElementById('exhibition').offsetTop - 40)`);
-  await wait(350);
-  await snap('redesign-home-wall-1440.png');
+  // Interactive Light Table check & screenshot
+  await evalJs(`(() => { const el = document.getElementById('exhibition'); window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 48, behavior: 'instant' }); document.querySelector('[data-wall-mode="desk"]').click(); })()`);
+  await wait(500);
+  const deskState = await evalJs(`(() => {
+    const wrapHidden = document.getElementById('light-table-wrap')?.hidden;
+    const cards = document.querySelectorAll('#light-table-stage .desk-card').length;
+    document.getElementById('lt-tidy-btn')?.click();
+    document.getElementById('lt-shuffle-btn')?.click();
+    const loupeBtn = document.getElementById('lt-loupe-btn');
+    loupeBtn?.click();
+    const loupeOn = loupeBtn?.getAttribute('aria-pressed');
+    return { wrapHidden, cards, loupeOn };
+  })()`);
+  console.log('LIGHT TABLE:', JSON.stringify(deskState));
+  if (deskState.wrapHidden !== false || deskState.cards !== 12 || deskState.loupeOn !== 'true') {
+    throw new Error(`Light table failed: ${JSON.stringify(deskState)}`);
+  }
+  await snap('v3-lighttable-1440.png');
+  await evalJs(`document.querySelector('[data-wall-mode="wall"]').click();`);
+  await wait(250);
 
-  // Scroll to ledger + colophon
-  await evalJs(`window.scrollTo(0, document.getElementById('catalog').offsetTop - 40)`);
-  await wait(350);
-  await snap('redesign-home-ledger-1440.png');
+  // Interactive Dynamic Island simulator check & screenshot
+  await evalJs(`(() => { const el = document.querySelector('#ux-teaser .ux-stage') || document.getElementById('ux-teaser'); window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 96, behavior: 'instant' }); document.querySelector('#ux-teaser [data-island-lvl="L3"]').click(); })()`);
+  await wait(450);
+  const uxTeaserState = await evalJs(`(() => {
+    const badge = document.querySelector('#ux-teaser [data-island-badge]')?.textContent;
+    const mode = document.querySelector('#ux-teaser [data-island-pill]')?.dataset.mode;
+    return { badge, mode };
+  })()`);
+  console.log('UX TEASER L3:', JSON.stringify(uxTeaserState));
+  if (uxTeaserState.badge !== '3m boundary' || uxTeaserState.mode !== 'expanded') {
+    throw new Error(`Dynamic Island simulator failed: ${JSON.stringify(uxTeaserState)}`);
+  }
+  await snap('v3-ux-1440.png');
 
-  await evalJs(`window.scrollTo(0, document.getElementById('colophon').offsetTop - 40)`);
-  await wait(350);
-  await snap('redesign-home-colophon-1440.png');
+  // Personal Studio, Credo tabs, Videos & Field Note viewer check
+  await evalJs(`(() => { const el = document.getElementById('beyond-desk'); window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 48, behavior: 'instant' }); document.querySelector('[data-credo-tab="ux"]').click(); })()`);
+  await wait(450);
+  const personalState = await evalJs(`(async () => {
+    const heading = document.getElementById('credo-heading')?.textContent;
+    const vids = [...document.querySelectorAll('[data-video-reel] video')];
+    for (const v of vids) {
+      if (v.readyState < 1) {
+        v.preload = 'metadata';
+        v.load();
+      }
+    }
+    await new Promise((r) => setTimeout(r, 700));
+    const videoMeta = vids.map((v) => ({ src: v.querySelector('source')?.getAttribute('src'), rs: v.readyState, vw: v.videoWidth }));
+    return { heading, videoMeta };
+  })()`);
+  console.log('PERSONAL STUDIO:', JSON.stringify(personalState));
+  if (!personalState.heading?.includes('Autonomy')) throw new Error(`Credo switch failed: ${personalState.heading}`);
+  if (personalState.videoMeta.length !== 4 || personalState.videoMeta.some((v) => v.rs < 1 || v.vw <= 0)) {
+    throw new Error(`Video metadata failed: ${JSON.stringify(personalState.videoMeta)}`);
+  }
+  await snap('v3-personal-1440.png');
 
-  // Scroll back top + Paper Proof shot
-  await evalJs(`window.scrollTo(0, 0); document.querySelector('[data-substrate-toggle]').click();`);
-  await wait(350);
+  // Scroll to ambient video reels + Himalayan Field Index
+  await evalJs(`(() => { const el = document.querySelector('[data-video-reel]'); window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 64, behavior: 'instant' }); })()`);
+  await wait(450);
+  await snap('v3-videos-field-1440.png');
+
+  // Test Field Note click opening Darkroom Viewer cleanly
+  const fieldViewer = await evalJs(`(() => {
+    document.querySelector('[data-field-id="field-machapuchare-glow"]').click();
+    const dlg = document.getElementById('darkroom-viewer');
+    const title = document.getElementById('viewer-title')?.textContent;
+    const open = dlg.open;
+    document.getElementById('viewer-close-btn').click();
+    return { open, title };
+  })()`);
+  console.log('FIELD VIEWER:', JSON.stringify(fieldViewer));
+  if (!fieldViewer.open || fieldViewer.title !== 'Machapuchare First Light') {
+    throw new Error(`Field note viewer failed: ${JSON.stringify(fieldViewer)}`);
+  }
+
+  // Scroll back top instantly & capture Paper Proof shot
+  await evalJs(`window.scrollTo({ top: 0, behavior: 'instant' }); document.querySelector('[data-substrate-toggle]').click();`);
+  await wait(450);
   const subPaper = await evalJs(`document.documentElement.dataset.substrate`);
   if (subPaper !== 'paper') throw new Error('Paper mode toggle failed');
-  await snap('redesign-home-paper-1440.png');
+  await snap('v3-paper-1440.png');
   await evalJs(`document.querySelector('[data-substrate-toggle]').click();`);
   await wait(200);
 
-  // 2. Check tablet & mobile widths on index.html for 0 overflow
+  // 2. Responsive checks on index.html (1024, 768, 390)
   for (const [w, h, mob] of [[1024, 768, false], [768, 1024, true], [390, 844, true]]) {
     await setViewport(w, h, mob);
-    await evalJs(`window.scrollTo(0, 0)`);
+    await evalJs(`window.scrollTo({ top: 0, behavior: 'instant' })`);
     await wait(250);
     const m = await evalJs(`({ sw: document.documentElement.scrollWidth, iw: window.innerWidth })`);
-    console.log(`VIEWPORT ${w}x${h}: scrollWidth=${m.sw} innerWidth=${m.iw}`);
-    if (m.sw > w || m.iw !== w) throw new Error(`Horizontal overflow/viewport inflation at ${w}x${h}: scrollWidth=${m.sw}, innerWidth=${m.iw}`);
-    if (w === 390) await snap('redesign-home-390.png');
+    console.log(`INDEX VIEWPORT ${w}x${h}: scrollWidth=${m.sw} innerWidth=${m.iw}`);
+    if (m.sw > w || m.iw !== w) throw new Error(`Index overflow at ${w}x${h}: scrollWidth=${m.sw}, innerWidth=${m.iw}`);
+    if (w === 390) await snap('v3-home-390.png');
   }
 
-  // 3. Archive page at 1440 + Deep-link 100dvh Darkroom Viewer check
+  // 3. UX Case Studies page (case-studies.html) at 1440x900 & 390x844
+  await setViewport(1440, 900, false);
+  await nav(`${base}/case-studies.html`);
+  const csState = await evalJs(`(() => {
+    const sw = document.documentElement.scrollWidth;
+    const iw = window.innerWidth;
+    document.querySelector('[data-dstep="5"]')?.click();
+    const driftTitle = document.getElementById('drift-step-title')?.textContent;
+    document.querySelector('[data-p-id="amara"]')?.click();
+    const personaBadge = document.getElementById('bus-p-badge')?.textContent;
+    const busSrcAfterPersona = document.getElementById('bus-wire-img')?.getAttribute('src');
+    document.querySelector('[data-bus-wire="assets/ux/bus-settings.jpg"]')?.click();
+    const busSrcAfterWire = document.getElementById('bus-wire-img')?.getAttribute('src');
+    document.querySelector('[data-ux-inspect]')?.click();
+    const uxDlgOpen = document.getElementById('darkroom-viewer')?.open;
+    document.getElementById('viewer-close-btn')?.click();
+    return { sw, iw, driftTitle, personaBadge, busSrcAfterPersona, busSrcAfterWire, uxDlgOpen };
+  })()`);
+  console.log('CASE STUDIES 1440:', JSON.stringify(csState));
+  if (csState.sw > csState.iw) throw new Error(`Case Studies 1440 overflow: ${csState.sw} > ${csState.iw}`);
+  if (csState.driftTitle !== '06 · Support Strength (L1/L2)') throw new Error(`Drift stepper failed: ${csState.driftTitle}`);
+  if (!csState.personaBadge?.includes('CONGENITALLY BLIND')) throw new Error(`Bus persona failed: ${csState.personaBadge}`);
+  if (!csState.busSrcAfterPersona?.includes('bus-stops.jpg') || !csState.busSrcAfterWire?.includes('bus-settings.jpg')) {
+    throw new Error(`Bus wireframe switch failed: ${JSON.stringify(csState)}`);
+  }
+  if (!csState.uxDlgOpen) throw new Error('Case study UX inspect viewer did not open');
+  await snap('v3-cases-1440.png');
+
+  await evalJs(`(() => { const el = document.getElementById('nx-bus'); window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 48, behavior: 'instant' }); })()`);
+  await wait(450);
+  await snap('v3-nxbus-1440.png');
+
+  await setViewport(390, 844, true);
+  await evalJs(`window.scrollTo({ top: 0, behavior: 'instant' })`);
+  await wait(250);
+  const csMob = await evalJs(`({ sw: document.documentElement.scrollWidth, iw: window.innerWidth })`);
+  console.log(`CASE STUDIES 390x844: scrollWidth=${csMob.sw} innerWidth=${csMob.iw}`);
+  if (csMob.sw > 390 || csMob.iw !== 390) throw new Error(`Case Studies mobile overflow: ${csMob.sw} > ${csMob.iw}`);
+  await snap('v3-cases-390.png');
+
+  // 4. Archive page (archive.html) at 1440x900 + Deep-link 100dvh Darkroom Viewer check
   await setViewport(1440, 900, false);
   await nav(`${base}/archive.html`);
   const archState = await evalJs(`({
     mode: document.getElementById('catalog-list')?.dataset.mode,
-    count: document.querySelectorAll('.ledger-item').length,
+    count: document.querySelectorAll('.cat-row').length,
     sw: document.documentElement.scrollWidth,
     iw: window.innerWidth
   })`);
   console.log('ARCHIVE 1440:', JSON.stringify(archState));
-  if (archState.mode !== 'sheet' || archState.count !== 29 || archState.sw > archState.iw) {
+  if (archState.mode !== 'sheet' || archState.count !== 24 || archState.sw > archState.iw) {
     throw new Error(`Archive check failed: ${JSON.stringify(archState)}`);
   }
-  await snap('redesign-archive-1440.png');
+  await snap('v3-archive-1440.png');
 
-  // Deep-link hash test via fresh document navigation so Page.loadEventFired always fires
   await nav(`${base}/archive.html?open=1#valentines-rotary`);
   const viewerState = await evalJs(`(() => {
     const dlg = document.getElementById('darkroom-viewer');
@@ -251,22 +384,22 @@ try {
     return { open: dlg.open, title1, stripCount, zoomed, title2 };
   })()`);
   console.log('VIEWER:', JSON.stringify(viewerState));
-  if (!viewerState.open || viewerState.title1 !== 'Check In On Your Loved Ones' || viewerState.stripCount !== 29 || viewerState.zoomed !== 'true' || viewerState.title2 !== 'Blood Bruise') {
+  if (!viewerState.open || viewerState.title1 !== 'Check In On Your Loved Ones' || viewerState.stripCount !== 24 || viewerState.zoomed !== 'true' || viewerState.title2 !== 'Blood Bruise') {
     throw new Error(`Darkroom viewer failed: ${JSON.stringify(viewerState)}`);
   }
-  await snap('redesign-lightbox-1440.png');
+  await snap('v3-viewer-1440.png');
 
-  // Check 390px archive overflow too
   await setViewport(390, 844, true);
   await evalJs(`document.getElementById('viewer-close-btn').click()`);
   await wait(200);
   const archMob = await evalJs(`({ sw: document.documentElement.scrollWidth, iw: window.innerWidth })`);
-  if (archMob.sw > archMob.iw) throw new Error(`Archive mobile overflow: ${archMob.sw} > ${archMob.iw}`);
+  console.log(`ARCHIVE 390x844: scrollWidth=${archMob.sw} innerWidth=${archMob.iw}`);
+  if (archMob.sw > 390 || archMob.iw !== 390) throw new Error(`Archive mobile overflow: ${archMob.sw} > ${archMob.iw}`);
 
   if (consoleErrors.length) throw new Error(`Console/JS errors: ${consoleErrors.join(' | ')}`);
   if (failedReqs.length) throw new Error(`Failed HTTP requests: ${failedReqs.join(' | ')}`);
 
-  console.log('VERIFY PASS: 0 console errors, 0 failed requests, 0 overflow across 1440/1024/768/390, all interactions verified.');
+  console.log('VERIFY PASS: 0 console errors, 0 failed requests, 0 overflow across all viewports/pages, all interactions verified.');
 } finally {
   ws.close();
   chrome.kill('SIGKILL');

@@ -1,76 +1,135 @@
-import { WORKS, WORKS_BY_ID, STUDIO, buildSrcset } from './works-data.js';
+import {
+  STUDIO,
+  WORKS,
+  WORKS_BY_ID,
+  buildSrcset,
+  ISLAND_STATES,
+  DRIFT_SCREENS,
+  BUS_PERSONAS,
+  CREDO_NOTES,
+  FIELD_NOTES,
+} from './works-data.js';
 
-const REDUCED_MOTION = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const FINE_POINTER = () => window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+const ROOT = document.documentElement;
+const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
 const HERO_IDS = [
+  'valentines-rotary',
+  'nepali-girl-bruise',
+  'yirifi-kumari-merch',
+  'f1-leclerc',
+  'aprilia-print',
   'the-runner',
+];
+
+const LIGHT_TABLE_IDS = [
   'valentines-rotary',
   'nepali-girl-bruise',
   'f1-leclerc',
-  'suzuki-katana',
-  'sanders-identity',
-];
-
-const REEL_IDS = [
-  'f1-leclerc',
   'f1-hamilton',
-  'suzuki-katana',
-  'nike-zoomx',
+  'nepathya-boston',
   'feeling-lost',
-  'beatles-beauty',
-  'jcole-dreamer',
+  'suzuki-katana',
+  'yirifi-kumari-merch',
+  'yirifi-onboarding-email',
+  'aprilia-print',
+  'godsdontbleed-tee',
+  'soaltee-magazine',
 ];
 
-function setSafelight(work) {
-  if (!work) return;
-  document.documentElement.style.setProperty('--safelight-rgb', work.safelight);
-  document.documentElement.style.setProperty('--spot-hex', work.spotHex);
+/* --------------------------------------------------------------------------
+   Opt-in Web Audio Mechanical Detent SFX (Zero audio assets)
+   -------------------------------------------------------------------------- */
+let sfxEnabled = false;
+let audioCtx = null;
+try {
+  sfxEnabled = localStorage.getItem('sumit-sfx') === 'on';
+} catch {}
+
+function playClick(tone = 980, dur = 0.022) {
+  if (!sfxEnabled) return;
+  try {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return;
+    if (!audioCtx) audioCtx = new Ctx();
+    if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(tone, now);
+    osc.frequency.exponentialRampToValueAtTime(tone * 0.42, now + dur);
+    gain.gain.setValueAtTime(0.055, now);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + dur);
+  } catch {}
 }
 
-/* ---------------- 1. Substrate Polarity Toggle (Darkroom / Paper) ---------------- */
-function initSubstrateToggle() {
-  const buttons = [...document.querySelectorAll('[data-substrate-toggle]')];
-  const metaTheme = document.querySelector('meta[name="theme-color"]');
-
-  const apply = (mode, persist = true) => {
-    const safe = mode === 'paper' ? 'paper' : 'darkroom';
-    document.documentElement.dataset.substrate = safe;
-    if (metaTheme) metaTheme.content = safe === 'paper' ? '#f2efe9' : '#08080a';
-    buttons.forEach((btn) => {
-      btn.setAttribute('aria-pressed', String(safe === 'paper'));
-      btn.textContent = safe === 'paper' ? 'DARKROOM' : 'PAPER PROOF';
+function initSfxToggle() {
+  const btns = document.querySelectorAll('[data-sfx-toggle]');
+  const sync = () => {
+    btns.forEach((b) => {
+      b.setAttribute('aria-pressed', String(sfxEnabled));
+      b.textContent = sfxEnabled ? 'SFX: ON' : 'SFX: OFF';
     });
-    if (persist) {
-      try {
-        localStorage.setItem('sumit:substrate', safe);
-      } catch {
-        // Ignore private browsing storage restriction
-      }
-    }
   };
+  sync();
+  btns.forEach((b) =>
+    b.addEventListener('click', () => {
+      sfxEnabled = !sfxEnabled;
+      try { localStorage.setItem('sumit-sfx', sfxEnabled ? 'on' : 'off'); } catch {}
+      sync();
+      if (sfxEnabled) playClick(1220, 0.026);
+    })
+  );
+}
 
+/* --------------------------------------------------------------------------
+   Safelight & Substrate
+   -------------------------------------------------------------------------- */
+function applySafelight(item) {
+  if (!item) return;
+  ROOT.style.setProperty('--safelight-rgb', item.safelight || '220, 42, 42');
+  ROOT.style.setProperty('--spot-hex', item.spotHex || '#dc262a');
+}
+
+function initSubstrate() {
+  const btns = document.querySelectorAll('[data-substrate-toggle]');
+  const apply = (mode) => {
+    ROOT.setAttribute('data-substrate', mode);
+    const isPaper = mode === 'paper';
+    btns.forEach((b) => {
+      b.setAttribute('aria-pressed', String(isPaper));
+      b.textContent = isPaper ? 'DARKROOM' : 'PAPER PROOF';
+    });
+  };
   let saved = 'darkroom';
   try {
-    saved = localStorage.getItem('sumit:substrate') || 'darkroom';
-  } catch {
-    saved = 'darkroom';
-  }
-  apply(saved, false);
+    const s = localStorage.getItem('sumit-substrate');
+    if (s === 'paper' || s === 'darkroom') saved = s;
+  } catch {}
+  apply(saved);
 
-  buttons.forEach((btn) => {
+  btns.forEach((btn) =>
     btn.addEventListener('click', () => {
-      const next = document.documentElement.dataset.substrate === 'paper' ? 'darkroom' : 'paper';
-      apply(next, true);
-    });
-  });
+      const next = ROOT.getAttribute('data-substrate') === 'paper' ? 'darkroom' : 'paper';
+      apply(next);
+      playClick(820);
+      try { localStorage.setItem('sumit-substrate', next); } catch {}
+    })
+  );
 }
 
-/* ---------------- 2. Live Bhaktapur NPT Studio Clock ---------------- */
-function initLiveClock() {
-  const nodes = [...document.querySelectorAll('[data-studio-clock]')];
-  if (!nodes.length) return;
-
+/* --------------------------------------------------------------------------
+   Live Studio Clock (Bhaktapur NST +05:45) & Scroll Bar
+   -------------------------------------------------------------------------- */
+function initStudioClock() {
+  const els = document.querySelectorAll('[data-studio-clock]');
+  if (!els.length) return;
   const fmt = new Intl.DateTimeFormat('en-GB', {
     timeZone: 'Asia/Kathmandu',
     hour: '2-digit',
@@ -78,844 +137,963 @@ function initLiveClock() {
     second: '2-digit',
     hour12: false,
   });
-
   const tick = () => {
-    const label = `BKT ${fmt.format(new Date())} +05:45`;
-    nodes.forEach((el) => {
-      if (el.textContent !== label) el.textContent = label;
-    });
+    const str = `BKT ${fmt.format(new Date())} +05:45`;
+    els.forEach((el) => { el.textContent = str; });
   };
-
   tick();
-  window.setInterval(tick, 1000);
+  setInterval(tick, 1000);
 }
 
-/* ---------------- 3. Scroll Progress & Active Plate Telemetry ---------------- */
-function initScrollTelemetry() {
-  const bar = document.querySelector('.topbar');
-  const plateHud = document.getElementById('topbar-plate');
-  const plates = [...document.querySelectorAll('[data-plate-id]')];
-
-  let ticking = false;
-  const updateProgress = () => {
-    ticking = false;
-    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    const ratio = Math.max(0, Math.min(1, window.scrollY / maxScroll));
-    if (bar) bar.style.setProperty('--scroll-progress', ratio.toFixed(4));
+function initScrollProgress() {
+  let raf = 0;
+  const update = () => {
+    raf = 0;
+    const h = document.documentElement;
+    const max = Math.max(1, h.scrollHeight - window.innerHeight);
+    const p = Math.min(1, Math.max(0, window.scrollY / max));
+    ROOT.style.setProperty('--scroll-progress', p.toFixed(4));
   };
+  window.addEventListener('scroll', () => {
+    if (!raf) raf = requestAnimationFrame(update);
+  }, { passive: true });
+  update();
+}
 
-  window.addEventListener(
-    'scroll',
-    () => {
-      if (!ticking) {
-        ticking = true;
-        window.requestAnimationFrame(updateProgress);
-      }
-    },
-    { passive: true }
-  );
-  updateProgress();
-
-  if (plates.length && 'IntersectionObserver' in window) {
-    const io = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((en) => en.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (!visible.length) return;
-        const w = WORKS_BY_ID[visible[0].target.dataset.plateId];
-        if (!w) return;
-        if (plateHud) {
-          plateHud.innerHTML = `<strong>PL. ${w.folio} / 29</strong> — ${w.title}`;
-        }
-        if (!document.querySelector('[data-safelight-hover]:hover')) {
-          setSafelight(w);
-        }
-      },
-      { threshold: [0.35, 0.65], rootMargin: '-12% 0px -25% 0px' }
-    );
-    plates.forEach((el) => io.observe(el));
+/* --------------------------------------------------------------------------
+   Scroll Reveal
+   -------------------------------------------------------------------------- */
+function initReveals() {
+  const nodes = [...document.querySelectorAll('.reveal')];
+  if (!nodes.length) return;
+  if (prefersReduced || !('IntersectionObserver' in window)) {
+    nodes.forEach((n) => n.classList.add('is-in'));
+    return;
   }
+  const revealVisible = () => {
+    const vh = window.innerHeight || 900;
+    nodes.forEach((n) => {
+      if (n.classList.contains('is-in')) return;
+      const r = n.getBoundingClientRect();
+      if (r.top < vh + 140 && r.bottom > -100) n.classList.add('is-in');
+    });
+  };
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((en) => {
+      if (en.isIntersecting) {
+        en.target.classList.add('is-in');
+        io.unobserve(en.target);
+      }
+    });
+  }, { threshold: 0.01, rootMargin: '140px 0px 140px 0px' });
+  nodes.forEach((n) => io.observe(n));
+  window.addEventListener('scroll', revealVisible, { passive: true });
+  revealVisible();
 }
 
-/* ---------------- 4. Monumental Full-Screen Menu Curtain ---------------- */
-function initMenuOverlay() {
+/* --------------------------------------------------------------------------
+   Monumental Menu Overlay
+   -------------------------------------------------------------------------- */
+function initMenu() {
   const overlay = document.getElementById('menu-overlay');
-  const openers = [...document.querySelectorAll('[data-menu-open]')];
-  const closers = [...document.querySelectorAll('[data-menu-close]')];
-  const links = [...document.querySelectorAll('.menu-link')];
-  const pvImg = document.getElementById('menu-preview-img');
-  const pvCap = document.getElementById('menu-preview-cap');
-  if (!overlay) return;
+  const openBtn = document.querySelector('[data-menu-open]');
+  const closeBtn = document.querySelector('[data-menu-close]');
+  const prevImg = document.getElementById('menu-preview-img');
+  const prevCap = document.getElementById('menu-preview-cap');
+  if (!overlay || !openBtn) return;
 
-  let lastFocus = null;
-
-  const setOpen = (isOpen) => {
-    overlay.classList.toggle('is-open', isOpen);
-    overlay.setAttribute('aria-hidden', String(!isOpen));
-    document.body.style.overflow = isOpen ? 'hidden' : '';
-    openers.forEach((b) => b.setAttribute('aria-expanded', String(isOpen)));
-    if (isOpen) {
-      lastFocus = document.activeElement;
-      const firstClose = overlay.querySelector('[data-menu-close]');
-      if (firstClose) firstClose.focus({ preventScroll: true });
-    } else if (lastFocus && typeof lastFocus.focus === 'function') {
-      lastFocus.focus({ preventScroll: true });
-    }
+  const setOpen = (state) => {
+    overlay.setAttribute('data-open', String(state));
+    overlay.setAttribute('aria-hidden', String(!state));
+    openBtn.setAttribute('aria-expanded', String(state));
+    document.body.style.overflow = state ? 'hidden' : '';
+    playClick(state ? 1140 : 720);
+    if (state) closeBtn?.focus();
+    else openBtn.focus();
   };
 
-  openers.forEach((b) => b.addEventListener('click', () => setOpen(true)));
-  closers.forEach((b) => b.addEventListener('click', () => setOpen(false)));
-
-  links.forEach((link) => {
-    link.addEventListener('click', () => {
-      if (link.getAttribute('href')?.startsWith('#')) setOpen(false);
-    });
-    const showPreview = () => {
+  openBtn.addEventListener('click', () => setOpen(true));
+  closeBtn?.addEventListener('click', () => setOpen(false));
+  overlay.querySelectorAll('.menu-link').forEach((link) => {
+    link.addEventListener('click', () => setOpen(false));
+    link.addEventListener('mouseenter', () => {
       const w = WORKS_BY_ID[link.dataset.work];
-      if (!w || !pvImg) return;
-      pvImg.src = w.thumb;
-      pvImg.alt = w.title;
-      if (pvCap) pvCap.textContent = `PL. ${w.folio} — ${w.title}`;
-    };
-    link.addEventListener('pointerenter', showPreview);
-    link.addEventListener('focus', showPreview);
+      if (!w || !prevImg) return;
+      prevImg.src = w.thumb;
+      prevImg.alt = w.title;
+      if (prevCap) prevCap.textContent = `PL. ${w.folio} — ${w.title}`;
+    });
   });
 
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && overlay.classList.contains('is-open')) {
-      setOpen(false);
-    }
+    if (e.key === 'Escape' && overlay.getAttribute('data-open') === 'true') setOpen(false);
   });
 }
 
-/* ---------------- 5. Hero Darkroom Easel Stage ---------------- */
-function initHeroEasel(openViewer) {
-  const stageEl = document.getElementById('hero-stage');
-  if (!stageEl) return;
-
-  const easelImg = document.getElementById('hero-plate-img');
-  const easelBtn = document.getElementById('hero-easel-btn');
-  const inspectBtn = document.getElementById('hero-inspect-btn');
-  const prevBtn = document.getElementById('hero-prev');
-  const nextBtn = document.getElementById('hero-next');
-  const folioEl = document.getElementById('hero-folio');
-  const titleEl = document.getElementById('hero-title');
-  const noteEl = document.getElementById('hero-note');
-  const spotEl = document.getElementById('hero-spot-label');
-  const clientEl = document.getElementById('hero-dl-client');
-  const ratioEl = document.getElementById('hero-dl-ratio');
-  const toolsEl = document.getElementById('hero-dl-tools');
-  const selectors = [...document.querySelectorAll('[data-hero-select]')];
-
-  const featured = HERO_IDS.map((id) => WORKS_BY_ID[id]).filter(Boolean);
-  let activeIdx = 0;
-
-  const setActive = (idx) => {
-    activeIdx = (idx + featured.length) % featured.length;
-    const w = featured[activeIdx];
-    if (!w) return;
-
-    setSafelight(w);
-    if (easelImg) {
-      easelImg.src = w.hi || w.thumb;
-      easelImg.srcset = buildSrcset(w);
-      easelImg.alt = `${w.title} — ${w.medium}`;
-      easelImg.width = w.w;
-      easelImg.height = w.h;
-    }
-    if (folioEl) folioEl.textContent = `PLATE ${w.folio} / 29`;
-    if (titleEl) titleEl.textContent = w.title;
-    if (noteEl) noteEl.textContent = w.note;
-    if (spotEl) spotEl.textContent = `${w.spotName} · ${w.spotHex}`;
-    if (clientEl) clientEl.textContent = w.client;
-    if (ratioEl) ratioEl.textContent = `${w.ratio} (${w.w}×${w.h})`;
-    if (toolsEl) toolsEl.textContent = w.tools;
-
-    selectors.forEach((btn, i) => {
-      btn.setAttribute('aria-pressed', String(i === activeIdx));
-    });
-  };
-
-  selectors.forEach((btn, i) => {
-    btn.addEventListener('click', () => setActive(i));
-    btn.addEventListener('pointerenter', () => {
-      if (FINE_POINTER()) setActive(i);
-    });
-  });
-
-  prevBtn?.addEventListener('click', () => setActive(activeIdx - 1));
-  nextBtn?.addEventListener('click', () => setActive(activeIdx + 1));
-
-  const inspectActive = () => {
-    const w = featured[activeIdx];
-    if (w) openViewer(w.id);
-  };
-  easelBtn?.addEventListener('click', inspectActive);
-  inspectBtn?.addEventListener('click', inspectActive);
-
-  setActive(0);
-
-  // Preload featured thumbs on idle for instant switching
-  window.setTimeout(() => {
-    featured.slice(1).forEach((w) => {
-      const pre = new Image();
-      pre.src = w.hi || w.thumb;
-    });
-  }, 600);
-}
-
-/* ---------------- 6. Asymmetric Exhibition Wall Binding ---------------- */
-function initExhibitionWall(openViewer) {
-  const buttons = [...document.querySelectorAll('[data-plate-id] .plate__trigger')];
-  buttons.forEach((btn) => {
-    const plate = btn.closest('[data-plate-id]');
-    const id = plate?.dataset.plateId;
-    const w = WORKS_BY_ID[id];
-    if (!w) return;
-
-    btn.addEventListener('click', () => openViewer(w.id));
-    plate.addEventListener('pointerenter', () => {
-      if (FINE_POINTER()) setSafelight(w);
-    });
-  });
-}
-
-/* ---------------- 7. Draggable Horizontal Exhibition Reel ---------------- */
-function initHorizontalReel(openViewer) {
-  const track = document.getElementById('exhibit-reel');
-  if (!track) return;
-
-  const slides = REEL_IDS.map((id) => WORKS_BY_ID[id]).filter(Boolean);
-  track.innerHTML = '';
-
-  const frag = document.createDocumentFragment();
-  slides.forEach((w) => {
-    const slide = document.createElement('div');
-    slide.className = 'reel-slide';
-    slide.dataset.safelightHover = w.id;
-    slide.innerHTML = `
-      <button class="reel-slide__btn" type="button" data-cursor="[ VIEW ]" aria-label="Inspect ${w.title}">
-        <div class="reel-slide__frame">
-          <img src="${w.thumb}" srcset="${buildSrcset(w)}" sizes="340px" alt="${w.title} — ${w.medium}" width="${w.w}" height="${w.h}" loading="lazy" decoding="async">
-        </div>
-      </button>
-      <div class="reel-slide__meta">
-        <span>PL. ${w.folio} · ${w.title}</span>
-        <span>${w.ratio}</span>
-      </div>
-    `;
-    const btn = slide.querySelector('.reel-slide__btn');
-    slide.addEventListener('pointerenter', () => {
-      if (FINE_POINTER()) setSafelight(w);
-    });
-    btn.addEventListener('click', () => {
-      if (track.dataset.moved === '1') return;
-      openViewer(w.id);
-    });
-    frag.appendChild(slide);
-  });
-  track.appendChild(frag);
-
-  let isDown = false;
-  let startX = 0;
-  let scrollLeft = 0;
-  let moved = false;
-  let lastX = 0;
-  let vel = 0;
-
-  track.addEventListener('pointerdown', (e) => {
-    if (e.button !== 0) return;
-    isDown = true;
-    moved = false;
-    track.dataset.moved = '0';
-    startX = e.clientX;
-    lastX = e.clientX;
-    scrollLeft = track.scrollLeft;
-    track.classList.add('is-dragging');
-  });
-
-  window.addEventListener('pointermove', (e) => {
-    if (!isDown) return;
-    const dx = e.clientX - startX;
-    if (Math.abs(dx) > 6) {
-      moved = true;
-      track.dataset.moved = '1';
-    }
-    vel = e.clientX - lastX;
-    lastX = e.clientX;
-    track.scrollLeft = scrollLeft - dx * 1.15;
-    if (!REDUCED_MOTION()) {
-      const skew = Math.max(-2.2, Math.min(2.2, vel * 0.14));
-      track.style.setProperty('--reel-skew', `${skew.toFixed(2)}deg`);
-    }
-  });
-
-  const endDrag = () => {
-    if (!isDown) return;
-    isDown = false;
-    track.classList.remove('is-dragging');
-    track.style.setProperty('--reel-skew', '0deg');
-    window.setTimeout(() => {
-      track.dataset.moved = '0';
-    }, 40);
-  };
-  window.addEventListener('pointerup', endDrag);
-  window.addEventListener('pointercancel', endDrag);
-
-  document.getElementById('reel-prev')?.addEventListener('click', () => {
-    track.scrollBy({ left: -380, behavior: REDUCED_MOTION() ? 'auto' : 'smooth' });
-  });
-  document.getElementById('reel-next')?.addEventListener('click', () => {
-    track.scrollBy({ left: 380, behavior: REDUCED_MOTION() ? 'auto' : 'smooth' });
-  });
-}
-
-/* ---------------- 8. 29-Work Catalog Index + Physics-Lerped Floating Plate ---------------- */
-function initCatalogIndex(openViewer) {
-  const list = document.getElementById('catalog-list');
-  if (!list) return;
-
-  const catButtons = [...document.querySelectorAll('[data-cat-btn]')];
-  const modeButtons = [...document.querySelectorAll('[data-mode-btn]')];
-  const countEl = document.getElementById('catalog-count');
-
-  const cursorPlate = document.getElementById('cursor-plate');
+/* --------------------------------------------------------------------------
+   Contextual Cursor Pill & Lerped Ledger Plate Preview
+   -------------------------------------------------------------------------- */
+function initCursorEnhancements() {
+  if (!finePointer || prefersReduced) return;
+  const pill = document.getElementById('cursor-pill');
+  const plate = document.getElementById('cursor-plate');
   const plateStage = document.getElementById('cursor-plate-stage');
   const plateFolio = document.getElementById('cursor-plate-folio');
   const plateRatio = document.getElementById('cursor-plate-ratio');
 
-  const plateImgs = new Map();
-  if (plateStage) {
-    WORKS.forEach((w) => {
-      const img = document.createElement('img');
-      img.src = w.thumb;
-      img.alt = '';
-      img.loading = 'lazy';
-      img.decoding = 'async';
-      plateStage.appendChild(img);
-      plateImgs.set(w.id, img);
-    });
-  }
+  let mx = -999, my = -999, px = -999, py = -999;
+  let activeImgSrc = '';
+  let pillOn = false;
+  let plateOn = false;
 
-  list.innerHTML = '';
-  const frag = document.createDocumentFragment();
-  WORKS.forEach((w) => {
-    const li = document.createElement('li');
-    const isWide = w.w / w.h >= 1.25;
-    li.className = `ledger-item${isWide ? ' is-wide' : ''}`;
-    li.dataset.cat = w.cat;
-    li.dataset.workId = w.id;
-    li.dataset.safelightHover = w.id;
-    li.innerHTML = `
-      <button class="ledger-btn" type="button" data-cursor="[ VIEW ]">
-        <span class="ledger-thumb">
-          <img src="${w.thumb}" srcset="${buildSrcset(w)}" sizes="(max-width: 639px) 92vw, (max-width: 1023px) 46vw, 440px" alt="${w.title}" width="${w.w}" height="${w.h}" loading="lazy" decoding="async">
-        </span>
-        <span class="ledger-folio">${w.folio}</span>
-        <span class="ledger-title">${w.title}</span>
-        <span class="ledger-client">${w.client}</span>
-        <span class="ledger-medium">${w.medium}</span>
-        <span class="ledger-ratio">${w.ratio}</span>
-        <span class="ledger-arrow" aria-hidden="true">&#8599;</span>
-      </button>
-    `;
-    const btn = li.querySelector('.ledger-btn');
-    btn.addEventListener('click', () => openViewer(w.id, activeFilter));
-    li.addEventListener('pointerenter', () => {
-      if (FINE_POINTER()) setSafelight(w);
-      showFloatingPlate(w);
+  document.addEventListener('mousemove', (e) => { mx = e.clientX; my = e.clientY; }, { passive: true });
+
+  document.querySelectorAll('[data-cursor]').forEach((el) => {
+    el.addEventListener('mouseenter', () => {
+      if (!pill) return;
+      pill.textContent = el.dataset.cursor || '[ VIEW ]';
+      pill.classList.add('is-visible');
+      pillOn = true;
     });
-    btn.addEventListener('focus', () => showFloatingPlate(w));
-    frag.appendChild(li);
+    el.addEventListener('mouseleave', () => {
+      pill?.classList.remove('is-visible');
+      pillOn = false;
+    });
   });
-  list.appendChild(frag);
 
-  let activeFilter = 'all';
-  const items = [...list.querySelectorAll('.ledger-item')];
-
-  const applyFilter = (cat, syncUrl = true) => {
-    activeFilter = cat;
-    let shown = 0;
-    items.forEach((li) => {
-      const match = cat === 'all' || li.dataset.cat === cat;
-      li.hidden = !match;
-      if (match) shown += 1;
-    });
-    catButtons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.catBtn === cat)));
-    if (countEl) countEl.textContent = `SHOWING ${String(shown).padStart(2, '0')} OF ${WORKS.length}`;
-    if (syncUrl) {
-      const url = new URL(location.href);
-      if (cat === 'all') url.searchParams.delete('cat');
-      else url.searchParams.set('cat', cat);
-      history.replaceState(null, '', url.pathname + url.search + url.hash);
+  function showPlateForWork(w) {
+    if (!w || !plate || !plateStage) return;
+    plateOn = true;
+    plate.classList.add('is-visible');
+    if (activeImgSrc !== w.thumb) {
+      activeImgSrc = w.thumb;
+      plateStage.innerHTML = `<img src="${w.thumb}" alt="">`;
     }
-  };
-
-  const applyMode = (mode, persist = true) => {
-    const safe = mode === 'sheet' ? 'sheet' : 'ledger';
-    list.dataset.mode = safe;
-    modeButtons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.modeBtn === safe)));
-    if (safe !== 'ledger') hideFloatingPlate();
-    if (persist) {
-      try {
-        localStorage.setItem('sumit:catalog-mode', safe);
-      } catch {
-        // Ignore storage restriction
-      }
-    }
-  };
-
-  // Physics-lerped Floating Cursor Plate (slept unless hovering ledger on fine pointer)
-  let rafId = 0;
-  let hovered = false;
-  let tx = window.innerWidth * 0.65;
-  let ty = window.innerHeight * 0.45;
-  let cx = tx;
-  let cy = ty;
-  let tilt = 0;
-
-  function tickPlate() {
-    rafId = 0;
-    if (!cursorPlate || !hovered || list.dataset.mode !== 'ledger') return;
-    const dx = tx - cx;
-    const dy = ty - cy;
-    cx += dx * 0.15;
-    cy += dy * 0.15;
-    const targetTilt = REDUCED_MOTION() ? 0 : Math.max(-5.5, Math.min(5.5, dx * 0.08));
-    tilt += (targetTilt - tilt) * 0.18;
-
-    const wBox = cursorPlate.offsetWidth || 260;
-    const hBox = cursorPlate.offsetHeight || 320;
-    const px = Math.max(16, Math.min(window.innerWidth - wBox - 16, cx + 28));
-    const py = Math.max(56, Math.min(window.innerHeight - hBox - 16, cy - hBox * 0.48));
-    cursorPlate.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0) rotate(${tilt.toFixed(2)}deg)`;
-
-    if (Math.abs(dx) > 0.3 || Math.abs(dy) > 0.3 || Math.abs(tilt) > 0.08) {
-      rafId = window.requestAnimationFrame(tickPlate);
-    }
-  }
-
-  function showFloatingPlate(w) {
-    if (!cursorPlate || !plateStage || !FINE_POINTER() || list.dataset.mode !== 'ledger') return;
-    plateStage.style.aspectRatio = `${w.w} / ${w.h}`;
-    plateImgs.forEach((img, id) => img.classList.toggle('is-current', id === w.id));
     if (plateFolio) plateFolio.textContent = `PL. ${w.folio}`;
     if (plateRatio) plateRatio.textContent = w.ratio;
-    hovered = true;
-    cursorPlate.classList.add('is-visible');
-    if (!rafId) rafId = window.requestAnimationFrame(tickPlate);
   }
 
-  function hideFloatingPlate() {
-    hovered = false;
-    cursorPlate?.classList.remove('is-visible');
-    if (rafId) {
-      window.cancelAnimationFrame(rafId);
-      rafId = 0;
+  function hidePlate() {
+    plateOn = false;
+    plate?.classList.remove('is-visible');
+  }
+
+  const tick = () => {
+    px += (mx - px) * 0.18;
+    py += (my - py) * 0.18;
+    if (pill && pillOn) pill.style.transform = `translate3d(${mx + 14}px, ${my + 16}px, 0)`;
+    if (plate && plateOn) {
+      const cw = Math.min(px + 28, window.innerWidth - 252);
+      const ch = Math.max(54, Math.min(py - 90, window.innerHeight - 330));
+      plate.style.transform = `translate3d(${cw}px, ${ch}px, 0)`;
     }
-  }
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
 
-  list.addEventListener('pointerleave', hideFloatingPlate);
-  list.addEventListener(
-    'pointermove',
-    (e) => {
-      if (!FINE_POINTER() || list.dataset.mode !== 'ledger') return;
-      tx = e.clientX;
-      ty = e.clientY;
-      if (hovered && !rafId) rafId = window.requestAnimationFrame(tickPlate);
-    },
-    { passive: true }
-  );
-
-  catButtons.forEach((b) => b.addEventListener('click', () => applyFilter(b.dataset.catBtn || 'all', true)));
-  modeButtons.forEach((b) => b.addEventListener('click', () => applyMode(b.dataset.modeBtn || 'ledger', true)));
-
-  document.addEventListener('keydown', (e) => {
-    if (e.metaKey || e.ctrlKey || e.altKey) return;
-    if (e.target.closest('input, textarea, select, [contenteditable]')) return;
-    if (document.getElementById('darkroom-viewer')?.open) return;
-    if (e.key === 'l' || e.key === 'L') applyMode('ledger', true);
-    if (e.key === 's' || e.key === 'S') applyMode('sheet', true);
-  });
-
-  const params = new URLSearchParams(location.search);
-  const startCat = params.get('cat');
-  const defaultMode = list.dataset.defaultMode || 'ledger';
-  let startMode = defaultMode;
-  if (params.get('view') === 'sheet' || params.get('mode') === 'sheet') startMode = 'sheet';
-  else if (params.get('view') === 'ledger' || params.get('mode') === 'ledger') startMode = 'ledger';
-  else if (!document.body.dataset.forceDefaultMode) {
-    try {
-      startMode = localStorage.getItem('sumit:catalog-mode') || defaultMode;
-    } catch {
-      startMode = defaultMode;
-    }
-  }
-  applyMode(startMode, false);
-
-  if (startCat && catButtons.some((b) => b.dataset.catBtn === startCat)) {
-    applyFilter(startCat, false);
-  } else {
-    applyFilter('all', false);
-  }
+  return { showPlateForWork, hidePlate };
 }
 
-/* ---------------- 9. 100dvh Darkroom Viewer + 35mm Contact-Sheet Filmstrip ---------------- */
+/* --------------------------------------------------------------------------
+   Unified 100dvh Darkroom Viewer (Works, Field Notes & UX Plates)
+   -------------------------------------------------------------------------- */
 function initDarkroomViewer() {
-  const dialog = document.getElementById('darkroom-viewer');
-  if (!dialog) return () => {};
+  const dlg = document.getElementById('darkroom-viewer');
+  if (!dlg) return null;
 
-  const stage = document.getElementById('viewer-stage');
-  const img = document.getElementById('viewer-img');
-  const folioEl = document.getElementById('viewer-folio');
-  const titleEl = document.getElementById('viewer-title');
-  const specsPanel = document.getElementById('viewer-specs');
-  const specsBtn = document.getElementById('viewer-specs-btn');
+  const vwImg = document.getElementById('viewer-img');
+  const vwFolio = document.getElementById('viewer-folio');
+  const vwTitle = document.getElementById('viewer-title');
+  const vwClient = document.getElementById('vw-client');
+  const vwDisc = document.getElementById('vw-discipline');
+  const vwMedium = document.getElementById('vw-medium');
+  const vwDim = document.getElementById('vw-dim');
+  const vwTools = document.getElementById('vw-tools');
+  const vwSpot = document.getElementById('vw-spot');
+  const vwNote = document.getElementById('vw-note');
+  const vwStage = document.getElementById('viewer-stage');
+  const vwMain = dlg.querySelector('.viewer__main');
+  const strip = document.getElementById('viewer-strip');
+
   const zoomBtn = document.getElementById('viewer-zoom-btn');
+  const specsBtn = document.getElementById('viewer-specs-btn');
   const copyBtn = document.getElementById('viewer-copy-btn');
-  const stripEl = document.getElementById('viewer-strip');
+  const prevBtn = document.getElementById('viewer-prev-btn');
+  const nextBtn = document.getElementById('viewer-next-btn');
+  const closeBtn = document.getElementById('viewer-close-btn');
 
-  const dClient = document.getElementById('vw-client');
-  const dDiscipline = document.getElementById('vw-discipline');
-  const dMedium = document.getElementById('vw-medium');
-  const dDim = document.getElementById('vw-dim');
-  const dTools = document.getElementById('vw-tools');
-  const dSpot = document.getElementById('vw-spot');
-  const dNote = document.getElementById('vw-note');
+  let activeCollection = WORKS;
+  let activeIndex = 0;
+  let lastTrigger = null;
 
-  let activeList = [...WORKS];
-  let idx = 0;
-  let zoom = 1;
-  let vx = 0;
-  let vy = 0;
-  let dragStart = null;
-  let swipeStart = null;
-
-  // Build 29-frame 35mm filmstrip
-  const thumbBtns = new Map();
-  if (stripEl) {
-    stripEl.innerHTML = '';
-    const frag = document.createDocumentFragment();
-    WORKS.forEach((w) => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'strip-thumb';
-      btn.setAttribute('aria-label', `Plate ${w.folio}: ${w.title}`);
-      btn.innerHTML = `<img src="${w.sm}" alt="" width="${w.w}" height="${w.h}" loading="lazy"><span>${w.folio}</span>`;
-      btn.addEventListener('click', () => {
-        activeList = [...WORKS];
-        renderPlate(activeList.findIndex((x) => x.id === w.id));
-      });
-      thumbBtns.set(w.id, btn);
-      frag.appendChild(btn);
-    });
-    stripEl.appendChild(frag);
+  function renderStrip() {
+    if (!strip) return;
+    strip.innerHTML = activeCollection.map((item, i) => `
+      <button class="strip-thumb" type="button" data-strip-i="${i}" aria-label="Jump to ${item.folio}: ${item.title}" aria-current="${i === activeIndex ? 'true' : 'false'}">
+        <img src="${item.sm || item.full}" alt="" loading="lazy">
+        <span>${item.folio}</span>
+      </button>
+    `).join('');
   }
 
-  function renderTransform() {
-    if (!img || !stage) return;
-    img.style.setProperty('--vscale', String(zoom));
-    img.style.setProperty('--vx', `${vx}px`);
-    img.style.setProperty('--vy', `${vy}px`);
-    stage.classList.toggle('is-zoomed', zoom > 1);
-    if (zoomBtn) {
-      zoomBtn.setAttribute('aria-pressed', String(zoom > 1));
-      zoomBtn.textContent = zoom > 1 ? 'ZOOM 1X' : 'ZOOM 2.2X';
+  function showAt(index, updateHash = false) {
+    activeIndex = (index + activeCollection.length) % activeCollection.length;
+    const item = activeCollection[activeIndex];
+    if (!item) return;
+
+    dlg.style.setProperty('--vw-rgb', item.safelight || '220, 42, 42');
+    if (vwFolio) vwFolio.textContent = `${item.folio} / ${String(activeCollection.length).padStart(2, '0')}`;
+    if (vwTitle) vwTitle.textContent = item.title;
+    if (vwClient) vwClient.textContent = item.client || item.location || 'Studio Study';
+    if (vwDisc) vwDisc.textContent = item.discipline || 'Field Notes & Light';
+    if (vwMedium) vwMedium.textContent = item.medium || 'Uncropped Plate';
+    if (vwDim) vwDim.textContent = `${item.dimensions || `${item.w}×${item.h} px`} (${item.ratio || 'Native'})`;
+    if (vwTools) vwTools.textContent = item.tools || 'Digital Field Camera';
+    if (vwSpot) {
+      vwSpot.innerHTML = `<span class="spot-chip" style="display:inline-block;vertical-align:middle;margin-right:6px;background:${item.spotHex || '#dc262a'}"></span>${item.spotName || 'SPOT'} · ${item.spotHex || '#DC262A'}`;
     }
-  }
+    if (vwNote) vwNote.textContent = item.note || item.caption || '';
 
-  function setZoom(next) {
-    zoom = Math.max(1, Math.min(2.2, next));
-    if (zoom === 1) {
-      vx = 0;
-      vy = 0;
+    vwStage?.classList.remove('is-zoomed');
+    zoomBtn?.setAttribute('aria-pressed', 'false');
+
+    if (vwImg) {
+      vwImg.src = item.full;
+      if (item.sm) vwImg.srcset = buildSrcset(item);
+      else vwImg.removeAttribute('srcset');
+      vwImg.alt = item.title;
+      vwImg.width = item.w || 1200;
+      vwImg.height = item.h || 1400;
     }
-    renderTransform();
-  }
 
-  function toggleSpecs(force) {
-    if (!specsPanel || !specsBtn) return;
-    const show = typeof force === 'boolean' ? force : specsPanel.hidden;
-    specsPanel.hidden = !show;
-    specsBtn.setAttribute('aria-pressed', String(show));
-  }
-
-  function renderPlate(nextIdx, syncHash = true) {
-    if (!activeList.length || !img) return;
-    idx = (nextIdx + activeList.length) % activeList.length;
-    const w = activeList[idx];
-
-    setZoom(1);
-    dialog.style.setProperty('--viewer-rgb', w.safelight);
-    dialog.style.setProperty('--spot-hex', w.spotHex);
-
-    img.src = w.full;
-    img.alt = `${w.title} — ${w.medium}`;
-    if (folioEl) folioEl.textContent = `PL. ${w.folio} / 29`;
-    if (titleEl) titleEl.textContent = w.title;
-    if (dClient) dClient.textContent = w.client;
-    if (dDiscipline) dDiscipline.textContent = w.discipline;
-    if (dMedium) dMedium.textContent = w.medium;
-    if (dDim) dDim.textContent = `${w.dimensions} (${w.ratio})`;
-    if (dTools) dTools.textContent = w.tools;
-    if (dSpot) dSpot.innerHTML = `<span class="spot-chip" style="--spot-hex:${w.spotHex};display:inline-block;vertical-align:middle;margin-right:8px;"></span>${w.spotName} · ${w.spotHex}`;
-    if (dNote) dNote.textContent = w.note;
-    if (copyBtn) copyBtn.textContent = 'COPY LINK';
-
-    thumbBtns.forEach((btn, id) => {
-      const current = id === w.id;
-      btn.setAttribute('aria-current', current ? 'true' : 'false');
-      if (current) {
-        btn.scrollIntoView({ behavior: REDUCED_MOTION() ? 'auto' : 'smooth', inline: 'center', block: 'nearest' });
-      }
+    strip?.querySelectorAll('.strip-thumb').forEach((btn, i) => {
+      btn.setAttribute('aria-current', String(i === activeIndex));
+      if (i === activeIndex) btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
     });
 
-    if (syncHash) {
-      history.replaceState(null, '', `${location.pathname}${location.search}#${w.id}`);
-    }
-
-    // Preload neighbors silently
-    [idx - 1, idx + 1].forEach((n) => {
-      const neighbor = activeList[(n + activeList.length) % activeList.length];
-      if (neighbor) {
-        const pre = new Image();
-        pre.src = neighbor.full;
-      }
-    });
-  }
-
-  function openViewer(workId, cat = 'all', syncHash = true) {
-    const pool = cat === 'all' ? WORKS : WORKS.filter((w) => w.cat === cat);
-    activeList = pool.length ? pool : [...WORKS];
-    let targetIdx = activeList.findIndex((w) => w.id === workId);
-    if (targetIdx < 0) {
-      activeList = [...WORKS];
-      targetIdx = Math.max(0, activeList.findIndex((w) => w.id === workId));
-    }
-    if (!dialog.open) dialog.showModal();
-    renderPlate(targetIdx, syncHash);
-  }
-
-  function closeViewer() {
-    if (!dialog.open) return;
-    dialog.close();
-    setZoom(1);
-    if (location.hash) {
-      history.replaceState(null, '', `${location.pathname}${location.search}`);
+    if (updateHash && activeCollection === WORKS) {
+      try { history.replaceState(null, '', `#${item.id}`); } catch {}
     }
   }
 
-  document.getElementById('viewer-prev-btn')?.addEventListener('click', () => renderPlate(idx - 1));
-  document.getElementById('viewer-next-btn')?.addEventListener('click', () => renderPlate(idx + 1));
-  document.getElementById('viewer-close-btn')?.addEventListener('click', closeViewer);
-  zoomBtn?.addEventListener('click', () => setZoom(zoom > 1 ? 1 : 2.2));
-  specsBtn?.addEventListener('click', () => toggleSpecs());
+  function openCollectionItem(list, idOrIndex, trigger = null) {
+    activeCollection = list && list.length ? list : WORKS;
+    lastTrigger = trigger || document.activeElement;
+    const idx = typeof idOrIndex === 'number'
+      ? idOrIndex
+      : Math.max(0, activeCollection.findIndex((x) => x.id === idOrIndex));
+    activeIndex = idx;
+    renderStrip();
+    showAt(idx, activeCollection === WORKS);
+    if (!dlg.open) {
+      dlg.showModal();
+      document.body.style.overflow = 'hidden';
+      playClick(1080);
+    }
+  }
+
+  function close() {
+    if (dlg.open) dlg.close();
+    document.body.style.overflow = '';
+    if (location.hash && WORKS_BY_ID[location.hash.slice(1)]) {
+      try { history.replaceState(null, '', location.pathname + location.search); } catch {}
+    }
+    playClick(740);
+    if (lastTrigger && typeof lastTrigger.focus === 'function') lastTrigger.focus();
+  }
+
+  strip?.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-strip-i]');
+    if (!btn) return;
+    playClick(920);
+    showAt(Number(btn.dataset.stripI), activeCollection === WORKS);
+  });
+
+  const toggleZoom = () => {
+    const z = vwStage?.classList.toggle('is-zoomed');
+    zoomBtn?.setAttribute('aria-pressed', String(Boolean(z)));
+    playClick(880);
+  };
+
+  zoomBtn?.addEventListener('click', toggleZoom);
+  vwStage?.addEventListener('click', (e) => {
+    if (e.target === vwImg || e.target === vwStage) toggleZoom();
+  });
+
+  specsBtn?.addEventListener('click', () => {
+    const hid = vwMain?.classList.toggle('specs-hidden');
+    specsBtn.setAttribute('aria-pressed', String(!hid));
+    playClick(820);
+  });
 
   copyBtn?.addEventListener('click', async () => {
+    const item = activeCollection[activeIndex];
+    const url = `${location.origin}${location.pathname}#${item.id}`;
     try {
-      await navigator.clipboard.writeText(location.href);
+      await navigator.clipboard.writeText(url);
       copyBtn.textContent = 'COPIED';
-      window.setTimeout(() => {
-        copyBtn.textContent = 'COPY LINK';
-      }, 1500);
+      playClick(1320);
+      setTimeout(() => { copyBtn.textContent = 'COPY LINK'; }, 1400);
     } catch {
-      copyBtn.textContent = 'COPY URL';
+      copyBtn.textContent = `#${item.id}`;
     }
   });
 
-  dialog.addEventListener('cancel', (e) => {
-    e.preventDefault();
-    closeViewer();
+  prevBtn?.addEventListener('click', () => { playClick(840); showAt(activeIndex - 1, activeCollection === WORKS); });
+  nextBtn?.addEventListener('click', () => { playClick(940); showAt(activeIndex + 1, activeCollection === WORKS); });
+  closeBtn?.addEventListener('click', close);
+  dlg.addEventListener('cancel', (e) => { e.preventDefault(); close(); });
+
+  document.addEventListener('keydown', (e) => {
+    if (!dlg.open) return;
+    if (e.key === 'ArrowLeft') { e.preventDefault(); showAt(activeIndex - 1, activeCollection === WORKS); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); showAt(activeIndex + 1, activeCollection === WORKS); }
+    if (e.key.toLowerCase() === 'z') toggleZoom();
+    if (e.key.toLowerCase() === 'i') specsBtn?.click();
   });
 
-  if (stage) {
-    stage.addEventListener('pointerdown', (e) => {
-      if (e.button !== 0) return;
-      if (zoom > 1) {
-        dragStart = { x: e.clientX - vx, y: e.clientY - vy, moved: false };
-        stage.classList.add('is-dragging');
-        stage.setPointerCapture(e.pointerId);
-      } else {
-        swipeStart = { x: e.clientX, y: e.clientY };
-      }
+  return {
+    openWork: (id, trigger) => openCollectionItem(WORKS, id, trigger),
+    openField: (id, trigger) => openCollectionItem(FIELD_NOTES, id, trigger),
+    openCustom: (item, trigger) => openCollectionItem([item], 0, trigger),
+  };
+}
+
+/* --------------------------------------------------------------------------
+   Interactive Hero Stage & 6-Plate Selector
+   -------------------------------------------------------------------------- */
+function initHeroStage(viewer) {
+  const stage = document.getElementById('hero-stage');
+  if (!stage) return;
+
+  const img = document.getElementById('hero-plate-img');
+  const spotLabel = document.getElementById('hero-spot-label');
+  const folioEl = document.getElementById('hero-folio');
+  const titleEl = document.getElementById('hero-title');
+  const noteEl = document.getElementById('hero-note');
+  const clientEl = document.getElementById('hero-dl-client');
+  const ratioEl = document.getElementById('hero-dl-ratio');
+  const toolsEl = document.getElementById('hero-dl-tools');
+  const plateTopEl = document.getElementById('topbar-plate');
+  const inspectBtn = document.getElementById('hero-inspect-btn');
+  const easelBtn = document.getElementById('hero-easel-btn');
+  const prevBtn = document.getElementById('hero-prev');
+  const nextBtn = document.getElementById('hero-next');
+  const selectors = document.querySelectorAll('[data-hero-select]');
+
+  let currentId = HERO_IDS[0];
+
+  function selectWork(id, silent = false) {
+    const w = WORKS_BY_ID[id];
+    if (!w) return;
+    currentId = id;
+    applySafelight(w);
+    if (!silent) playClick(980);
+
+    if (img) {
+      img.src = w.hi || w.full;
+      img.srcset = buildSrcset(w);
+      img.alt = `${w.title} — ${w.medium}`;
+      img.width = w.w;
+      img.height = w.h;
+    }
+    if (spotLabel) spotLabel.textContent = `${w.spotName} · ${w.spotHex}`;
+    if (folioEl) folioEl.textContent = `PLATE ${w.folio} / ${WORKS.length}`;
+    if (titleEl) titleEl.textContent = w.title;
+    if (noteEl) noteEl.textContent = w.note;
+    if (clientEl) clientEl.textContent = w.client;
+    if (ratioEl) ratioEl.textContent = `${w.ratio} (${w.w}×${w.h})`;
+    if (toolsEl) toolsEl.textContent = w.tools;
+    if (plateTopEl) plateTopEl.innerHTML = `<strong>PL. ${w.folio} / ${WORKS.length}</strong> — ${w.title}`;
+
+    selectors.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.heroSelect === id)));
+  }
+
+  selectors.forEach((btn) => btn.addEventListener('click', () => selectWork(btn.dataset.heroSelect)));
+  prevBtn?.addEventListener('click', () => {
+    const idx = (HERO_IDS.indexOf(currentId) - 1 + HERO_IDS.length) % HERO_IDS.length;
+    selectWork(HERO_IDS[idx]);
+  });
+  nextBtn?.addEventListener('click', () => {
+    const idx = (HERO_IDS.indexOf(currentId) + 1) % HERO_IDS.length;
+    selectWork(HERO_IDS[idx]);
+  });
+
+  inspectBtn?.addEventListener('click', () => viewer?.openWork(currentId, inspectBtn));
+  easelBtn?.addEventListener('click', () => viewer?.openWork(currentId, easelBtn));
+  selectWork(HERO_IDS[0], true);
+}
+
+/* --------------------------------------------------------------------------
+   Exhibition Wall + Interactive Studio Light Table & Loupe Playground
+   -------------------------------------------------------------------------- */
+function initLightTable(viewer) {
+  const wallView = document.getElementById('wall-view');
+  const ltWrap = document.getElementById('light-table-wrap');
+  const stage = document.getElementById('light-table-stage');
+  const modeBtns = document.querySelectorAll('[data-wall-mode]');
+  const tidyBtn = document.getElementById('lt-tidy-btn');
+  const shuffleBtn = document.getElementById('lt-shuffle-btn');
+  const loupeBtn = document.getElementById('lt-loupe-btn');
+  if (!wallView || !ltWrap || !stage) return;
+
+  let zTop = 10;
+  let initialized = false;
+  const deskItems = LIGHT_TABLE_IDS.map((id) => WORKS_BY_ID[id]).filter(Boolean);
+
+  function renderDeskCards() {
+    if (initialized) return;
+    initialized = true;
+    stage.innerHTML = deskItems.map((w, i) => `
+      <div class="desk-card" data-desk-id="${w.id}" data-idx="${i}" tabindex="0" aria-label="Draggable studio print ${w.title}">
+        <div class="desk-card__frame" data-loupe-box>
+          <img src="${w.thumb}" alt="${w.title}" loading="lazy" width="${w.w}" height="${w.h}">
+          <div class="desk-loupe" style="background-image:url('${w.full}');background-size:210% auto;"></div>
+        </div>
+        <div class="desk-card__foot">
+          <span>${w.folio} · ${w.title.slice(0, 16)}</span>
+          <button class="desk-card__inspect" type="button" data-desk-inspect="${w.id}">VIEW &#8599;</button>
+        </div>
+      </div>
+    `).join('');
+
+    stage.querySelectorAll('.desk-card').forEach((card) => {
+      let dragging = false;
+      let startX = 0, startY = 0, origL = 0, origT = 0;
+
+      card.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('[data-desk-inspect]')) return;
+        dragging = true;
+        zTop += 1;
+        card.style.zIndex = String(zTop);
+        card.classList.add('is-dragging');
+        card.setPointerCapture(e.pointerId);
+        startX = e.clientX;
+        startY = e.clientY;
+        origL = parseFloat(card.style.left || '20');
+        origT = parseFloat(card.style.top || '20');
+        playClick(860, 0.014);
+      });
+
+      card.addEventListener('pointermove', (e) => {
+        const box = card.querySelector('[data-loupe-box]');
+        const loupe = card.querySelector('.desk-loupe');
+        if (loupe && box && stage.classList.contains('is-loupe')) {
+          const r = box.getBoundingClientRect();
+          const rx = ((e.clientX - r.left) / Math.max(1, r.width)) * 100;
+          const ry = ((e.clientY - r.top) / Math.max(1, r.height)) * 100;
+          loupe.style.left = `${e.clientX - r.left}px`;
+          loupe.style.top = `${e.clientY - r.top}px`;
+          loupe.style.backgroundPosition = `${Math.max(0, Math.min(100, rx))}% ${Math.max(0, Math.min(100, ry))}%`;
+        }
+        if (!dragging) return;
+        const maxL = Math.max(12, stage.clientWidth - card.offsetWidth - 12);
+        const maxT = Math.max(12, stage.clientHeight - card.offsetHeight - 12);
+        const nl = Math.max(8, Math.min(maxL, origL + (e.clientX - startX)));
+        const nt = Math.max(8, Math.min(maxT, origT + (e.clientY - startY)));
+        card.style.left = `${nl}px`;
+        card.style.top = `${nt}px`;
+      });
+
+      const endDrag = () => {
+        if (!dragging) return;
+        dragging = false;
+        card.classList.remove('is-dragging');
+      };
+      card.addEventListener('pointerup', endDrag);
+      card.addEventListener('pointercancel', endDrag);
     });
 
-    stage.addEventListener('pointermove', (e) => {
-      if (!dragStart) return;
-      const dx = e.clientX - dragStart.x;
-      const dy = e.clientY - dragStart.y;
-      if (Math.hypot(dx - vx, dy - vy) > 4) dragStart.moved = true;
-      const maxX = stage.clientWidth * 0.45;
-      const maxY = stage.clientHeight * 0.45;
-      vx = Math.max(-maxX, Math.min(maxX, dx));
-      vy = Math.max(-maxY, Math.min(maxY, dy));
-      renderTransform();
+    stage.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-desk-inspect]');
+      if (!btn) return;
+      viewer?.openWork(btn.dataset.deskInspect, btn);
     });
+  }
 
-    const endGesture = (e) => {
-      if (dragStart) {
-        const wasDrag = dragStart.moved;
-        dragStart = null;
-        stage.classList.remove('is-dragging');
-        if (!wasDrag) setZoom(1);
-        return;
+  function layoutCards(scattered = true) {
+    renderDeskCards();
+    const cards = [...stage.querySelectorAll('.desk-card')];
+    const sw = Math.max(300, stage.clientWidth - 36);
+    const cw = cards[0]?.offsetWidth || 180;
+    const cols = Math.max(2, Math.floor(sw / (cw + 18)));
+    const rowH = 330;
+    const rows = Math.ceil(cards.length / cols);
+    stage.style.minHeight = `${Math.max(580, rows * rowH + 64)}px`;
+
+    cards.forEach((c, i) => {
+      const col = i % cols;
+      const row = Math.floor(i / cols);
+      const cellW = sw / cols;
+      let left = 22 + col * cellW + (cellW - cw) * 0.4;
+      let top = 26 + row * rowH;
+      let rot = 0;
+      if (scattered) {
+        const jx = ((i * 37) % 28) - 14;
+        const jy = ((i * 53) % 24) - 12;
+        rot = (((i * 29) % 11) - 5) * 1.05;
+        left = Math.max(20, Math.min(stage.clientWidth - cw - 20, left + jx));
+        top = Math.max(18, top + jy);
       }
-      if (swipeStart) {
-        const dx = e.clientX - swipeStart.x;
-        const dy = e.clientY - swipeStart.y;
-        swipeStart = null;
-        if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
-          renderPlate(dx < 0 ? idx + 1 : idx - 1);
-          return;
-        }
-        if (Math.abs(dx) < 8 && Math.abs(dy) < 8 && e.target === img) {
-          setZoom(2.2);
-        }
+      c.style.left = `${Math.round(left)}px`;
+      c.style.top = `${Math.round(top)}px`;
+      c.style.transform = `rotate(${rot.toFixed(1)}deg)`;
+      c.style.zIndex = String(i + 2);
+    });
+    zTop = cards.length + 4;
+  }
+
+  modeBtns.forEach((btn) =>
+    btn.addEventListener('click', () => {
+      const m = btn.dataset.wallMode;
+      const isDesk = m === 'desk';
+      modeBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.wallMode === m)));
+      wallView.hidden = isDesk;
+      ltWrap.hidden = !isDesk;
+      playClick(isDesk ? 1120 : 900);
+      if (isDesk) {
+        requestAnimationFrame(() => layoutCards(true));
+      }
+    })
+  );
+
+  tidyBtn?.addEventListener('click', () => { playClick(1040); layoutCards(false); });
+  shuffleBtn?.addEventListener('click', () => { playClick(920); layoutCards(true); });
+  loupeBtn?.addEventListener('click', () => {
+    const on = stage.classList.toggle('is-loupe');
+    loupeBtn.setAttribute('aria-pressed', String(on));
+    playClick(on ? 1240 : 780);
+  });
+}
+
+/* --------------------------------------------------------------------------
+   Draggable Kinetic Exhibition Reel
+   -------------------------------------------------------------------------- */
+function initKineticReel(viewer) {
+  const reel = document.getElementById('exhibit-reel');
+  if (!reel) return;
+  const prev = document.getElementById('reel-prev');
+  const next = document.getElementById('reel-next');
+
+  let down = false, dragged = false, startX = 0, startScroll = 0, lastX = 0, skewTimer = 0;
+
+  reel.addEventListener('pointerdown', (e) => {
+    down = true;
+    dragged = false;
+    startX = lastX = e.clientX;
+    startScroll = reel.scrollLeft;
+    reel.classList.add('is-dragging');
+  });
+
+  window.addEventListener('pointermove', (e) => {
+    if (!down) return;
+    const dx = e.clientX - startX;
+    if (Math.abs(dx) > 5) dragged = true;
+    reel.scrollLeft = startScroll - dx;
+    const vx = Math.max(-4.5, Math.min(4.5, (lastX - e.clientX) * 0.16));
+    lastX = e.clientX;
+    reel.style.setProperty('--reel-skew', `${vx}deg`);
+    clearTimeout(skewTimer);
+    skewTimer = setTimeout(() => reel.style.setProperty('--reel-skew', '0deg'), 130);
+  }, { passive: true });
+
+  const end = () => {
+    if (!down) return;
+    down = false;
+    reel.classList.remove('is-dragging');
+    reel.style.setProperty('--reel-skew', '0deg');
+  };
+  window.addEventListener('pointerup', end);
+  window.addEventListener('pointercancel', end);
+
+  reel.addEventListener('click', (e) => {
+    if (dragged) { e.preventDefault(); return; }
+    const trigger = e.target.closest('[data-work-open]');
+    if (!trigger) return;
+    viewer?.openWork(trigger.dataset.workOpen, trigger);
+  });
+
+  prev?.addEventListener('click', () => { playClick(840); reel.scrollBy({ left: -360, behavior: 'smooth' }); });
+  next?.addEventListener('click', () => { playClick(940); reel.scrollBy({ left: 360, behavior: 'smooth' }); });
+}
+
+/* --------------------------------------------------------------------------
+   Interactive Drift Dynamic Island L1-L4 Simulator (Home & Case Studies)
+   -------------------------------------------------------------------------- */
+function initIslandSim() {
+  const sims = document.querySelectorAll('[data-island-sim]');
+  if (!sims.length) return;
+
+  sims.forEach((sim) => {
+    const btns = sim.querySelectorAll('[data-island-lvl]');
+    const pill = sim.querySelector('[data-island-pill]');
+    const badgeEl = sim.querySelector('[data-island-badge]');
+    const titleEl = sim.querySelector('[data-island-title]');
+    const pillsEl = sim.querySelector('[data-island-pills]');
+    const readoutCode = sim.querySelector('[data-island-code]');
+    const readoutBody = sim.querySelector('[data-island-body]');
+    const screenImg = sim.querySelector('[data-island-screen]');
+
+    const applyState = (lvl, silent = false) => {
+      const st = ISLAND_STATES.find((s) => s.level === lvl) || ISLAND_STATES[0];
+      if (!silent) playClick(1020);
+      btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.islandLvl === st.level)));
+      if (pill) pill.setAttribute('data-mode', st.pillMode);
+      if (badgeEl) badgeEl.textContent = st.badge;
+      if (titleEl) titleEl.textContent = st.title;
+      if (pillsEl) {
+        pillsEl.innerHTML = `<span class="dyn-island__pill">${st.actionLeft}</span><span class="dyn-island__pill dyn-island__pill--hi">${st.actionRight}</span>`;
+      }
+      if (readoutCode) readoutCode.textContent = st.code;
+      if (readoutBody) readoutBody.textContent = st.body;
+      if (screenImg) {
+        const scr = DRIFT_SCREENS.find((x) => x.id === st.screenId);
+        if (scr) { screenImg.src = scr.img; screenImg.alt = scr.label; }
       }
     };
 
-    stage.addEventListener('pointerup', endGesture);
-    stage.addEventListener('pointercancel', () => {
-      dragStart = null;
-      swipeStart = null;
-      stage.classList.remove('is-dragging');
-    });
-  }
-
-  document.addEventListener('keydown', (e) => {
-    if (!dialog.open || e.metaKey || e.ctrlKey || e.altKey) return;
-    if (e.key === 'ArrowLeft') { e.preventDefault(); renderPlate(idx - 1); }
-    else if (e.key === 'ArrowRight') { e.preventDefault(); renderPlate(idx + 1); }
-    else if (e.key === 'Home') { e.preventDefault(); renderPlate(0); }
-    else if (e.key === 'End') { e.preventDefault(); renderPlate(activeList.length - 1); }
-    else if (e.key === 'z' || e.key === 'Z' || e.key === '+') { e.preventDefault(); setZoom(zoom > 1 ? 1 : 2.2); }
-    else if (e.key === '-' || e.key === '0') { e.preventDefault(); setZoom(1); }
-    else if (e.key === 'i' || e.key === 'I') { e.preventDefault(); toggleSpecs(); }
+    btns.forEach((b) => b.addEventListener('click', () => applyState(b.dataset.islandLvl)));
+    applyState('L1', true);
   });
-
-  // Auto-open on matching #slug hash
-  if (location.hash.length > 1) {
-    const slug = location.hash.slice(1);
-    if (WORKS_BY_ID[slug]) {
-      openViewer(slug, 'all', false);
-    }
-  }
-
-  return openViewer;
 }
 
-/* ---------------- 10. Editorial Colophon & Inline Brief Drawer ---------------- */
-function initColophonContact() {
-  const copyBtn = document.querySelector('[data-copy-email]');
-  const briefToggle = document.querySelector('[data-toggle-brief]');
-  const drawer = document.getElementById('brief-drawer');
-  const form = document.getElementById('brief-form');
-  const statusEl = document.getElementById('brief-status');
-  const chips = [...document.querySelectorAll('.scope-chip')];
+/* --------------------------------------------------------------------------
+   Personal Studio Craft Credo Tabs + Ambient Video Loops + Field Index
+   -------------------------------------------------------------------------- */
+function initPersonalStudio(viewer) {
+  const tabBtns = document.querySelectorAll('[data-credo-tab]');
+  const hEl = document.getElementById('credo-heading');
+  const bEl = document.getElementById('credo-body');
 
-  copyBtn?.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(STUDIO.email);
-      copyBtn.textContent = '[ COPIED ]';
-      window.setTimeout(() => {
-        copyBtn.textContent = '[ COPY EMAIL ]';
-      }, 1800);
-    } catch {
-      copyBtn.textContent = STUDIO.email;
+  tabBtns.forEach((btn) =>
+    btn.addEventListener('click', () => {
+      const item = CREDO_NOTES.find((c) => c.id === btn.dataset.credoTab);
+      if (!item) return;
+      playClick(960);
+      tabBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      if (hEl) hEl.textContent = item.heading;
+      if (bEl) bEl.textContent = item.body;
+    })
+  );
+
+  // Ambient unchromed video reels
+  const reelCards = document.querySelectorAll('[data-video-reel]');
+  if (reelCards.length) {
+    const io = 'IntersectionObserver' in window
+      ? new IntersectionObserver((entries) => {
+          entries.forEach((en) => {
+            const v = en.target.querySelector('video');
+            if (!v) return;
+            if (en.isIntersecting && !en.target.dataset.pausedManual) {
+              v.play().then(() => en.target.classList.add('is-playing')).catch(() => {});
+            } else if (!en.isIntersecting) {
+              v.pause();
+            }
+          });
+        }, { threshold: 0.25 })
+      : null;
+
+    reelCards.forEach((card) => {
+      const v = card.querySelector('video');
+      const bar = card.querySelector('.video-card__progress');
+      const badge = card.querySelector('.video-card__status');
+      if (!v) return;
+
+      v.addEventListener('playing', () => card.classList.add('is-playing'));
+      v.addEventListener('timeupdate', () => {
+        if (bar && v.duration) {
+          bar.style.transform = `scaleX(${(v.currentTime / v.duration).toFixed(3)})`;
+        }
+      });
+
+      card.querySelector('.video-card__box')?.addEventListener('click', () => {
+        playClick(860);
+        if (v.paused) {
+          delete card.dataset.pausedManual;
+          v.play().then(() => {
+            card.classList.add('is-playing');
+            if (badge) badge.textContent = 'LOOPING · MUTED';
+          }).catch(() => {});
+        } else {
+          card.dataset.pausedManual = 'true';
+          v.pause();
+          if (badge) badge.textContent = 'PAUSED · CLICK TO PLAY';
+        }
+      });
+
+      io?.observe(card);
+    });
+  }
+
+  // Himalayan Field Index Plates -> open Darkroom Viewer
+  document.querySelectorAll('[data-field-id]').forEach((btn) =>
+    btn.addEventListener('click', () => viewer?.openField(btn.dataset.fieldId, btn))
+  );
+}
+
+/* --------------------------------------------------------------------------
+   Case Studies Page Interactions (Drift Stepper & NX Bus WCAG Personas)
+   -------------------------------------------------------------------------- */
+function initCaseStudyInteractive(viewer) {
+  // Drift 9-Screen Stepper
+  const driftTabs = document.getElementById('drift-step-tabs');
+  const driftImg = document.getElementById('drift-step-img');
+  const driftTitle = document.getElementById('drift-step-title');
+  const driftCap = document.getElementById('drift-step-cap');
+  const driftPrev = document.getElementById('drift-step-prev');
+  const driftNext = document.getElementById('drift-step-next');
+
+  if (driftTabs && driftImg) {
+    let idx = 0;
+    driftTabs.innerHTML = DRIFT_SCREENS.map((s, i) => `
+      <button class="cat-btn" type="button" data-dstep="${i}" aria-pressed="${i === 0}">${s.label}</button>
+    `).join('');
+
+    const showStep = (nextIdx, silent = false) => {
+      idx = (nextIdx + DRIFT_SCREENS.length) % DRIFT_SCREENS.length;
+      const s = DRIFT_SCREENS[idx];
+      if (!silent) playClick(940);
+      driftImg.src = s.img;
+      driftImg.alt = `Drift iOS UI — ${s.label}`;
+      if (driftTitle) driftTitle.textContent = s.label;
+      if (driftCap) driftCap.textContent = s.caption;
+      driftTabs.querySelectorAll('[data-dstep]').forEach((b, bi) => b.setAttribute('aria-pressed', String(bi === idx)));
+    };
+
+    driftTabs.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-dstep]');
+      if (b) showStep(Number(b.dataset.dstep));
+    });
+    driftPrev?.addEventListener('click', () => showStep(idx - 1));
+    driftNext?.addEventListener('click', () => showStep(idx + 1));
+    showStep(0, true);
+  }
+
+  // NX Bus Persona & WCAG 2.2 Switcher
+  const busTabs = document.getElementById('bus-persona-tabs');
+  const busBadge = document.getElementById('bus-p-badge');
+  const busQuote = document.getElementById('bus-p-quote');
+  const busWcag = document.getElementById('bus-p-wcag');
+  const busImg = document.getElementById('bus-wire-img');
+  const busCap = document.getElementById('bus-wire-cap');
+  const busWireBtns = document.querySelectorAll('[data-bus-wire]');
+
+  if (busTabs && busImg) {
+    busTabs.innerHTML = BUS_PERSONAS.map((p, i) => `
+      <button class="cat-btn" type="button" data-p-id="${p.id}" aria-pressed="${i === 0}">${p.name}</button>
+    `).join('');
+
+    const showPersona = (id, silent = false) => {
+      const p = BUS_PERSONAS.find((x) => x.id === id) || BUS_PERSONAS[0];
+      if (!silent) playClick(980);
+      busTabs.querySelectorAll('[data-p-id]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.pId === p.id)));
+      if (busBadge) busBadge.textContent = p.badge;
+      if (busQuote) busQuote.textContent = p.quote;
+      if (busWcag) busWcag.innerHTML = p.wcag.map((tag) => `<span class="wcag-chip">${tag}</span>`).join('');
+      busImg.src = p.screenImg;
+      busImg.alt = p.screenCaption;
+      if (busCap) busCap.textContent = p.screenCaption;
+      busWireBtns.forEach((wb) => wb.setAttribute('aria-pressed', String(wb.dataset.busWire === p.screenImg)));
+    };
+
+    busTabs.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-p-id]');
+      if (b) showPersona(b.dataset.pId);
+    });
+    busWireBtns.forEach((wb) =>
+      wb.addEventListener('click', () => {
+        playClick(880);
+        busImg.src = wb.dataset.busWire;
+        if (busCap) busCap.textContent = wb.dataset.busCap || '';
+        busWireBtns.forEach((x) => x.setAttribute('aria-pressed', String(x === wb)));
+      })
+    );
+    showPersona(BUS_PERSONAS[0].id, true);
+  }
+
+  // Click any UX plate to inspect large in viewer
+  document.querySelectorAll('[data-ux-inspect]').forEach((btn) =>
+    btn.addEventListener('click', () => {
+      viewer?.openCustom({
+        folio: btn.dataset.uxFolio || 'UX',
+        title: btn.dataset.uxTitle || 'UX Artifact',
+        client: 'BCU MSc UX Design',
+        discipline: 'UX Research & Interface Architecture',
+        medium: btn.dataset.uxMedium || 'Design Artifact',
+        tools: 'Figma, Human-Centred Research',
+        dimensions: 'High-Resolution Export',
+        ratio: 'Native',
+        full: btn.dataset.uxInspect,
+        safelight: '10, 122, 255',
+        spotHex: '#0A7AFF',
+        spotName: 'BCU COBALT',
+        note: btn.dataset.uxNote || '',
+      }, btn);
+    })
+  );
+}
+
+/* --------------------------------------------------------------------------
+   24-Work Filterable Catalog (Ledger & Sheet Modes)
+   -------------------------------------------------------------------------- */
+function initCatalog(viewer, cursor) {
+  const list = document.getElementById('catalog-list');
+  if (!list) return;
+
+  const countEl = document.getElementById('catalog-count');
+  const catBtns = document.querySelectorAll('[data-cat-btn]');
+  const modeBtns = document.querySelectorAll('[data-mode-btn]');
+
+  let activeCat = 'all';
+  let activeMode = list.dataset.defaultMode || 'ledger';
+
+  try {
+    const saved = localStorage.getItem('sumit-catalog-mode');
+    if (saved === 'ledger' || saved === 'sheet') activeMode = saved;
+  } catch {}
+
+  if (document.body.dataset.forceDefaultMode === '1') {
+    activeMode = list.dataset.defaultMode || 'sheet';
+  }
+
+  function render() {
+    const filtered = activeCat === 'all' ? WORKS : WORKS.filter((w) => w.cat === activeCat);
+    list.setAttribute('data-mode', activeMode);
+    if (countEl) countEl.textContent = `SHOWING ${String(filtered.length).padStart(2, '0')} OF ${WORKS.length}`;
+
+    list.innerHTML = filtered.map((w) => `
+      <li class="cat-row" data-cat-id="${w.id}" tabindex="0" role="button" aria-label="Open plate ${w.folio}: ${w.title}">
+        <div class="cat-row__thumb">
+          <img src="${w.thumb}" srcset="${buildSrcset(w)}" sizes="(max-width: 539px) 92vw, (max-width: 959px) 44vw, 31vw" alt="${w.title} — ${w.medium}" width="${w.w}" height="${w.h}" loading="lazy">
+        </div>
+        <span class="cat-row__folio">${w.folio}</span>
+        <h3 class="cat-row__title">${w.title}</h3>
+        <span class="cat-row__client">${w.client}</span>
+        <span class="cat-row__disc">${w.discipline}</span>
+        <span class="cat-row__ratio">${w.ratio}</span>
+        <span class="cat-row__arrow" aria-hidden="true">&#8599;</span>
+      </li>
+    `).join('');
+
+    catBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.catBtn === activeCat)));
+    modeBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.modeBtn === activeMode)));
+  }
+
+  list.addEventListener('click', (e) => {
+    const row = e.target.closest('.cat-row');
+    if (!row) return;
+    cursor?.hidePlate();
+    viewer?.openWork(row.dataset.catId, row);
+  });
+
+  list.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      const row = e.target.closest('.cat-row');
+      if (row) { e.preventDefault(); viewer?.openWork(row.dataset.catId, row); }
     }
   });
 
-  briefToggle?.addEventListener('click', () => {
-    if (!drawer) return;
-    const opening = !drawer.classList.contains('is-open');
-    drawer.classList.toggle('is-open', opening);
-    drawer.setAttribute('aria-hidden', String(!opening));
-    briefToggle.setAttribute('aria-expanded', String(opening));
-    briefToggle.textContent = opening ? 'CLOSE BRIEF [ × ]' : 'START A BRIEF [ + ]';
+  list.addEventListener('mouseover', (e) => {
+    if (activeMode !== 'ledger') return;
+    const row = e.target.closest('.cat-row');
+    if (row) cursor?.showPlateForWork(WORKS_BY_ID[row.dataset.catId]);
   });
 
-  chips.forEach((chip) => {
-    chip.addEventListener('click', () => {
-      const next = chip.getAttribute('aria-pressed') !== 'true';
-      chip.setAttribute('aria-pressed', String(next));
-    });
+  list.addEventListener('mouseleave', () => cursor?.hidePlate());
+
+  catBtns.forEach((b) => b.addEventListener('click', () => {
+    activeCat = b.dataset.catBtn || 'all';
+    playClick(980);
+    render();
+  }));
+
+  modeBtns.forEach((b) => b.addEventListener('click', () => {
+    activeMode = b.dataset.modeBtn || 'ledger';
+    playClick(840);
+    try { localStorage.setItem('sumit-catalog-mode', activeMode); } catch {}
+    cursor?.hidePlate();
+    render();
+  }));
+
+  render();
+}
+
+/* --------------------------------------------------------------------------
+   Inline Commission Brief Drawer & Clipboard
+   -------------------------------------------------------------------------- */
+function initBriefDrawer() {
+  const toggleBtn = document.getElementById('brief-toggle-btn');
+  const drawer = document.getElementById('brief-drawer');
+  const form = document.getElementById('brief-form');
+  const copyMailBtn = document.getElementById('copy-mail-btn');
+
+  toggleBtn?.addEventListener('click', () => {
+    if (!drawer) return;
+    const nextHidden = !drawer.hidden;
+    drawer.hidden = nextHidden;
+    toggleBtn.setAttribute('aria-expanded', String(!nextHidden));
+    playClick(920);
+  });
+
+  copyMailBtn?.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(STUDIO.email);
+      copyMailBtn.textContent = 'COPIED ADDRESS';
+      playClick(1280);
+      setTimeout(() => { copyMailBtn.textContent = 'COPY EMAIL'; }, 1600);
+    } catch {}
   });
 
   form?.addEventListener('submit', (e) => {
     e.preventDefault();
-    const name = document.getElementById('b-name')?.value.trim() || '';
-    const sender = document.getElementById('b-email')?.value.trim() || '';
-    const details = document.getElementById('b-details')?.value.trim() || '';
-    const selected = chips
-      .filter((c) => c.getAttribute('aria-pressed') === 'true')
-      .map((c) => c.dataset.scope || c.textContent.trim());
-
-    if (!name || !sender || !details) {
-      if (statusEl) statusEl.textContent = 'Enter your name, email address, and brief summary.';
-      return;
-    }
-
-    const subject = `Design Brief${selected.length ? ` — ${selected.join(', ')}` : ''} (${name})`;
-    const body = `From: ${name} <${sender}>\nScopes: ${selected.join(', ') || 'General'}\n\n${details}`;
-    if (statusEl) statusEl.textContent = 'Opening mail client with your formatted brief...';
-    window.location.href = `mailto:${STUDIO.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const fd = new FormData(form);
+    const subj = encodeURIComponent(`[Commission / UX Role] ${fd.get('scope') || 'Design Inquiry'} — ${fd.get('name') || 'Client'}`);
+    const body = encodeURIComponent(
+      `Name / Studio: ${fd.get('name') || ''}\nDiscipline: ${fd.get('scope') || ''}\nTimeline: ${fd.get('timeline') || ''}\n\nBrief:\n${fd.get('notes') || ''}`
+    );
+    window.location.href = `mailto:${STUDIO.email}?subject=${subj}&body=${body}`;
   });
 }
 
-/* ---------------- 11. Tactile Lerp Cursor Pill (Fine Pointers Only) ---------------- */
-function initCursorPill() {
-  const pill = document.getElementById('cursor-pill');
-  if (!pill || !FINE_POINTER() || REDUCED_MOTION()) return;
+/* --------------------------------------------------------------------------
+   Plate Triggers, Static Work Opens & Deep-Link Hash
+   -------------------------------------------------------------------------- */
+function initWorkTriggers(viewer) {
+  document.querySelectorAll('[data-plate-id]').forEach((card) => {
+    const id = card.dataset.plateId;
+    card.querySelector('button')?.addEventListener('click', () => viewer?.openWork(id, card));
+    card.addEventListener('mouseenter', () => { if (WORKS_BY_ID[id]) applySafelight(WORKS_BY_ID[id]); });
+  });
 
-  let active = false;
-  let raf = 0;
-  let tx = -200;
-  let ty = -200;
-  let cx = -200;
-  let cy = -200;
-
-  const step = () => {
-    raf = 0;
-    if (!active) return;
-    cx += (tx - cx) * 0.22;
-    cy += (ty - cy) * 0.22;
-    pill.style.transform = `translate3d(${(cx + 16).toFixed(1)}px, ${(cy + 16).toFixed(1)}px, 0)`;
-    if (Math.abs(tx - cx) > 0.4 || Math.abs(ty - cy) > 0.4) {
-      raf = window.requestAnimationFrame(step);
+  if (location.hash) {
+    const key = location.hash.slice(1);
+    if (WORKS_BY_ID[key]) {
+      setTimeout(() => viewer?.openWork(key), 60);
+    } else if (FIELD_NOTES.some((f) => f.id === key)) {
+      setTimeout(() => viewer?.openField(key), 60);
     }
-  };
-
-  document.addEventListener(
-    'pointermove',
-    (e) => {
-      tx = e.clientX;
-      ty = e.clientY;
-      const target = e.target.closest?.('[data-cursor]');
-      if (target && !document.getElementById('darkroom-viewer')?.open) {
-        const label = target.dataset.cursor;
-        if (pill.textContent !== label) pill.textContent = label;
-        active = true;
-        pill.classList.add('is-visible');
-        if (!raf) raf = window.requestAnimationFrame(step);
-      } else {
-        active = false;
-        pill.classList.remove('is-visible');
-      }
-    },
-    { passive: true }
-  );
+  }
 }
 
-/* ---------------- Bootstrap ---------------- */
-initSubstrateToggle();
-initLiveClock();
-initScrollTelemetry();
-initMenuOverlay();
-const openViewer = initDarkroomViewer();
-initHeroEasel(openViewer);
-initExhibitionWall(openViewer);
-initHorizontalReel(openViewer);
-initCatalogIndex(openViewer);
-initColophonContact();
-initCursorPill();
+/* --------------------------------------------------------------------------
+   Boot
+   -------------------------------------------------------------------------- */
+document.addEventListener('DOMContentLoaded', () => {
+  initSfxToggle();
+  initSubstrate();
+  initStudioClock();
+  initScrollProgress();
+  initReveals();
+  initMenu();
+  const cursor = initCursorEnhancements();
+  const viewer = initDarkroomViewer();
+  initHeroStage(viewer);
+  initLightTable(viewer);
+  initKineticReel(viewer);
+  initIslandSim();
+  initPersonalStudio(viewer);
+  initCaseStudyInteractive(viewer);
+  initCatalog(viewer, cursor);
+  initBriefDrawer();
+  initWorkTriggers(viewer);
+});
