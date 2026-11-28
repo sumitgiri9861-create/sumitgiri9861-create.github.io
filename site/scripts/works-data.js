@@ -5,7 +5,7 @@ export const STUDIO = {
   role: 'UX Designer & Researcher',
   location: 'MSc UX Design, Birmingham City University',
   availability: 'UX design, research, and visual craft.',
-  email: 'sumit.giri9861@gmail.com',
+  email: 'sumitgiri9861@gmail.com',
   education: [
     'MSc User Experience Design (with Professional Placement) — Birmingham City University, UK (Jan 2026 cohort)',
     'BSc (Hons) Multimedia Technologies — Islington College, Kathmandu',
