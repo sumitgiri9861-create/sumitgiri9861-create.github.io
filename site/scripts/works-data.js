@@ -289,7 +289,7 @@ export const WORKS = [
     "client": "Personal Food Poster Study",
     "cat": "personal",
     "discipline": "Personal Poster Study",
-    "medium": "Editorial Food Composite (1080×1080)",
+    "medium": "Editorial Food Composite",
     "tools": "Adobe Photoshop, Illustrator",
     "dimensions": "1080 × 1080 px",
     "ratio": "1 : 1",
