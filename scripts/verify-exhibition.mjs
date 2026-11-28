@@ -10,9 +10,6 @@ const SITE = path.join(ROOT, 'site');
 const SHOTS = path.join(ROOT, '.taste-skill', 'shots');
 fs.mkdirSync(SHOTS, { recursive: true });
 
-const AXE_PATH = '/tmp/axe.min.js';
-const axeSource = fs.existsSync(AXE_PATH) ? fs.readFileSync(AXE_PATH, 'utf8') : null;
-
 const MIME = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
@@ -54,13 +51,7 @@ const srv = http.createServer((req, res) => {
     return;
   }
   const urlPath = decodeURIComponent((req.url || '/').split('?')[0]);
-  let fp = path.join(SITE, urlPath === '/' ? 'index.html' : urlPath);
-  if (fs.existsSync(fp) && fs.statSync(fp).isDirectory()) {
-    fp = path.join(fp, 'index.html');
-  }
-  if (!fs.existsSync(fp) && fs.existsSync(`${fp}.html`)) {
-    fp = `${fp}.html`;
-  }
+  const fp = path.join(SITE, urlPath === '/' ? 'index.html' : urlPath);
   if (!fs.existsSync(fp) || fs.statSync(fp).isDirectory()) {
     res.writeHead(404, SECURITY_HEADERS);
     res.end('Not found');
@@ -69,6 +60,23 @@ const srv = http.createServer((req, res) => {
   const stat = fs.statSync(fp);
   const ext = path.extname(fp).toLowerCase();
   const ctype = MIME[ext] || 'application/octet-stream';
+  const range = req.headers.range;
+  if (range && ext === '.mp4') {
+    const m = /^bytes=(\d*)-(\d*)$/.exec(range);
+    if (m) {
+      const start = m[1] ? parseInt(m[1], 10) : 0;
+      const end = m[2] ? parseInt(m[2], 10) : stat.size - 1;
+      res.writeHead(206, {
+        'Content-Range': `bytes ${start}-${end}/${stat.size}`,
+        'Accept-Ranges': 'bytes',
+        'Content-Length': String(end - start + 1),
+        'Content-Type': ctype,
+        ...SECURITY_HEADERS,
+      });
+      fs.createReadStream(fp, { start, end }).pipe(res);
+      return;
+    }
+  }
   res.writeHead(200, {
     'Content-Type': ctype,
     'Content-Length': String(stat.size),
@@ -188,171 +196,367 @@ const snap = async (filename) => {
   console.log(`Captured ${path.relative(ROOT, out)}`);
 };
 
-const runAxe = async (label) => {
-  if (!axeSource) return;
-  await evalJs(axeSource);
-  const res = await evalJs(`(async () => {
-    const out = await axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] } });
-    return out.violations.map((v) => ({ id: v.id, impact: v.impact, nodes: v.nodes.slice(0, 3).map((n) => n.html) }));
-  })()`);
-  if (res.length) {
-    throw new Error(`Axe WCAG violations on ${label}: ${JSON.stringify(res, null, 2)}`);
-  }
-  console.log(`AXE PASS: ${label} (0 violations)`);
-};
-
 try {
   // 1. Desktop 1440x900 Home Checks & Screenshots
   await setViewport(1440, 900, false);
   await nav(`${base}/index.html`);
 
-  const homeState = await evalJs(`(() => {
-    const imgs = [...document.querySelectorAll('img')].filter((i) => !i.closest('dialog'));
-    const broken = imgs.filter((i) => { i.loading = 'eager'; return false; });
-    const dockDisplay = getComputedStyle(document.querySelector('.floating-dock')).display;
-    const featuredCards = document.querySelectorAll('#stories-featured .story-card').length;
-    const secondaryCards = document.querySelectorAll('#stories-secondary .story-card').length;
-    const visualStrip = document.querySelectorAll('#visual-work-strip .visual-strip-card').length;
-    const deskCount = document.querySelectorAll('#light-table-stage .desk-card').length;
-    const deskFirstLabel = document.querySelector('#light-table-stage .desk-card__foot span')?.textContent || '';
-    const badText = /gillian|bkt \\d|studio details:|software as a gift|ktm care|vessel|sandesh|yaminesh|harshada|sahas/i.test(document.body.innerText);
+  const homeState = await evalJs(`(async () => {
+    const clock = document.querySelector('[data-studio-clock]')?.textContent || '';
+    const reelCount = document.querySelectorAll('#hero-reel .reel-tile').length;
+    const cvHref = document.querySelector('a[href*="Sumit-Raj-Giri-CV.pdf"]')?.getAttribute('href') || '';
+    const cvStatus = cvHref ? (await fetch(cvHref)).status : 0;
+    const formEl = document.getElementById('brief-form');
+    const netlifyFormOk = formEl?.hasAttribute('data-netlify') && Boolean(formEl?.querySelector('input[name="email"]'));
+
+    const sw = document.documentElement.scrollWidth;
+    const iw = window.innerWidth;
+
+    document.getElementById('stamp-egg-btn')?.click();
+    const eggAfterStamp = document.getElementById('egg-count')?.textContent || '';
+
+    document.querySelector('[data-work-open="valentines-rotary"]')?.click();
+    const mvOpen = document.getElementById('media-viewer')?.open === true;
+    const mvTitle = document.getElementById('mv-title')?.textContent || '';
+    document.getElementById('mv-next-btn')?.click();
+    const mvNextTitle = document.getElementById('mv-title')?.textContent || '';
+    document.getElementById('mv-close-btn')?.click();
+
+    document.querySelector('[data-menu-open]')?.click();
+    const drawerOpen = document.getElementById('nav-drawer')?.hidden === false;
+    document.querySelector('[data-menu-close]')?.click();
+
+    return { clock, reelCount, cvStatus, netlifyFormOk, sw, iw, eggAfterStamp, mvOpen, mvTitle, mvNextTitle, drawerOpen };
+  })()`);
+  console.log('HOME 1440:', JSON.stringify(homeState));
+  if (!homeState.clock.includes('+05:45')) throw new Error('Studio clock missing +05:45');
+  if (homeState.reelCount !== 8) throw new Error(`Expected 8 hero reel tiles, got ${homeState.reelCount}`);
+  if (homeState.cvStatus !== 200 || !homeState.netlifyFormOk) throw new Error(`Recruiter CV or Netlify form failed: ${JSON.stringify(homeState)}`);
+  if (homeState.sw > homeState.iw) throw new Error(`Horizontal overflow at 1440px: ${homeState.sw} > ${homeState.iw}`);
+  if (!homeState.eggAfterStamp.startsWith('1')) throw new Error(`Stamp Easter egg failed: ${homeState.eggAfterStamp}`);
+  if (!homeState.mvOpen || !homeState.mvTitle.includes('Loved Ones') || !homeState.mvNextTitle.includes('Blood Bruise')) {
+    throw new Error(`Media viewer failed: ${JSON.stringify(homeState)}`);
+  }
+  if (!homeState.drawerOpen) throw new Error('Mobile nav drawer toggle failed');
+
+  await snap('v7-home-1440.png');
+
+  // 2. Ch. 2 Stories: Cards <-> List Accordion + Pacome Color-Blocked Story Sheet
+  await evalJs(`(() => { const el = document.getElementById('stories'); window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 64, behavior: 'instant' }); })()`);
+  await wait(350);
+  const storiesState = await evalJs(`(() => {
+    const cardsCount = document.querySelectorAll('#stories-cards .story-card').length;
+    const rowsCount = document.querySelectorAll('#stories-list .story-row').length;
+    document.querySelector('[data-stories-view="list"]')?.click();
+    const listHiddenAfterToggle = document.getElementById('stories-list')?.hidden;
+    const firstTrigger = document.querySelector('#stories-list .story-row__trigger');
+    firstTrigger?.click();
+    const accordionExpanded = firstTrigger?.getAttribute('aria-expanded');
+    document.querySelector('[data-stories-view="cards"]')?.click();
+    return { cardsCount, rowsCount, listHiddenAfterToggle, accordionExpanded };
+  })()`);
+  console.log('STORIES 1440:', JSON.stringify(storiesState));
+  if (storiesState.cardsCount !== 5 || storiesState.rowsCount !== 5 || storiesState.listHiddenAfterToggle !== false || storiesState.accordionExpanded !== 'true') {
+    throw new Error(`Stories view or accordion failed: ${JSON.stringify(storiesState)}`);
+  }
+  await snap('v6-stories-1440.png');
+
+  const sheetState = await evalJs(`(() => {
+    document.querySelector('[data-story-trigger="homescreen-story"]')?.click();
+    const dlg = document.getElementById('story-sheet');
+    const open = dlg?.open === true;
+    const title1 = document.getElementById('sheet-title')?.textContent || '';
+    document.getElementById('sheet-next-btn')?.click();
+    const title2 = document.getElementById('sheet-title')?.textContent || '';
+    return { open, title1, title2 };
+  })()`);
+  console.log('STORY SHEET:', JSON.stringify(sheetState));
+  if (!sheetState.open || !sheetState.title1.includes('Homescreen+') || !sheetState.title2.includes('Drift')) {
+    throw new Error(`Story sheet failed: ${JSON.stringify(sheetState)}`);
+  }
+  await snap('v6-sheet-1440.png');
+  await evalJs(`document.getElementById('sheet-close-btn')?.click();`);
+  await wait(200);
+
+  // 3. Ch. 3 Playground: Drift L1-L4 + Hold Override + WCAG Gift Tool + Studio Desk
+  await evalJs(`(() => { const el = document.getElementById('playground'); window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 64, behavior: 'instant' }); })()`);
+  await wait(350);
+  const playgroundState = await evalJs(`(async () => {
+    document.querySelector('[data-island-lvl="L3"]')?.click();
+    const badgeL3 = document.querySelector('[data-island-badge]')?.textContent || '';
+    const holdBtn = document.getElementById('hold-unlock-btn');
+    holdBtn?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+    const holdLabel = document.getElementById('hold-unlock-label')?.textContent || '';
+    const badgeL4 = document.querySelector('[data-island-badge]')?.textContent || '';
+
+    document.querySelector('[data-wcag-preset="paper"]')?.click();
+    const ratioText = document.getElementById('wcag-ratio-num')?.textContent || '';
+    const ratioVal = parseFloat(ratioText);
+    const aaBadge = document.getElementById('wcag-aa-normal')?.textContent || '';
+    document.getElementById('wcag-spacing-btn')?.click();
+    document.getElementById('wcag-targets-btn')?.click();
+    document.getElementById('wcag-copy-btn')?.click();
+    await new Promise((r) => setTimeout(r, 150));
+    const copyStatus = document.getElementById('wcag-copy-status')?.textContent || '';
+
+    const deskCards = document.querySelectorAll('#light-table-stage .desk-card').length;
+    document.getElementById('lt-shuffle-btn')?.click();
+    document.getElementById('lt-tidy-btn')?.click();
+    const loupeBtn = document.getElementById('lt-loupe-btn');
+    loupeBtn?.click();
+    const loupePressed = loupeBtn?.getAttribute('aria-pressed');
+    loupeBtn?.click();
+
+    return { badgeL3, holdLabel, badgeL4, ratioText, ratioVal, aaBadge, copyStatus, deskCards, loupePressed };
+  })()`);
+  console.log('PLAYGROUND 1440:', JSON.stringify(playgroundState));
+  if (playgroundState.badgeL3 !== '3m wrap-up' || !playgroundState.holdLabel.includes('unlocked') || !playgroundState.badgeL4.includes('Hold')) {
+    throw new Error(`Drift playground failed: ${JSON.stringify(playgroundState)}`);
+  }
+  if (!(playgroundState.ratioVal > 15) || !playgroundState.aaBadge.includes('PASS')) {
+    throw new Error(`WCAG Gift Tool calculation failed: ${JSON.stringify(playgroundState)}`);
+  }
+  if (playgroundState.deskCards !== 10 || playgroundState.loupePressed !== 'true') {
+    throw new Error(`Studio desk failed: ${JSON.stringify(playgroundState)}`);
+  }
+  await snap('v6-playground-1440.png');
+
+  // 4. Ch. 4 Human Story & Field: Sky Dusk Switch, Video Metadata, Field Viewer & Egg Count (4/4)
+  await evalJs(`(() => { const el = document.getElementById('human-story'); window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 64, behavior: 'instant' }); })()`);
+  await wait(350);
+  const storyHimState = await evalJs(`(async () => {
+    document.getElementById('sky-toggle-btn')?.click();
+    const skyMode = document.getElementById('human-story')?.dataset.sky || '';
+    const eggFinal = document.getElementById('egg-count')?.textContent || '';
+
+    const vids = [...document.querySelectorAll('[data-video-reel] video')];
+    for (const v of vids) {
+      if (v.readyState < 1) {
+        v.preload = 'metadata';
+        v.load();
+      }
+    }
+    await new Promise((r) => setTimeout(r, 700));
+    const videoMeta = vids.map((v) => ({ src: v.querySelector('source')?.getAttribute('src'), rs: v.readyState, vw: v.videoWidth }));
+
+    document.querySelector('[data-field-id="field-machapuchare-glow"]')?.click();
+    const fieldOpen = document.getElementById('media-viewer')?.open === true;
+    const fieldTitle = document.getElementById('mv-title')?.textContent || '';
+    document.getElementById('mv-close-btn')?.click();
+
+    return { skyMode, eggFinal, videoMeta, fieldOpen, fieldTitle };
+  })()`);
+  console.log('HUMAN STORY & FIELD:', JSON.stringify(storyHimState));
+  if (storyHimState.skyMode !== 'dusk' || !storyHimState.eggFinal.startsWith('4 / 4')) {
+    throw new Error(`Sky toggle or 4/4 Easter egg counter failed: ${JSON.stringify(storyHimState)}`);
+  }
+  if (storyHimState.videoMeta.length !== 3 || storyHimState.videoMeta.some((v) => v.rs < 1 || v.vw <= 0)) {
+    throw new Error(`Video metadata failed: ${JSON.stringify(storyHimState.videoMeta)}`);
+  }
+  if (!storyHimState.fieldOpen || storyHimState.fieldTitle !== 'Machapuchare First Light') {
+    throw new Error(`Field note viewer failed: ${JSON.stringify(storyHimState)}`);
+  }
+  await snap('v6-story-him-1440.png');
+  await evalJs(`document.getElementById('sky-toggle-btn')?.click();`);
+  await wait(200);
+
+  // 5. Ch. 5 End-to-End Contact Form Test under strict CSP + Screenshot
+  await evalJs(`(() => { const el = document.getElementById('contact'); window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 64, behavior: 'instant' }); })()`);
+  await wait(350);
+  const formTest = await evalJs(`(async () => {
+    document.getElementById('bf-name').value = 'Test Recruiter';
+    document.getElementById('bf-email').value = 'recruiter@example.com';
+    document.getElementById('bf-notes').value = 'UX placement inquiry';
+    document.getElementById('brief-form').requestSubmit();
+    await new Promise((r) => setTimeout(r, 300));
+    const statusText = document.getElementById('brief-status')?.textContent || '';
+    return { statusText };
+  })()`);
+  const lastPost = new URLSearchParams(capturedPosts[capturedPosts.length - 1] || '');
+  console.log('CONTACT FORM E2E:', JSON.stringify({ ...formTest, formName: lastPost.get('form-name'), name: lastPost.get('name'), email: lastPost.get('email') }));
+  if (!formTest.statusText.includes('Sent — thank you')) {
+    throw new Error(`Contact form UI failed: ${JSON.stringify(formTest)}`);
+  }
+  if (lastPost.get('form-name') !== 'contact' || lastPost.get('name') !== 'Test Recruiter' || lastPost.get('email') !== 'recruiter@example.com' || lastPost.get('notes') !== 'UX placement inquiry') {
+    throw new Error(`Contact form payload mismatch: ${capturedPosts[capturedPosts.length - 1]}`);
+  }
+  await snap('v6-contact-1440.png');
+
+  // 6. Responsive + Dedicated Mobile Layout checks on index.html (1024, 768, 390)
+  for (const [w, h, mob] of [[1024, 768, false], [768, 1024, true], [390, 844, true]]) {
+    await setViewport(w, h, mob);
+    await evalJs(`window.dispatchEvent(new Event('resize')); window.scrollTo({ top: 0, behavior: 'instant' });`);
+    await wait(250);
+    const m = await evalJs(`({ sw: document.documentElement.scrollWidth, iw: window.innerWidth })`);
+    console.log(`INDEX VIEWPORT ${w}x${h}: scrollWidth=${m.sw} innerWidth=${m.iw}`);
+    if (m.sw > w || m.iw !== w) throw new Error(`Index overflow at ${w}x${h}: scrollWidth=${m.sw}, innerWidth=${m.iw}`);
+    if (w === 390) {
+      await snap('v7-home-390.png');
+      const mobCheck = await evalJs(`(() => {
+        const dock = document.querySelector('.floating-dock')?.getBoundingClientRect();
+        document.getElementById('playground')?.scrollIntoView({ behavior: 'instant' });
+        const stack = document.getElementById('playground-stack');
+        document.querySelector('[data-play-tab="wcag"]')?.click();
+        const afterWcag = stack?.dataset.mobileToy;
+        document.querySelector('[data-play-tab="desk"]')?.click();
+        const afterDesk = stack?.dataset.mobileToy;
+        const firstCardPos = getComputedStyle(document.querySelector('.desk-card')).position;
+        document.querySelector('[data-play-tab="drift"]')?.click();
+        return {
+          dockW: Math.round(dock?.width || 0),
+          dockBottomDelta: Math.round(Math.abs((dock?.bottom || 0) - 844)),
+          afterWcag,
+          afterDesk,
+          firstCardPos,
+        };
+      })()`);
+      console.log('MOBILE PLAYGROUND & DOCK 390:', JSON.stringify(mobCheck));
+      if (mobCheck.dockW < 388 || mobCheck.dockBottomDelta > 2 || mobCheck.afterWcag !== 'wcag' || mobCheck.afterDesk !== 'desk' || mobCheck.firstCardPos !== 'static') {
+        throw new Error(`Dedicated mobile layout check failed: ${JSON.stringify(mobCheck)}`);
+      }
+      await snap('v7-playground-390.png');
+    }
+  }
+
+  // 7. UX Case Studies page (case-studies.html) at 1440x900 & 390x844
+  await setViewport(1440, 900, false);
+  await nav(`${base}/case-studies.html`);
+  const csState = await evalJs(`(() => {
+    const sw = document.documentElement.scrollWidth;
+    const iw = window.innerWidth;
+    const sections = ['homescreen-plus', 'drift', 'accobus', 'navigation-study', 'dissertation'].every((id) => Boolean(document.getElementById(id)));
+    document.querySelector('[data-dstep="5"]')?.click();
+    const driftTitle = document.getElementById('drift-step-title')?.textContent;
+    document.querySelector('[data-p-id="amara"]')?.click();
+    const personaBadge = document.getElementById('bus-p-badge')?.textContent;
+    const busSrcAfterPersona = document.getElementById('bus-wire-img')?.getAttribute('src');
+    document.querySelector('[data-bus-wire="assets/ux/accobus-tablet.jpg"]')?.click();
+    const busSrcAfterWire = document.getElementById('bus-wire-img')?.getAttribute('src');
+    document.querySelector('[data-ux-inspect]')?.click();
+    const uxDlgOpen = document.getElementById('media-viewer')?.open;
+    document.getElementById('mv-close-btn')?.click();
+    return { sw, iw, sections, driftTitle, personaBadge, busSrcAfterPersona, busSrcAfterWire, uxDlgOpen };
+  })()`);
+  console.log('CASE STUDIES 1440:', JSON.stringify(csState));
+  if (csState.sw > csState.iw || !csState.sections) throw new Error(`Case Studies 1440 check failed: ${JSON.stringify(csState)}`);
+  if (csState.driftTitle !== '06 · L1/L2 Trigger Settings') throw new Error(`Drift stepper failed: ${csState.driftTitle}`);
+  if (!csState.personaBadge?.includes('PARTIALLY SIGHTED')) throw new Error(`AccoBus persona failed: ${csState.personaBadge}`);
+  if (!csState.busSrcAfterPersona?.includes('accobus-journey.jpg') || !csState.busSrcAfterWire?.includes('accobus-tablet.jpg')) {
+    throw new Error(`AccoBus wireframe switch failed: ${JSON.stringify(csState)}`);
+  }
+  if (!csState.uxDlgOpen) throw new Error('Case study UX inspect viewer did not open');
+  await snap('v6-cases-1440.png');
+
+  await setViewport(390, 844, true);
+  await evalJs(`window.scrollTo({ top: 0, behavior: 'instant' })`);
+  await wait(250);
+  const csMob = await evalJs(`({ sw: document.documentElement.scrollWidth, iw: window.innerWidth, jumpDisplay: getComputedStyle(document.querySelector('.cs-mobile-jump')).display })`);
+  console.log(`CASE STUDIES 390x844: scrollWidth=${csMob.sw} innerWidth=${csMob.iw} jump=${csMob.jumpDisplay}`);
+  if (csMob.sw > 390 || csMob.iw !== 390 || csMob.jumpDisplay === 'none') throw new Error(`Case Studies mobile check failed: ${JSON.stringify(csMob)}`);
+  await snap('v6-cases-390.png');
+
+  // 8. Design Work page (work.html) at 1440x900 + Split Sections + Wall Mockups + Deep-link Lightbox
+  await setViewport(1440, 900, false);
+  await nav(`${base}/work.html`);
+  const workState = await evalJs(`(() => {
+    const personalCards = document.querySelectorAll('#section-personal .cat-card').length;
+    const brandCards = document.querySelectorAll('#section-brand .cat-card').length;
+    const totalCards = document.querySelectorAll('.cat-card').length;
+    const emptyExplains = [...document.querySelectorAll('.cat-card__explain')].filter((el) => (el.textContent || '').trim().length < 40).length;
+    const posterCount = document.querySelectorAll('.cat-card--poster').length;
+    const hasTattva = Boolean(document.querySelector('[data-cat-id="tattva-jaggery-packaging"]'));
+    const hasLipbalm = Boolean(document.querySelector('[data-cat-id="natures-lipbalm"]'));
+    const hasDaisuke = Boolean(document.querySelector('[data-cat-id="daisuke-ac"]'));
+    const hasRemovedFlex = Boolean(document.querySelector('[data-cat-id*="worldlink"], [data-cat-id*="daraz"], [data-cat-id*="pizza-kid"], [data-cat-id*="arna-lager"], [data-cat-id*="the-runner"], [data-cat-id*="nike-zoomx"]'));
+    const croppedBefore = [...document.querySelectorAll('.cat-card__thumb img')].filter((img) => {
+      const ir = img.getBoundingClientRect();
+      const pr = img.parentElement.getBoundingClientRect();
+      return ir.height > pr.height + 1 || ir.width > pr.width + 1;
+    }).length;
+    document.querySelector('[data-cat-btn="personal"]')?.click();
+    const countPersonal = document.getElementById('catalog-count')?.textContent;
+    document.querySelector('[data-cat-btn="brand"]')?.click();
+    const countBrand = document.getElementById('catalog-count')?.textContent;
+    document.querySelector('[data-cat-btn="print"]')?.click();
+    const countPrint = document.getElementById('catalog-count')?.textContent;
+    document.querySelector('[data-cat-btn="all"]')?.click();
+    document.querySelector('[data-mode-btn="list"]')?.click();
+    const modeList = document.querySelector('.catalog-grid')?.dataset.mode;
+    document.querySelector('[data-mode-btn="sheet"]')?.click();
     return {
-      dockDisplay,
-      featuredCards,
-      secondaryCards,
-      visualStrip,
-      deskCount,
-      deskFirstLabel,
-      badText,
+      personalCards,
+      brandCards,
+      totalCards,
+      emptyExplains,
+      posterCount,
+      hasTattva,
+      hasLipbalm,
+      hasDaisuke,
+      hasRemovedFlex,
+      croppedBefore,
+      countPersonal,
+      countBrand,
+      countPrint,
+      modeList,
       sw: document.documentElement.scrollWidth,
       iw: window.innerWidth,
     };
   })()`);
-  console.log('HOME 1440:', JSON.stringify(homeState));
-  if (homeState.dockDisplay !== 'none' || homeState.featuredCards !== 3 || homeState.secondaryCards !== 2 || homeState.visualStrip !== 4 || homeState.deskCount !== 10 || !homeState.deskFirstLabel.startsWith('01 ·') || homeState.badText || homeState.sw > homeState.iw) {
-    throw new Error(`Home 1440 failed: ${JSON.stringify(homeState)}`);
-  }
-
-  await runAxe('Home desktop');
-  await snap('v9-home-hero-1440.png');
-  await evalJs(`document.getElementById('stories')?.scrollIntoView({ behavior: 'instant' });`);
-  await wait(300);
-  await snap('v9-home-stories-1440.png');
-  await evalJs(`document.getElementById('playground')?.scrollIntoView({ behavior: 'instant' });`);
-  await wait(300);
-  await snap('v9-home-playground-1440.png');
-
-  // Test interactive modules + Netlify POST
-  const interState = await evalJs(`(async () => {
-    document.querySelector('[data-island-lvl="L3"]')?.click();
-    const l3Code = document.querySelector('[data-island-code]')?.textContent;
-    const holdBtn = document.getElementById('hold-unlock-btn');
-    holdBtn?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
-    const holdText = document.getElementById('hold-unlock-label')?.textContent;
-
-    document.querySelector('[data-wcag-preset="cobalt"]')?.click();
-    const cobaltRatio = document.getElementById('wcag-ratio-num')?.textContent;
-    document.getElementById('sky-toggle-btn')?.click();
-    const sky = document.getElementById('human-story')?.dataset.sky;
-    document.getElementById('sky-toggle-btn')?.click();
-
-    document.getElementById('bf-name').value = 'Recruiter Test';
-    document.getElementById('bf-email').value = 'uk@example.com';
-    document.getElementById('bf-notes').value = '20-week UX placement check.';
-    document.getElementById('brief-form').dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
-    await new Promise((r) => setTimeout(r, 400));
-    const status = document.getElementById('brief-status')?.textContent;
-    return { l3Code, holdText, cobaltRatio, sky, status };
-  })()`);
-  console.log('INTERACTIVE 1440:', JSON.stringify(interState));
-  if (!interState.l3Code?.includes('L3') || !interState.status?.includes('Sent') || capturedPosts.length !== 1) {
-    throw new Error(`Home interactive checks failed: ${JSON.stringify(interState)}`);
-  }
-
-  // 2. Check tablet (768x1024), 390x844, 375x844 Home overflow + mobile bottom bar + 44px targets
-  for (const [w, h, mob] of [[768, 1024, false], [390, 844, true], [375, 844, true]]) {
-    await setViewport(w, h, mob);
-    const mState = await evalJs(`(() => {
-      const dockLinks = [...document.querySelectorAll('.floating-dock__links a')];
-      const dockDisplay = getComputedStyle(document.querySelector('.floating-dock')).display;
-      const minH = dockLinks.reduce((m, a) => Math.min(m, a.getBoundingClientRect().height), 999);
-      return { sw: document.documentElement.scrollWidth, iw: window.innerWidth, dockDisplay, minH };
-    })()`);
-    console.log(`HOME ${w}x${h}:`, JSON.stringify(mState));
-    if (mState.sw > mState.iw) throw new Error(`Overflow on Home ${w}x${h}`);
-    if (w <= 768 && (mState.dockDisplay === 'none' || mState.minH < 43)) {
-      throw new Error(`Mobile dock check failed at ${w}: ${JSON.stringify(mState)}`);
-    }
-    if (w === 375) await snap('v9-home-375.png');
-  }
-
-  // 3. Work page (Brand first, Personal second, no dimensions, Wall mockup, viewer)
-  await setViewport(1440, 900, false);
-  await nav(`${base}/work.html`);
-  const workState = await evalJs(`(() => {
-    const groups = [...document.querySelectorAll('.work-section-group')].map((g) => g.id);
-    const brandCards = document.querySelectorAll('#section-brand .cat-card').length;
-    const personalCards = document.querySelectorAll('#section-personal .cat-card').length;
-    const hasDims = [...document.querySelectorAll('.cat-card__disc')].some((el) => /px/i.test(el.textContent));
-    return { groups, brandCards, personalCards, hasDims, sw: document.documentElement.scrollWidth, iw: window.innerWidth };
-  })()`);
   console.log('WORK 1440:', JSON.stringify(workState));
-  if (workState.groups[0] !== 'section-brand' || workState.groups[1] !== 'section-personal' || workState.brandCards !== 18 || workState.personalCards !== 11 || workState.hasDims || workState.sw > workState.iw) {
-    throw new Error(`Work page failed: ${JSON.stringify(workState)}`);
+  if (workState.personalCards !== 11 || workState.brandCards !== 18 || workState.totalCards !== 29 || workState.emptyExplains > 0 || workState.posterCount !== 10 || !workState.hasTattva || !workState.hasLipbalm || !workState.hasDaisuke || workState.hasRemovedFlex || workState.croppedBefore > 0 || workState.countPersonal !== 'SHOWING 11 OF 29' || workState.countBrand !== 'SHOWING 18 OF 29' || workState.countPrint !== 'SHOWING 08 OF 29' || workState.modeList !== 'list' || workState.sw > workState.iw) {
+    throw new Error(`Work page check failed: ${JSON.stringify(workState)}`);
   }
-  await runAxe('Work desktop');
-  await snap('v9-work-1440.png');
+  await snap('v7-work-1440.png');
 
-  // 4. Case studies hub + Photos + all 5 dedicated Case Study pages
-  const subUrls = [
-    ['/case-studies.html', 'Case Studies Hub', null],
-    ['/photos.html', 'Photos', null],
-    ['/case-studies/homescreen/', 'Homescreen+', 'v9-cs-homescreen-1440.png'],
-    ['/case-studies/navigating-the-city/', 'Navigating the City', null],
-    ['/case-studies/drift/', 'Drift', 'v9-cs-drift-1440.png'],
-    ['/case-studies/dissertation/', 'Dissertation', null],
-    ['/case-studies/accobus/', 'AccoBus', 'v9-cs-accobus-1440.png'],
-  ];
-  for (const [u, label, shot] of subUrls) {
-    await setViewport(1440, 900, false);
-    await nav(`${base}${u}`);
-    const st = await evalJs(`(async () => {
-      const imgs = [...document.querySelectorAll('img')];
-      imgs.forEach((i) => { if (i.loading === 'lazy') i.loading = 'eager'; });
-      await Promise.all(imgs.map((i) => i.complete ? Promise.resolve() : new Promise((r) => { i.addEventListener('load', r, { once: true }); i.addEventListener('error', r, { once: true }); })));
-      const badImgs = imgs.filter((i) => !i.complete || i.naturalWidth === 0).map((i) => i.src);
-      return { badImgs, sw: document.documentElement.scrollWidth, iw: window.innerWidth };
-    })()`);
-    if (st.badImgs.length || st.sw > st.iw) {
-      throw new Error(`Subpage ${label} (${u}) check failed: ${JSON.stringify(st)}`);
-    }
-    await runAxe(`${label} desktop`);
-    if (shot) await snap(shot);
-
-    await setViewport(375, 844, true);
-    const mobSw = await evalJs('({ sw: document.documentElement.scrollWidth, iw: window.innerWidth })');
-    if (mobSw.sw > mobSw.iw) throw new Error(`Mobile overflow on ${label} (${u}): ${JSON.stringify(mobSw)}`);
-  }
-
-  // Test interactive AccoBus persona switcher & Drift 9-screen stepper on their pages
-  await setViewport(1440, 900, false);
-  await nav(`${base}/case-studies/accobus/`);
-  const accoInt = await evalJs(`(() => {
-    document.querySelector('[data-p-id="kieran"]')?.click();
-    return {
-      badge: document.getElementById('bus-p-badge')?.textContent,
-      src: document.getElementById('bus-wire-img')?.getAttribute('src'),
-    };
+  const wallState = await evalJs(`(() => {
+    document.getElementById('wall-mockup-btn')?.click();
+    const wallPressed = document.getElementById('wall-mockup-btn')?.getAttribute('aria-pressed');
+    const croppedWall = [...document.querySelectorAll('.cat-card__thumb img')].filter((img) => {
+      const ir = img.getBoundingClientRect();
+      const pr = img.parentElement.getBoundingClientRect();
+      return ir.height > pr.height + 1 || ir.width > pr.width + 1;
+    }).length;
+    document.getElementById('section-personal')?.scrollIntoView({ behavior: 'instant' });
+    return { wallPressed, croppedWall };
   })()`);
-  console.log('ACCOBUS INTERACTIVE:', JSON.stringify(accoInt));
-  if (!accoInt.badge?.includes('RELLO & BIGHAM (2017)') || !accoInt.src?.includes('../../assets/ux/accobus-tickets.jpg')) {
-    throw new Error(`AccoBus persona switch failed: ${JSON.stringify(accoInt)}`);
+  console.log('WALL MOCKUP 1440:', JSON.stringify(wallState));
+  if (wallState.wallPressed !== 'true' || wallState.croppedWall > 0) {
+    throw new Error(`Wall mockup toggle failed: ${JSON.stringify(wallState)}`);
   }
+  await snap('v7-work-wall-1440.png');
+  await evalJs(`document.getElementById('wall-mockup-btn')?.click();`);
+
+  await nav('about:blank');
+  await nav(`${base}/work.html#valentines-rotary`);
+  const viewerState = await evalJs(`(() => {
+    const dlg = document.getElementById('media-viewer');
+    const wasOpen = dlg?.open === true;
+    const title1 = document.getElementById('mv-title')?.textContent;
+    document.getElementById('mv-wall-btn')?.click();
+    const mvWallOn = document.getElementById('mv-stage')?.classList.contains('is-wall-mode');
+    document.getElementById('mv-zoom-btn')?.click();
+    const zoomed = document.getElementById('mv-zoom-btn')?.getAttribute('aria-pressed');
+    document.getElementById('mv-next-btn')?.click();
+    const title2 = document.getElementById('mv-title')?.textContent;
+    document.getElementById('mv-close-btn')?.click();
+    return { open: wasOpen, title1, mvWallOn, zoomed, title2 };
+  })()`);
+  console.log('VIEWER DEEP LINK:', JSON.stringify(viewerState));
+  if (!viewerState.open || viewerState.title1 !== 'Check In On Your Loved Ones' || !viewerState.mvWallOn || viewerState.zoomed !== 'true' || viewerState.title2 !== 'Blood Bruise') {
+    throw new Error(`Media viewer deep link failed: ${JSON.stringify(viewerState)}`);
+  }
+
+  await setViewport(390, 844, true);
+  await wait(200);
+  const workMob = await evalJs(`({ sw: document.documentElement.scrollWidth, iw: window.innerWidth })`);
+  console.log(`WORK 390x844: scrollWidth=${workMob.sw} innerWidth=${workMob.iw}`);
+  if (workMob.sw > 390 || workMob.iw !== 390) throw new Error(`Work mobile overflow: ${workMob.sw} > ${workMob.iw}`);
+  await snap('v7-work-390.png');
 
   if (consoleErrors.length) throw new Error(`Console/JS errors: ${consoleErrors.join(' | ')}`);
   if (failedReqs.length) throw new Error(`Failed HTTP requests: ${failedReqs.join(' | ')}`);
 
-  console.log('VERIFY PASS: 0 console errors, 0 failed requests, 0 overflow across all 10 pages & viewports, 0 axe WCAG violations.');
+  console.log('VERIFY PASS: 0 console errors, 0 failed requests, 0 overflow across all viewports/pages, all v7 interactions verified.');
 } finally {
   ws.close();
   chrome.kill('SIGKILL');

@@ -2,12 +2,13 @@ export const STUDIO = {
   name: 'Sumit Raj Giri',
   monogram: 'S',
   markLabel: 'Things I Design',
-  role: 'UX Designer & Researcher',
-  location: 'Bristol, UK · MSc UX Design at Birmingham City University',
-  availability: 'Looking for a 20-week, full-time UX placement starting late January 2027 (no visa sponsorship needed).',
+  role: 'UX Designer, Researcher & Art Director',
+  location: 'Bristol, UK · MSc UX @ Birmingham City University',
+  coordinates: '51°27′N 2°35′W',
+  availability: 'Available for 20-week UK UX placement from 25 Jan 2027 (no visa sponsorship required)',
   email: 'sumit.giri9861@gmail.com',
   education: [
-    'MSc User Experience Design (with Professional Placement) — Birmingham City University, UK (Jan 2026 cohort)',
+    'MSc User Experience Design (with Professional Placement) — Birmingham City University, UK (Jan 2026 Cohort)',
     'BSc (Hons) Multimedia Technologies — Islington College, Kathmandu',
   ],
   stack: ['Figma', 'Maze', 'SPSS', 'Adobe Illustrator', 'Photoshop', 'InDesign', 'WCAG 2.2 AAA'],
@@ -18,19 +19,19 @@ export const STUDIO = {
     instagram: 'https://instagram.com/thingsidesign.np',
   },
   roster: [
-    { name: 'Yirifi.ai (Singapore, remote)', role: 'Creative Designer (Mar – Sep 2025)', focus: 'Product interface work · Design systems · Visuals' },
-    { name: 'Sudha Group Pvt. Ltd.', role: 'Senior Designer (Nov 2023 – Mar 2025)', focus: 'Soaltee Hotels · Luminous · NIC Asia Capital · HAMS Hospital' },
-    { name: 'Ezer Commerce & Project A', role: 'Creative Designer (2022 – 2023)', focus: 'Brand collateral · Print brochures · KCM campaigns' },
-    { name: 'Freelance Clients', role: 'Creative Designer (2021 – 2025)', focus: 'Daraz · WiFi Nepal · Signature · Outbox Creatives · HAMS Hospital' },
-    { name: 'Ads Market Pvt. Ltd.', role: 'Graphic Designer Intern (Sep – Nov 2021)', focus: 'Event & digital brand assets' },
+    { name: 'Yirifi.ai (Singapore)', role: 'Creative Designer, Remote (Mar–Sep 2025)', focus: 'Product UI Polish · Brand Systems · Infographics' },
+    { name: 'Sudha Group Pvt. Ltd.', role: 'Senior Designer (Nov 2023–Mar 2025)', focus: 'Soaltee Hotels · Luminous · NIC Asia Capital · HAMS' },
+    { name: 'Ezer Commerce & Project A', role: 'Creative Designer (2022–2023)', focus: 'Brand Collateral · Print Brochures · KCM Campaigns' },
+    { name: 'Freelance Clients', role: 'Creative Designer (2021–2025)', focus: 'Daraz · WiFi Nepal · Signature · Outbox Creatives · HAMS Hospital' },
+    { name: 'Ads Market Pvt. Ltd.', role: 'Graphic Designer Intern (Sep–Nov 2021)', focus: 'Event & Digital Identity' },
   ],
 };
 
 export const CATEGORIES = [
-  { id: 'all', label: 'All work', count: 29 },
-  { id: 'brand', label: 'Brand & client work', count: 18 },
-  { id: 'personal', label: 'Personal posters & 3D', count: 11 },
-  { id: 'print', label: 'Print & packaging', count: 8 },
+  { id: 'all', label: 'All', count: 29 },
+  { id: 'personal', label: 'Personal Projects', count: 11 },
+  { id: 'brand', label: 'Brand & Client Work', count: 18 },
+  { id: 'print', label: 'Print & Packaging', count: 8 },
 ];
 
 export const WORKS = [
@@ -992,10 +993,10 @@ export const BUS_PERSONAS = [
     id: 'kieran',
     name: 'Kieran, 19',
     badge: 'ADHD & DYSLEXIA · RELLO & BIGHAM (2017)',
-    quote: 'Warm peach, yellow, and blue themes (16:1 contrast) help dyslexic readers, and one-tap My Route removes a stressful three-tap boarding queue.',
+    quote: 'Warm peach/yellow/blue themes (16:1 contrast) improve dyslexic reading speed, while 1-tap My Route removes a stressful 3-tap boarding sequence at the driver reader.',
     wcag: ['SC 1.4.6 16:1 Themes', 'SC 1.4.4 200% Zoom', 'SC 3.3.4 Review Order', 'Atkinson Hyperlegible', '1-Tap QR'],
     screenImg: 'assets/ux/accobus-tickets.jpg',
-    screenCaption: 'AccoBus Peach theme and ticket flow with Atkinson Hyperlegible text, order check, and one-tap QR ticket.',
+    screenCaption: 'AccoBus Peach Theme & Ticket Flow: Atkinson Hyperlegible at 16px min, SC 3.3.4 order summary, and 1-tap QR activation.',
   },
 ];
 
@@ -1172,135 +1173,234 @@ export const VIDEO_REELS = [
 
 export const STORIES = [
   {
-    id: 'homescreen-story',
-    slug: 'homescreen',
-    tier: 'featured',
-    tint: 'peach',
-    kicker: 'Hackathon, 2nd place',
-    award: '2nd place · BCU Dementia Challenge',
-    discipline: 'Team project · Accessible mobile UI',
-    year: '2026',
-    cover: 'assets/ux/homescreen-hero.jpg',
-    coverW: 1440,
-    coverH: 900,
-    deepLink: 'case-studies/homescreen/',
-    title: 'Homescreen+: a calm tablet home screen for people living with dementia',
-    tagline: 'A locked family-photo grid and one-tap HOME anchor so shared tablets never disorient the user.',
+    "id": "homescreen-story",
+    "index": "01",
+    "discipline": "2nd Place Hackathon · Inclusive UX",
+    "year": "2026",
+    "role": "Team of 4 · BCU Design Challenge Day (12 Feb 2026)",
+    "proof": "2nd place award · Lived-experience carer insight · Locked 3×3 face grid + 10s auto-return",
+    "cover": "assets/ux/hackathon-needhelp.jpg",
+    "coverW": 830,
+    "coverH": 842,
+    "sheetBg": "#27222E",
+    "sheetInk": "#F6F4FA",
+    "sheetMuted": "#C5BDCE",
+    "sheetAccent": "#FBBF24",
+    "sheetCardBg": "#342E3E",
+    "deepLink": "case-studies.html#homescreen-plus",
+    "gallery": [
+      {
+        "src": "assets/ux/hackathon-needhelp.jpg",
+        "w": 830,
+        "h": 842,
+        "caption": "Homescreen+ Need Help sketch placing Call Daughter and Call Caregiver above Emergency Call."
+      }
+    ],
+    "title": "Homescreen+: Fixed Home Screen for Dementia",
+    "tagline": "Pinned family faces keep one reliable layout on shared tablets, with zero icon reshuffling.",
+    "context": "A dementia carer we spoke to explained that her husband could no longer follow multi-step menus, yet still recognised a digital family photo frame. On shared tablets, app updates shuffle layouts and cause people to abandon devices.",
+    "craftMove": "We designed a locked 3×3 familiar-face grid, a time and place banner (\"Good afternoon Aisha, Friday 1:30pm, you are at HOME\"), one task per screen, a permanent HOME button, and 10-second auto-return."
   },
   {
-    id: 'nav-story',
-    slug: 'navigating-the-city',
-    tier: 'featured',
-    tint: 'green',
-    kicker: 'Field study · 18 walks',
-    discipline: 'Solo researcher · NASA-TLX & SUS',
-    year: '2026',
-    cover: 'assets/ux/nav-hero.jpg',
-    coverW: 1440,
-    coverH: 900,
-    deepLink: 'case-studies/navigating-the-city/',
-    title: 'Navigating the City: comparing 2D map, AR Live View, and audio directions',
-    tagline: 'Everyone ranked audio-only last outdoors because spoken turns gave too little landmarks and timing context.',
+    "id": "drift-story",
+    "index": "02",
+    "discipline": "HCD + Visual Interface · iOS",
+    "year": "2026",
+    "role": "Group 6 (Team of 3) · Sumit led insights, Drift cycle, L1–L4 escalation & Hi-Fi UI",
+    "proof": "n=20 survey + 4 interviews · 75% stress-triggered pickup · 0/20 helped by locks · 4/4 deleted blockers",
+    "cover": "assets/ux/drift-level3.jpg",
+    "coverW": 415,
+    "coverH": 900,
+    "sheetBg": "#0E121A",
+    "sheetInk": "#F4F4F7",
+    "sheetMuted": "#9EA8BC",
+    "sheetAccent": "#60A5FA",
+    "sheetCardBg": "#171E2C",
+    "deepLink": "case-studies.html#drift",
+    "gallery": [
+      {
+        "src": "assets/ux/drift-why.jpg",
+        "w": 415,
+        "h": 900,
+        "caption": "Leading onboarding with research: boredom and loneliness trigger 75% of drift sessions."
+      },
+      {
+        "src": "assets/ux/drift-boundaries.jpg",
+        "w": 415,
+        "h": 900,
+        "caption": "Selective app boundary toggles protecting late-night short-video feeds."
+      },
+      {
+        "src": "assets/ux/drift-summary.jpg",
+        "w": 415,
+        "h": 899,
+        "caption": "Summary overview showing 18 Min average session, Drift Patterns curve, and Overview | Controls switcher."
+      },
+      {
+        "src": "assets/ux/drift-level6.jpg",
+        "w": 415,
+        "h": 900,
+        "caption": "L3 Structure: 3-minute wrap-up settings rated supportive in think-aloud testing."
+      },
+      {
+        "src": "assets/ux/drift-level7.jpg",
+        "w": 415,
+        "h": 900,
+        "caption": "L4 Contain switches paired with hold-to-continue friction in the final flow."
+      }
+    ],
+    "title": "Drift: Dynamic Island Boundaries for Late-Night Scrolling",
+    "tagline": "Adding stopping cues inside iOS Dynamic Island for young adults stuck in late-night feeds.",
+    "context": "65% of surveyed students scrolled 1h+ past 9 PM, yet 0 of 20 found Apple Screen Time or Opal helpful. All 4 interviewees had deleted hard restriction blockers.",
+    "craftMove": "We designed a dark iOS companion with a 4-stage Dynamic Island ladder (L1 Notice, L2 10s Pause, L3 3m Wrap-Up, L4 opt-in Hold-to-Continue), shifting L4 from timer delays to effort after testing."
   },
   {
-    id: 'drift-story',
-    slug: 'drift',
-    tier: 'featured',
-    tint: 'indigo',
-    kicker: 'Behavioural UX · iOS',
-    discipline: 'Group project · Dynamic Island UI',
-    year: '2026',
-    cover: 'assets/ux/drift-hero.jpg',
-    coverW: 1440,
-    coverH: 900,
-    deepLink: 'case-studies/drift/',
-    title: 'Drift: helping young adults stop late-night scrolling without blocking them',
-    tagline: 'Four levels of Dynamic Island stopping cues built after all interviewees had deleted strict app blockers.',
+    "id": "accobus-story",
+    "index": "03",
+    "discipline": "Solo · WCAG 2.2 Level AAA · Transit UX",
+    "year": "2026",
+    "role": "Solo End-to-End (Research, Audit, Wireframes, Figma, Maze Testing n=6)",
+    "proof": "SUS 76.7 / 100 · 7.8 / 10 accessibility rating · Programmatic 7:1 AAA contrast · AR 9.79:1",
+    "cover": "assets/ux/accobus-tablet.jpg",
+    "coverW": 1400,
+    "coverH": 898,
+    "sheetBg": "#0B3B8C",
+    "sheetInk": "#FFFFFF",
+    "sheetMuted": "#C5DBFF",
+    "sheetAccent": "#FDE047",
+    "sheetCardBg": "#0F46A3",
+    "deepLink": "case-studies.html#accobus",
+    "gallery": [
+      {
+        "src": "assets/ux/accobus-core.jpg",
+        "w": 1252,
+        "h": 830,
+        "caption": "Home & Accessibility Settings: 44×44px targets, Rello peach/yellow/blue themes, and SC annotations."
+      },
+      {
+        "src": "assets/ux/accobus-journey.jpg",
+        "w": 1400,
+        "h": 614,
+        "caption": "Journey Planner, Live Bay/Ramp status, 9.79:1 AR Camera Mode, and Journey Tracking."
+      },
+      {
+        "src": "assets/ux/accobus-alerts.jpg",
+        "w": 1280,
+        "h": 864,
+        "caption": "SC 2.2.1 persistent disruption banner + SC 2.2.6 offline QR fallback."
+      },
+      {
+        "src": "assets/ux/accobus-tickets.jpg",
+        "w": 1400,
+        "h": 607,
+        "caption": "16:1 Peach dyslexia theme ticket flow iterated after Maze testing to clarify My Tickets."
+      },
+      {
+        "src": "assets/ux/accobus-tablet.jpg",
+        "w": 1400,
+        "h": 898,
+        "caption": "Wheelchair-mounted 1024×768 landscape split view pairing live AR camera beside bay status."
+      }
+    ],
+    "title": "AccoBus: Bus Ticketing Built to WCAG 2.2 AAA",
+    "tagline": "Redesigning West Midlands mTicket around wheelchair bays, 10m GPS drift, BSL alerts, and dyslexia tints.",
+    "context": "NXWM mTicket handled 43M journeys in 2023 with zero declared accessibility features on its store page. Four research-grounded personas (Marcus, Amara, Sophie, Kieran) exposed physical, sensory, and cognitive bottlenecks.",
+    "craftMove": "I annotated WCAG 2.2 criteria from paper sketches through programmatic 7:1 AAA checks (fixing 3 failures), Atkinson Hyperlegible type, AR Camera bus ID (9.79:1), a wheelchair tablet mount, and 44×44px targets."
   },
   {
-    id: 'dissertation-story',
-    slug: 'dissertation',
-    tier: 'secondary',
-    tint: 'teal',
-    kicker: 'Ongoing MSc dissertation',
-    discipline: 'Solo researcher · Sep 2026 – Jan 2027',
-    year: '2026',
-    cover: 'assets/ux/dissertation-hero.jpg',
-    coverW: 1440,
-    coverH: 900,
-    deepLink: 'case-studies/dissertation/',
-    title: 'Spoken street alerts for visually impaired walkers (ongoing study)',
-    tagline: 'Testing whether priority-filtered descriptions cut cognitive load compared to detailed street announcements.',
+    "id": "nav-story",
+    "index": "04",
+    "discipline": "Solo UX Research · SPSS / NASA-TLX / SUS",
+    "year": "2026",
+    "role": "Solo Researcher (Design, 18 BCU Campus Walks, Friedman / Wilcoxon SPSS Analysis)",
+    "proof": "n=6 · 18 walks · 2D SUS 80.4 / TLX 28.3 vs AR 75.0 / 36.1 vs Audio 40.4 / 51.1 · p=.003 errors",
+    "cover": "assets/ux/nav-routes.jpg",
+    "coverW": 1400,
+    "coverH": 467,
+    "sheetBg": "#161C26",
+    "sheetInk": "#F4F6FA",
+    "sheetMuted": "#A6B1C2",
+    "sheetAccent": "#F59E0B",
+    "sheetCardBg": "#202836",
+    "deepLink": "case-studies.html#navigation-study",
+    "gallery": [
+      {
+        "src": "assets/ux/nav-routes.jpg",
+        "w": 1400,
+        "h": 467,
+        "caption": "Three counterbalanced walking routes starting from BCU STEAMhouse (2D Map, AR Live View, Audio-Only)."
+      },
+      {
+        "src": "assets/ux/nav-chart.jpg",
+        "w": 1400,
+        "h": 723,
+        "caption": "NASA-TLX workload & SUS usability results: Audio-Only imposed highest load (51.1) and lowest SUS (40.4)."
+      }
+    ],
+    "title": "Navigating the City: 2D Map vs AR vs Audio Field Study",
+    "tagline": "Why spoken-only directions caused 3.83 mean errors per walk and led to my MSc dissertation.",
+    "context": "Prior studies disagreed on whether AR helps or burdens pedestrians, and none compared Google Maps 2D, AR Live View, and audio-only modes together on UK streets.",
+    "craftMove": "I ran a Latin-square field study around BCU STEAMhouse (n=6, 18 walks). All 6 participants ranked audio-only last (SUS 40.4, TLX 51.1), motivating my dissertation on priority-filtered spoken alerts."
   },
   {
-    id: 'accobus-story',
-    slug: 'accobus',
-    tier: 'secondary',
-    tint: 'cobalt',
-    kicker: 'Accessibility · WCAG 2.2 AAA',
-    discipline: 'Solo project · Transit ticketing',
-    year: '2026',
-    cover: 'assets/ux/accobus-tablet.jpg',
-    coverW: 1400,
-    coverH: 898,
-    deepLink: 'case-studies/accobus/',
-    title: 'AccoBus: accessible bus ticketing tested against four passenger needs',
-    tagline: 'Live wheelchair bay availability, AR route reading, offline alerts, and dyslexia themes checked to 7:1 contrast.',
-  },
+    "id": "visual-craft-story",
+    "index": "05",
+    "discipline": "Art Direction · Print · Packaging",
+    "year": "2021–2025",
+    "role": "Senior & Creative Designer (Sudha Group, Out Box, Project A) + Personal Poster Series",
+    "proof": "11 Personal Posters & 3D Studies · 18 Brand & Print Commissions (Tattva, Soaltee, HAMS, UIC, Daisuke)",
+    "cover": "assets/work/ssd-personal-valentines-phone.jpg",
+    "coverW": 1120,
+    "coverH": 1400,
+    "sheetBg": "#B91C1C",
+    "sheetInk": "#FFFDF9",
+    "sheetMuted": "#FECACA",
+    "sheetAccent": "#FFFFFF",
+    "sheetCardBg": "#991B1B",
+    "deepLink": "work.html",
+    "gallery": [
+      {
+        "src": "assets/work/ssd-personal-valentines-phone.jpg",
+        "w": 1120,
+        "h": 1400,
+        "caption": "Check In On Your Loved Ones: Personal Poster Study."
+      },
+      {
+        "src": "assets/work/gdrive-concept-nepali-girl.jpg",
+        "w": 960,
+        "h": 1200,
+        "caption": "Blood Bruise: Personal Cultural Type Study."
+      },
+      {
+        "src": "assets/work/tattva-jaggery-packaging.jpg",
+        "w": 1600,
+        "h": 864,
+        "caption": "Tattva Farms: Brand Packaging & Launch System."
+      },
+      {
+        "src": "assets/work/gdrive-print-soaltee-magazine.jpg",
+        "w": 1400,
+        "h": 1089,
+        "caption": "Soaltee Hotels: Wedding Campaign Print Ad."
+      },
+      {
+        "src": "assets/work/natures-lipbalm.jpg",
+        "w": 1080,
+        "h": 1350,
+        "caption": "Naturo Earth: Product Campaign Visual (Out Box Creatives)."
+      }
+    ],
+    "title": "Personal Posters & Brand Craft (2021–2025)",
+    "tagline": "Four years of poster experiments, healthcare trifolds, hotel spreads, and grocery packaging.",
+    "context": "Before my MSc in UX research, I spent over four years designing across Kathmandu, plus remote work for Yirifi.ai in Singapore. I kept self-initiated poster experiments separate from paid brand commissions.",
+    "craftMove": "Designing retail labels for Tattva Farms and 17-package checkup trifolds for HAMS Hospital built my information hierarchy skills under real print constraints."
+  }
 ];
-
-export const VISUAL_HIGHLIGHTS = [
-  {
-    id: 'tattva-jaggery-packaging',
-    title: 'Tattva Farms: Jaggery Packaging',
-    client: 'Retail food packaging',
-    img: 'assets/work/s/tattva-jaggery-packaging-560.jpg',
-    w: 560,
-    h: 302,
-  },
-  {
-    id: 'soaltee-magazine',
-    title: 'Soaltee Hotels: Print Spread',
-    client: 'Hospitality print ad',
-    img: 'assets/work/s/gdrive-print-soaltee-magazine-560.jpg',
-    w: 560,
-    h: 436,
-  },
-  {
-    id: 'hams-trifold',
-    title: 'HAMS Hospital: Checkup Trifold',
-    client: 'Healthcare information layout',
-    img: 'assets/work/s/hams-trifold-checkup-560.jpg',
-    w: 560,
-    h: 420,
-  },
-  {
-    id: 'valentines-rotary',
-    title: 'Check In On Your Loved Ones',
-    client: 'Personal poster',
-    img: 'assets/work/s/ssd-personal-valentines-phone-560.jpg',
-    w: 560,
-    h: 700,
-  },
-];
-
-export const DESK_SHORT_TITLES = {
-  'tattva-jaggery-packaging': 'Tattva Packaging',
-  'soaltee-magazine': 'Soaltee Print Ad',
-  'hams-carrier-bag': 'HAMS Carrier Bag',
-  'natures-lipbalm': 'Naturo Earth',
-  'hams-trifold': 'HAMS Checkups',
-  'valentines-rotary': 'Check In Poster',
-  'blood-bruise': 'Blood Bruise',
-  'f1-leclerc': 'Charles Leclerc',
-  'f1-hamilton': 'Lewis Hamilton',
-  'nepathya-boston': 'Nepathya Tour',
-};
 
 export const WCAG_PRESETS = [
-  { id: 'paper', name: 'Warm Paper', bg: '#FAF7F2', ink: '#141414', note: 'Default warm paper background' },
-  { id: 'peach', name: 'Dyslexia Peach', bg: '#FBE7D0', ink: '#1A1A1F', note: 'Warm peach background (Rello & Bigham, 2017)' },
-  { id: 'cream', name: 'Butter Cream', bg: '#FDF4D7', ink: '#1F1D18', note: 'Low-glare warm tint for long reading' },
-  { id: 'cobalt', name: 'AccoBus Cobalt', bg: '#0B3B8C', ink: '#FFFFFF', note: 'High-contrast public transit palette' },
-  { id: 'cinema', name: 'Dark Mode', bg: '#111113', ink: '#F4F4F5', note: 'Night-time low-glare reading' },
+  { id: 'paper', name: 'Swiss Paper', bg: '#FAFAFA', ink: '#111113', note: 'Crisp studio white canvas' },
+  { id: 'peach', name: 'Rello Dyslexia Peach', bg: '#FBE7D0', ink: '#1A1A1F', note: 'Research-backed 16:1 warm tint from AccoBus study' },
+  { id: 'cream', name: 'Calm Butter Cream', bg: '#FDF4D7', ink: '#1F1D18', note: 'Reduces harsh screen glare' },
+  { id: 'cobalt', name: 'AccoBus Cobalt AAA', bg: '#0B3B8C', ink: '#FFFFFF', note: 'High-contrast public transit palette' },
+  { id: 'cinema', name: 'Drift Dark', bg: '#111113', ink: '#F4F4F5', note: 'Night-mode reading surface' },
 ];

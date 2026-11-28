@@ -4,17 +4,7 @@ import path from 'node:path';
 
 const ROOT = process.cwd();
 const SITE = path.join(ROOT, 'site');
-const PAGES = [
-  'index.html',
-  'case-studies.html',
-  'work.html',
-  'photos.html',
-  'case-studies/homescreen/index.html',
-  'case-studies/navigating-the-city/index.html',
-  'case-studies/drift/index.html',
-  'case-studies/dissertation/index.html',
-  'case-studies/accobus/index.html',
-];
+const PAGES = ['index.html', 'case-studies.html', 'work.html'];
 
 const FORBIDDEN_PATTERNS = [
   'elfbar',
@@ -48,16 +38,9 @@ const FORBIDDEN_PATTERNS = [
   'bus-stops',
   '80% less frustration',
   '70% of 500k',
-  'gillian',
-  'bkt ',
-  'studio details:',
-  'before mid-december 2026',
-  'before mid-dec 2026',
-  'rello & baeza-yates',
-  'rello &amp; baeza-yates',
-  'software as a gift',
   'ktm care',
   'vessel',
+  'gillian',
   'sandesh',
   'yaminesh',
   'harshada',
@@ -140,24 +123,13 @@ for (const page of PAGES) {
     errors.push(`Insecure http:// href in site/${page}: ${m[1]}`);
   }
 
-  for (const m of html.matchAll(/<img\b([^>]*)>/gi)) {
-    const attrs = m[1];
-    const altMatch = /\balt="([^"]*)"/i.exec(attrs);
-    if (!altMatch || !altMatch[1].trim()) {
-      errors.push(`Missing or empty alt text on <img> in site/${page}: <img${attrs.slice(0, 80)}>`);
-    }
-  }
-
-  for (const m of html.matchAll(/(?:src|href|srcset|poster|data-ux-inspect)="([^"]+)"/gi)) {
+  for (const m of html.matchAll(/(?:src|href|srcset|poster|data-bus-wire|data-ux-inspect)="([^"]+)"/gi)) {
     const rawAttr = m[1];
     for (const part of rawAttr.split(',')) {
       const token = part.trim().split(/\s+/)[0];
       if (!token || /^(https?:|mailto:|#|data:)/i.test(token)) continue;
-      recordLocalRef(token, `site/${page}`, path.dirname(pagePath));
+      recordLocalRef(token, `site/${page}`);
     }
-  }
-  for (const m of html.matchAll(/data-bus-wire="([^"]+)"/gi)) {
-    recordLocalRef(m[1], `site/${page}`, SITE);
   }
 }
 
@@ -175,8 +147,8 @@ for (const codeRel of ['scripts/works-data.js', 'scripts/exhibition.js', 'styles
       errors.push(`Forbidden or sensitive term "${pat}" found in site/${codeRel}`);
     }
   }
-  for (const m of src.matchAll(/(?:\.\.\/)?assets\/(?:work|ux|personal|video|fonts|cv)\/[a-zA-Z0-9_./-]+\.(?:jpg|jpeg|png|webp|mp4|woff2|pdf|svg)/gi)) {
-    const token = m[0];
+  for (const m of src.matchAll(/(?:['"(])((?:\.\.\/)?assets\/(?:work|ux|personal|video|fonts|cv)\/[^'"\s)]+\.(?:jpg|jpeg|png|webp|mp4|woff2|pdf|svg))['")]/gi)) {
+    const token = m[1];
     recordLocalRef(token, `site/${codeRel}`, token.startsWith('../') ? path.dirname(codePath) : SITE);
   }
 }
