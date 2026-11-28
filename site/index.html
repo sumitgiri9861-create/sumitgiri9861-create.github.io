@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sumit Raj Giri · UX Designer &amp; Researcher</title>
-<meta name="description" content="Sumit Raj Giri — UX designer and researcher. Case studies in accessibility, field research, mobile interaction, and four years of brand and print design.">
+<meta name="description" content="Sumit Raj Giri — UX designer and researcher at Birmingham City University. Case studies in accessibility, field research, mobile interaction, and four years of brand and print design.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Sumit Raj Giri · UX Designer &amp; Researcher">
 <meta property="og:description" content="Homescreen+, Navigating the City, Drift, ongoing MSc dissertation, and AccoBus WCAG 2.2 AAA.">
@@ -15,8 +15,8 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://sumitgiri.com.np/">
 <link rel="preload" href="assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/instrument-serif-400i.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/bricolage-grotesque-700.woff2" as="font" type="font/woff2" crossorigin>
+<script src="scripts/motion-init.js"></script>
 <link rel="stylesheet" href="styles/exhibition.css">
 </head>
 <body>
@@ -27,6 +27,7 @@
     <a class="brand-link" href="index.html">
       <span class="live-dot" aria-hidden="true"></span>
       <span>Sumit Raj Giri</span>
+      <span class="header-status-tag">Available Jan 2027</span>
     </a>
 
     <nav class="header-nav" aria-label="Primary navigation">
@@ -34,6 +35,7 @@
       <a href="work.html">Visual work</a>
       <a href="#human-story">About</a>
       <a href="assets/cv/Sumit-Raj-Giri-CV.pdf" target="_blank" rel="noopener noreferrer">Download CV (PDF)</a>
+      <button class="pill-btn pill-btn--ghost mono" id="motion-toggle" data-motion-toggle type="button" aria-pressed="false">Motion: <span data-motion-label>On</span></button>
       <a class="pill-btn pill-btn--dark" href="#contact">Contact</a>
     </nav>
 
@@ -48,16 +50,16 @@
   </div>
   <nav class="nav-drawer__links" aria-label="Mobile links">
     <a href="case-studies.html">Case studies</a>
+    <a href="#human-story">About</a>
     <a href="#playground">Try it yourself</a>
     <a href="work.html">Visual work</a>
-    <a href="#human-story">About</a>
-    <a href="photos.html">More photos</a>
+    <a href="photos.html">Shot on my phone</a>
     <a href="assets/cv/Sumit-Raj-Giri-CV.pdf" target="_blank" rel="noopener noreferrer">Download CV (PDF)</a>
     <a href="#contact">Contact</a>
   </nav>
   <div style="display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--muted);flex-wrap:wrap;gap:8px;">
     <span>sumit.giri9861@gmail.com</span>
-    <span>UX Design &amp; Research</span>
+    <button class="pill-btn pill-btn--ghost mono" data-motion-toggle type="button" aria-pressed="false">Motion: <span data-motion-label>On</span></button>
   </div>
 </aside>
 
@@ -67,7 +69,7 @@
   <section class="hero container" aria-label="Introduction">
     <div class="hero__statement-wrap">
       <h1 class="hero__headline" id="manifesto-headline">
-        UX designer &amp; researcher focused on <span class="serif-i hero-highlight">clarity</span>.
+        I design and test interfaces that help people find their <span class="hand-accent hero-highlight">way</span>.
       </h1>
 
       <button class="hero__stamp-btn" type="button" id="stamp-egg-btn" aria-label="Sumit hand-drawn mark">
@@ -77,7 +79,8 @@
 
     <div class="hero__subrow">
       <p class="hero__subcopy">
-        Four years across brand systems, packaging, and digital products — now focused on UX research and <span class="hero-highlight">accessible interfaces</span> tested with real people.
+        I learned design from YouTube tutorials and my BSc in Multimedia Technologies, then spent four years designing posters, packaging and brand systems for clients in Nepal and remotely for Yirifi.ai. Now I'm doing an MSc in UX at Birmingham City University, testing what I make with real people.
+        <span style="display:block;margin-top:8px;font-weight:700;color:var(--cool-ink);">Looking for a 20-week UX placement from late January 2027 · no visa sponsorship needed.</span>
       </p>
       <div class="hero__actions">
         <a class="pill-btn pill-btn--dark" href="#stories">Selected work &darr;</a>
@@ -91,8 +94,8 @@
     <div class="section-top">
       <div>
         <p class="section-kicker" style="color:var(--brick);font-weight:700;">Selected work</p>
-        <h2 class="section-title" id="stories-h">Case studies</h2>
-        <p class="section-desc" style="margin-top:8px;">What I researched, what I found, and what I changed because of it.</p>
+        <h2 class="section-title reveal" id="stories-h">Case studies</h2>
+        <p class="section-desc" style="margin-top:8px;">Five projects from my MSc. Four of them ask the same question: what happens when a screen, a map or a menu stops helping someone find their way?</p>
       </div>
       <div class="stories-controls">
         <a class="pill-btn" href="case-studies.html">All 5 case studies</a>
@@ -108,9 +111,12 @@
         <div>
           <p class="section-kicker" style="margin-bottom:4px;font-weight:700;color:var(--brick);">Visual work</p>
           <h3 style="margin:0;font-size:clamp(22px,2.4vw,30px);">Posters &amp; brand work</h3>
-          <p style="margin:6px 0 0;color:var(--muted);">Four years of client and personal work: packaging, hotel campaigns, healthcare print and posters.</p>
+          <p style="margin:6px 0 0;color:var(--muted);">Four years of packaging, hotel campaigns, healthcare print and personal posters.</p>
         </div>
-        <a class="pill-btn" href="work.html">See all visual work &rarr;</a>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="pill-btn pill-btn--pop game-launch-btn" type="button" data-game-launch="match-palette">Play Match the Palette</button>
+          <a class="pill-btn" href="work.html">See all visual work &rarr;</a>
+        </div>
       </div>
       <div class="visual-strip-grid" id="visual-work-strip"></div>
     </div>
@@ -121,8 +127,8 @@
     <div class="section-top">
       <div>
         <p class="section-kicker" style="color:var(--brick);font-weight:700;">Interactive prototypes</p>
-        <h2 class="section-title" id="play-h">Try it yourself</h2>
-        <p class="section-desc" style="margin-top:8px;">Three small prototypes that run in your browser.</p>
+        <h2 class="section-title reveal" id="play-h">Try it yourself</h2>
+        <p class="section-desc" style="margin-top:8px;">Three small prototypes and tactile work running live in your browser.</p>
       </div>
     </div>
 
@@ -138,7 +144,7 @@
         <div class="play-module__top">
           <div>
             <h3 class="play-module__title">Drift: stopping cues in the Dynamic Island</h3>
-            <p class="play-module__sub">All four interviewees had deleted strict phone blockers. Try steps one to four, or hold to feel the bedtime check-in.</p>
+            <p class="play-module__sub">From our survey of 20 people and 4 interviews: most kept scrolling past 9pm, and nobody felt helped by app blockers. Click through levels 1 to 4, then hold the last button to feel the pause.</p>
             <div class="topic-pills" style="margin-top:10px;">
               <span class="topic-pill">iOS Interaction</span>
               <span class="topic-pill">Dynamic Island</span>
@@ -201,7 +207,7 @@
         <div class="play-module__top">
           <div>
             <h3 class="play-module__title">Contrast and dyslexia colour checker</h3>
-            <p class="play-module__sub">Built for AccoBus to check Level AAA contrast, text zoom, and warm backgrounds from Rello &amp; Bigham (2017).</p>
+            <p class="play-module__sub">Built while working on AccoBus. Pick a background and text colour, see if it passes WCAG contrast, and copy the CSS.</p>
             <div class="topic-pills" style="margin-top:10px;">
               <span class="topic-pill">WCAG 2.2 AAA</span>
               <span class="topic-pill">Dyslexia readability</span>
@@ -279,8 +285,8 @@
       <article class="play-module" id="studio-desk" data-toy="desk">
         <div class="play-module__top">
           <div>
-            <h3 class="play-module__title">Print and brand work: drag the prints around</h3>
-            <p class="play-module__sub">Drag the prints on the table, hover with the magnifier on desktop to check print details, or tap View to inspect full size.</p>
+            <h3 class="play-module__title">Print table: drag my print work around</h3>
+            <p class="play-module__sub">Drag the prints on the table, hover with the magnifier on desktop to see detail, or tap View to inspect full size.</p>
             <p class="desktop-best-note">Drag &amp; magnifier work best on desktop — swipe left or right here on phone.</p>
             <div class="topic-pills" style="margin-top:10px;">
               <span class="topic-pill">Print &amp; Packaging</span>
@@ -304,11 +310,11 @@
     <div class="section-top">
       <div>
         <p class="section-kicker" style="color:var(--brick);font-weight:700;">About</p>
-        <h2 class="section-title" id="story-h">Research-led UX with a visual craft background.</h2>
+        <h2 class="section-title reveal" id="story-h">Started with YouTube and a multimedia degree. Clients taught me the <span class="hand-accent">rest</span>.</h2>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <button class="pill-btn" type="button" id="sky-toggle-btn" aria-pressed="false">Dusk mode</button>
-        <a class="pill-btn" href="photos.html">Hike photos</a>
+        <a class="pill-btn" href="photos.html">Shot on my phone</a>
       </div>
     </div>
 
@@ -322,23 +328,23 @@
 
       <div class="story-prose">
         <p>
-          I started out in graphic and brand design, spending four years shipping packaging, campaigns, and visual systems for Project A, Sudha Group, Yirifi.ai, Tattva Farms, HAMS Hospital, WiFi Nepal, and Outbox Creatives.
+          I'm from Bhaktapur, Nepal. I learned design from YouTube tutorials and my BSc (Hons) Multimedia Technologies (London Metropolitan University, Islington College, Kathmandu, 2019–2022), then spent four years designing posters, packaging and brand systems for Namaste Pay, Tattva Farms, HAMS Hospital, Sudha Group, WiFi Nepal, Outbox Creatives and remotely for Yirifi.ai.
         </p>
         <p>
-          Now I focus on UX design and research — running outdoor field studies, accessibility audits, and interactive prototypes at Birmingham City University. My current research explores how audio cues can guide visually impaired pedestrians without cognitive overload.
+          I live in Bristol and study UX at Birmingham City University. My dissertation tests spoken street alerts for visually impaired walkers. Watching how small interface changes give someone independence outdoors is why I care about accessibility.
         </p>
         <p>
-          Away from the screen I hike, photograph the night sky, and watch too much anime.
+          Away from the screen I hike, take dramatic phone photos and pretend I'm a pro photographer, and watch too much anime.
         </p>
         <div class="topic-pills">
           <span class="topic-pill">UX Research</span>
-          <span class="topic-pill">Accessibility</span>
+          <span class="topic-pill topic-pill--cool">Accessibility</span>
           <span class="topic-pill">Brand &amp; Print</span>
         </div>
         <div style="padding-top:8px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;">
           <img class="brush-signoff mark-day-only" src="assets/personal/mark-brush.png" alt="Design Things hand-drawn red and black logo" width="640" height="447">
           <img class="brush-signoff mark-dusk-only" src="assets/personal/mark-brush-dark.png" alt="Design Things hand-drawn light and red logo" width="640" height="447">
-          <a class="pill-btn" href="photos.html">See Annapurna hike clips &amp; photos &rarr;</a>
+          <a class="pill-btn" href="photos.html">Clicked on my phone &rarr;</a>
         </div>
       </div>
     </div>
@@ -349,10 +355,10 @@
     <div class="contact-layout">
       <div>
         <p class="section-kicker" style="color:var(--brick);font-weight:700;">Contact</p>
-        <h2 class="section-title" id="contact-h">Get in touch</h2>
+        <h2 class="section-title reveal" id="contact-h">Get in touch</h2>
         <a class="contact-mail" href="mailto:sumit.giri9861@gmail.com">sumit.giri9861@gmail.com</a>
         <p class="section-desc" style="margin-bottom:20px;">
-          For UX roles, collaborations, or a closer look at any project — send a note or reach out directly by email.
+          I'm looking for a 20-week UX placement starting late January 2027 (no visa sponsorship needed). If your team works on research, accessibility or product design, email me.
         </p>
         <div style="display:flex;flex-wrap:wrap;gap:10px;">
           <button class="pill-btn" type="button" id="copy-mail-btn">Copy email</button>
@@ -377,7 +383,7 @@
         <div class="brief-field">
           <label for="bf-scope">Topic</label>
           <select id="bf-scope" name="scope">
-            <option>UX design / research role</option>
+            <option>UX placement (20 weeks, from Jan 2027)</option>
             <option>Product or interface collaboration</option>
             <option>Accessibility review (WCAG 2.2)</option>
             <option>Brand or visual design</option>
@@ -393,7 +399,7 @@
         </div>
         <div class="brief-field--full" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
           <p class="brief-status" id="brief-status" role="status" aria-live="polite"></p>
-          <button class="pill-btn pill-btn--dark" type="submit">Send message &rarr;</button>
+          <button class="pill-btn pill-btn--dark" type="submit" id="magnetic-submit-btn">Send message &rarr;</button>
         </div>
       </form>
     </div>
@@ -403,11 +409,11 @@
 
 <footer class="site-footer container">
   <div class="footer-inner">
-    <span>&copy; 2026 Sumit Raj Giri · Body text set in Atkinson Hyperlegible.</span>
+    <span>&copy; 2026 Sumit Raj Giri · Body text set in Atkinson Hyperlegible. <span class="mono" id="egg-counter" aria-live="polite" style="margin-left:8px;color:var(--cool-ink);">Found: 0/3 · Missions: 0/18</span></span>
     <div class="footer-links">
       <a href="case-studies.html">Case studies</a>
       <a href="work.html">Visual work</a>
-      <a href="photos.html">Hike photos</a>
+      <a href="photos.html">Shot on my phone</a>
       <a href="assets/cv/Sumit-Raj-Giri-CV.pdf" target="_blank" rel="noopener noreferrer">Download CV (PDF)</a>
       <a href="https://www.linkedin.com/in/sumitrajgiri" target="_blank" rel="noopener noreferrer">LinkedIn</a>
       <a href="https://www.behance.net/SumitGiri_" target="_blank" rel="noopener noreferrer">Behance</a>

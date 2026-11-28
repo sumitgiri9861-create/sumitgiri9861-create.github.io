@@ -13,8 +13,48 @@ import {
   WCAG_PRESETS,
 } from './works-data.js';
 
-const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+const getMotionReduced = () =>
+  document.documentElement.dataset.motion === 'reduce' ||
+  (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false);
 const ROOT = document.documentElement.dataset.root || '';
+
+function initMotionToggle(markEgg) {
+  const root = document.documentElement;
+  const btns = [...document.querySelectorAll('[data-motion-toggle]')];
+  if (!btns.length) return;
+
+  const sync = () => {
+    const reduce = root.dataset.motion === 'reduce';
+    btns.forEach((btn) => {
+      btn.setAttribute('aria-pressed', String(reduce));
+      const lbl = btn.querySelector('[data-motion-label]');
+      if (lbl) lbl.textContent = reduce ? 'Reduced' : 'On';
+      btn.title = reduce ? 'Everything still works, it just stops bouncing.' : 'Reduce UI motion and transitions';
+    });
+    document.querySelectorAll('[data-video-reel] video').forEach((v) => {
+      if (reduce) v.pause();
+    });
+  };
+
+  btns.forEach((btn) =>
+    btn.addEventListener('click', () => {
+      root.dataset.motion = root.dataset.motion === 'reduce' ? 'full' : 'reduce';
+      try { localStorage.setItem('motion', root.dataset.motion); } catch {}
+      markEgg?.('motion-toggle');
+      sync();
+    })
+  );
+
+  window.matchMedia?.('(prefers-reduced-motion: reduce)')?.addEventListener?.('change', (e) => {
+    let saved = null;
+    try { saved = localStorage.getItem('motion'); } catch {}
+    if (!saved) {
+      root.dataset.motion = e.matches ? 'reduce' : 'full';
+      sync();
+    }
+  });
+  sync();
+}
 const assetUrl = (p) => {
   if (!p) return '';
   if (p.startsWith('http') || p.startsWith('data:') || p.startsWith('/')) return p;
@@ -63,9 +103,7 @@ function initMediaViewer() {
   const mvNote = document.getElementById('mv-note');
   const mvSpecs = document.getElementById('mv-specs');
   const zoomBtn = document.getElementById('mv-zoom-btn');
-  const wallBtn = document.getElementById('mv-wall-btn');
   const copyBtn = document.getElementById('mv-copy-btn');
-  const mvStage = document.getElementById('mv-stage');
   const prevBtn = document.getElementById('mv-prev-btn');
   const nextBtn = document.getElementById('mv-next-btn');
   const closeBtn = document.getElementById('mv-close-btn');
@@ -79,11 +117,6 @@ function initMediaViewer() {
     if (!item || !mvImg) return;
     mvImg.classList.remove('is-zoomed');
     zoomBtn?.setAttribute('aria-pressed', 'false');
-    if (wallBtn) wallBtn.hidden = item.isPoster !== true;
-    if (item.isPoster !== true && mvStage) {
-      mvStage.classList.remove('is-wall-mode');
-      wallBtn?.setAttribute('aria-pressed', 'false');
-    }
     mvImg.src = assetUrl(item.full);
     mvImg.alt = `${item.title}${item.medium ? ` — ${item.medium}` : ''}`;
     if (mvFolio) mvFolio.textContent = `${item.folio || '01'} / ${String(list.length).padStart(2, '0')}`;
@@ -114,8 +147,6 @@ function initMediaViewer() {
 
   function close() {
     if (!dlg.open) return;
-    if (mvStage) mvStage.classList.remove('is-wall-mode');
-    wallBtn?.setAttribute('aria-pressed', 'false');
     dlg.close();
     if (history.location?.hash || location.hash) {
       history.replaceState(null, '', location.pathname + location.search);
@@ -128,12 +159,6 @@ function initMediaViewer() {
     const z = mvImg.classList.toggle('is-zoomed');
     zoomBtn.setAttribute('aria-pressed', String(z));
   };
-
-  wallBtn?.addEventListener('click', () => {
-    if (!mvStage) return;
-    const on = mvStage.classList.toggle('is-wall-mode');
-    wallBtn.setAttribute('aria-pressed', String(on));
-  });
 
   zoomBtn?.addEventListener('click', toggleZoom);
   mvImg?.addEventListener('click', toggleZoom);
@@ -171,11 +196,9 @@ function initMediaViewer() {
 function initHeroStage(viewer, markEgg) {
   const stampBtn = document.getElementById('stamp-egg-btn');
   if (stampBtn) {
-    let flipped = false;
     stampBtn.addEventListener('click', () => {
-      flipped = !flipped;
-      stampBtn.style.transform = flipped ? 'rotate(6deg) scale(1.06)' : 'rotate(-4deg)';
-      stampBtn.style.borderColor = flipped ? '#b23a2b' : '';
+      const pressed = stampBtn.classList.toggle('is-stamped');
+      stampBtn.style.borderColor = pressed ? 'var(--accent)' : '';
       markEgg('stamp');
     });
   }
@@ -194,8 +217,8 @@ function initStories() {
   const visualEl = document.getElementById('visual-work-strip');
 
   const cardHtml = (s, eager = false) => `
-    <article class="story-card" data-tint="${s.tint || 'paper'}">
-      <a class="story-card__media" data-tint="${s.tint || 'paper'}" href="${assetUrl(s.deepLink)}">
+    <article class="story-card reveal" data-tint="${s.tint || 'paper'}">
+      <a class="story-card__media ${s.vtName || ''}" data-tint="${s.tint || 'paper'}" data-fit="${s.fit || 'cover'}" href="${assetUrl(s.deepLink)}">
         <img src="${assetUrl(s.cover)}" alt="${s.title}" width="${s.coverW}" height="${s.coverH}" loading="${eager ? 'eager' : 'lazy'}">
       </a>
       <div class="story-card__body">
@@ -203,11 +226,15 @@ function initStories() {
           <p class="story-card__kicker">${s.kicker}</p>
           <h3 class="story-card__title"><a href="${assetUrl(s.deepLink)}">${s.title}</a></h3>
         </div>
+        ${s.connector ? `<p class="story-card__connector">${s.connector}</p>` : ''}
         <p class="story-card__tagline">${s.tagline}</p>
-        ${Array.isArray(s.topics) && s.topics.length ? `<div class="topic-pills">${s.topics.map((t) => `<span class="topic-pill">${t}</span>`).join('')}</div>` : ''}
+        ${Array.isArray(s.topics) && s.topics.length ? `<div class="topic-pills">${s.topics.map((t, ti) => `<span class="topic-pill${ti % 2 ? ' topic-pill--cool' : ''}">${t}</span>`).join('')}</div>` : ''}
         <div class="story-card__foot">
-          <span style="font-size:14px;color:var(--muted);">${s.discipline} · ${s.year}</span>
-          <a class="pill-btn pill-btn--dark" href="${assetUrl(s.deepLink)}" aria-label="Read case study: ${s.title}">Read case study &rarr;</a>
+          <span style="font-size:14px;color:var(--muted);">${s.discipline}</span>
+          <div class="story-card__cta-group">
+            ${s.gameId ? `<button class="pill-btn pill-btn--pop game-launch-btn" type="button" data-game-launch="${s.gameId}">${s.gameLabel || 'Play story'}</button>` : ''}
+            <a class="pill-btn pill-btn--dark" href="${assetUrl(s.deepLink)}" aria-label="Read case study: ${s.title}">Read case study &rarr;</a>
+          </div>
         </div>
       </div>
     </article>
@@ -599,13 +626,13 @@ function initHumanFieldStudio(viewer, markEgg) {
   const reelCards = document.querySelectorAll('[data-video-reel]');
   if (reelCards.length) {
     const saveData = navigator.connection?.saveData === true;
-    const allowAutoplay = !prefersReduced && !saveData && window.innerWidth >= 768;
+    const allowAutoplay = !getMotionReduced() && !saveData && window.innerWidth >= 768;
 
     const io = allowAutoplay && 'IntersectionObserver' in window
       ? new IntersectionObserver((entries) => {
           entries.forEach((en) => {
             const v = en.target.querySelector('video');
-            if (!v) return;
+            if (!v || getMotionReduced()) return;
             if (en.isIntersecting && !en.target.dataset.pausedManual) {
               if (v.preload === 'none') v.preload = 'metadata';
               v.play().then(() => {
@@ -754,18 +781,16 @@ function initArchiveCatalog(viewer) {
   const countEl = document.getElementById('catalog-count');
   const catBtns = document.querySelectorAll('[data-cat-btn]');
   const modeBtns = document.querySelectorAll('[data-mode-btn]');
-  const wallBtn = document.getElementById('wall-mockup-btn');
   let activeCat = 'all';
   let activeMode = 'sheet';
 
   const cardMarkup = (w) => `
-    <button type="button" class="cat-card${w.isPoster ? ' cat-card--poster' : ''}" data-cat-id="${w.id}">
+    <button type="button" class="cat-card" data-cat-id="${w.id}">
       <div class="cat-card__thumb">
         <img src="${assetUrl(w.thumb)}" srcset="${rootSrcset(w)}" sizes="(max-width: 600px) 92vw, 30vw" alt="${w.title} — ${w.medium}" width="${w.w}" height="${w.h}" loading="lazy">
       </div>
       <div class="cat-card__headrow">
         <span style="font-size:13px;font-weight:700;color:var(--brick);">${w.discipline}</span>
-        ${w.isPoster ? '<span class="poster-hover-hint">Framed on hover</span>' : ''}
       </div>
       <strong style="font-size:17px;font-weight:700;">${w.title}</strong>
       <span class="cat-card__client" style="font-size:14px;color:var(--muted);">${w.client}</span>
@@ -801,14 +826,14 @@ function initArchiveCatalog(viewer) {
           'brand',
           `Brand & client work · ${brand.length} pieces`,
           'Brand campaigns, print & packaging',
-          'Commercial work across Nepal and remote clients in Singapore: Tattva Farms, Soaltee Hotels, HAMS Hospital, Naturo Earth, Daisuke, UIC, Luminous, KCM, and Enagic.',
+          'Commercial work for clients in Nepal and remotely in Singapore: Namaste Pay, Tattva Farms, Soaltee Hotels, HAMS Hospital, Naturo Earth, Daisuke, UIC, Luminous, KCM, and Enagic.',
           brand
         ) +
         renderSection(
           'personal',
           `Personal posters & 3D · ${personal.length} pieces`,
           'Personal posters & 3D studies',
-          'Self-initiated posters, Formula 1 studies, music tributes, and Maya 3D work. Hover a poster or toggle Wall mockup above to view it framed.',
+          'Self-initiated posters, Formula 1 studies, music tributes, and Maya 3D work.',
           personal
         );
     } else if (activeCat === 'brand') {
@@ -818,7 +843,7 @@ function initArchiveCatalog(viewer) {
         'brand',
         `Brand & client work · ${items.length} pieces`,
         'Brand campaigns, print & packaging',
-        'Commercial packaging, hospital leaflets, hotel ads, and product campaigns, strongest work first.',
+        'Commercial packaging, fintech campaigns, hospital leaflets, and hotel ads, strongest work first.',
         items
       );
     } else if (activeCat === 'personal') {
@@ -828,7 +853,7 @@ function initArchiveCatalog(viewer) {
         'personal',
         `Personal posters & 3D · ${items.length} pieces`,
         'Personal posters & 3D studies',
-        'Self-initiated posters, Formula 1 studies, music tributes, and Maya 3D work. Hover a poster or toggle Wall mockup above to view it framed.',
+        'Self-initiated posters, Formula 1 studies, music tributes, and Maya 3D work.',
         items
       );
     } else {
@@ -857,10 +882,6 @@ function initArchiveCatalog(viewer) {
       const card = e.target.closest('.cat-card');
       if (card) { e.preventDefault(); viewer?.openWork(card.dataset.catId, card); }
     }
-  });
-  wallBtn?.addEventListener('click', () => {
-    const on = wrap.classList.toggle('is-wall-mode');
-    wallBtn.setAttribute('aria-pressed', String(on));
   });
   catBtns.forEach((b) => b.addEventListener('click', () => { activeCat = b.dataset.catBtn || 'all'; render(); }));
   modeBtns.forEach((b) => b.addEventListener('click', () => { activeMode = b.dataset.modeBtn || 'sheet'; render(); }));
@@ -932,9 +953,94 @@ function initContactForm() {
   });
 }
 
+function createEggTracker() {
+  const KEY = 'sumit_eggs_v1';
+  const MISSIONS_KEY = 'sumit_storybook_missions_v1';
+  const readEggs = () => {
+    try {
+      const r = JSON.parse(localStorage.getItem(KEY) || '[]');
+      return new Set(Array.isArray(r) ? r : []);
+    } catch { return new Set(); }
+  };
+  const syncCounter = () => {
+    const el = document.getElementById('egg-counter');
+    if (!el) return;
+    const eggs = readEggs().size;
+    let mCount = 0;
+    try {
+      const m = JSON.parse(localStorage.getItem(MISSIONS_KEY) || '[]');
+      mCount = Array.isArray(m) ? m.length : 0;
+    } catch {}
+    el.textContent = `Found: ${eggs}/3 · Missions: ${mCount}/18`;
+  };
+  window.addEventListener('portfolio-mission-update', syncCounter);
+  return {
+    mark(id) {
+      const s = readEggs();
+      if (['stamp', 'sky-dusk', 'motion-toggle'].includes(id)) {
+        s.add(id);
+        try { localStorage.setItem(KEY, JSON.stringify([...s])); } catch {}
+        syncCounter();
+      }
+    },
+    syncCounter,
+  };
+}
+
+function initRevealObserver() {
+  const els = [...document.querySelectorAll('.reveal')];
+  if (!els.length) return;
+  if (getMotionReduced() || !('IntersectionObserver' in window)) {
+    els.forEach((el) => el.classList.add('in-view'));
+    return;
+  }
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((en) => {
+      if (en.isIntersecting) {
+        en.target.classList.add('in-view');
+        io.unobserve(en.target);
+      }
+    });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  els.forEach((el, idx) => {
+    el.style.setProperty('--i', String(idx % 4));
+    io.observe(el);
+  });
+}
+
+function initMagneticCta() {
+  const btn = document.getElementById('magnetic-submit-btn');
+  if (!btn || !window.matchMedia?.('(hover: hover) and (pointer: fine)')?.matches) return;
+  let raf = 0;
+  btn.addEventListener('pointermove', (e) => {
+    if (getMotionReduced()) return;
+    if (raf) cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(() => {
+      const r = btn.getBoundingClientRect();
+      const dx = Math.max(-4, Math.min(4, ((e.clientX - r.left) / Math.max(1, r.width) - 0.5) * 8));
+      const dy = Math.max(-4, Math.min(4, ((e.clientY - r.top) / Math.max(1, r.height) - 0.5) * 8));
+      btn.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
+    });
+  });
+  btn.addEventListener('pointerleave', () => { btn.style.transform = ''; });
+}
+
+function initMiniGames() {
+  document.addEventListener('click', async (e) => {
+    const btn = e.target.closest('[data-game-launch]');
+    if (!btn) return;
+    const gameId = btn.dataset.gameLaunch;
+    if (!gameId) return;
+    const mod = await import('./games/game-host.js');
+    mod.launchGame(gameId, btn, ROOT);
+  });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   initNavDrawer();
-  const markEgg = markNoop;
+  const tracker = createEggTracker();
+  const markEgg = tracker.mark;
+  initMotionToggle(markEgg);
   const viewer = initMediaViewer();
   initHeroStage(viewer, markEgg);
   initStories();
@@ -946,6 +1052,10 @@ document.addEventListener('DOMContentLoaded', () => {
   initCaseStudyInteractive(viewer);
   initArchiveCatalog(viewer);
   initContactForm();
+  initRevealObserver();
+  initMagneticCta();
+  initMiniGames();
+  tracker.syncCounter();
 
   if (location.hash) {
     const key = location.hash.slice(1);

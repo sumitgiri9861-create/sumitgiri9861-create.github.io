@@ -14,7 +14,8 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://sumitgiri.com.np/case-studies.html">
 <link rel="preload" href="assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/bricolage-grotesque-700.woff2" as="font" type="font/woff2" crossorigin>
+<script src="scripts/motion-init.js"></script>
 <link rel="stylesheet" href="styles/exhibition.css">
 </head>
 <body>
@@ -31,6 +32,7 @@
       <a href="work.html">Visual work</a>
       <a href="index.html#human-story">About</a>
       <a href="assets/cv/Sumit-Raj-Giri-CV.pdf" target="_blank" rel="noopener noreferrer">Download CV (PDF)</a>
+      <button class="pill-btn pill-btn--ghost mono" id="motion-toggle" data-motion-toggle type="button" aria-pressed="false">Motion: <span data-motion-label>On</span></button>
       <a class="pill-btn pill-btn--dark" href="index.html#contact">Contact</a>
     </nav>
     <button class="pill-btn mobile-menu-btn" type="button" data-menu-open aria-expanded="false" aria-controls="nav-drawer">Menu</button>
@@ -49,17 +51,21 @@
     <a href="case-studies/dissertation/">MSc dissertation</a>
     <a href="case-studies/accobus/">AccoBus</a>
     <a href="work.html">Visual work</a>
+    <a href="photos.html">Shot on my phone</a>
     <a href="assets/cv/Sumit-Raj-Giri-CV.pdf" target="_blank" rel="noopener noreferrer">Download CV (PDF)</a>
   </nav>
-  <span style="font-size:14px;color:var(--muted);">sumit.giri9861@gmail.com</span>
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+    <span style="font-size:14px;color:var(--muted);">sumit.giri9861@gmail.com</span>
+    <button class="pill-btn pill-btn--ghost mono" data-motion-toggle type="button" aria-pressed="false">Motion: <span data-motion-label>On</span></button>
+  </div>
 </aside>
 
 <main id="main-content">
   <section class="subpage-hero container">
     <p style="margin:0 0 8px;color:var(--brick);font-weight:700;">Birmingham City University</p>
-    <h1>MSc UX case studies</h1>
+    <h1>MSc UX <span class="hand-accent">case studies</span></h1>
     <p class="section-desc" style="max-width:62ch;">
-      What I researched, what I found, and what I changed because of it.
+      Five projects from my MSc. Four of them ask the same question: what happens when a screen, a map or a menu stops helping someone find their way?
     </p>
   </section>
 
@@ -75,7 +81,7 @@
     <div class="footer-links">
       <a href="index.html">Home</a>
       <a href="work.html">Visual work</a>
-      <a href="photos.html">Hike photos</a>
+      <a href="photos.html">Shot on my phone</a>
       <a href="assets/cv/Sumit-Raj-Giri-CV.pdf" target="_blank" rel="noopener noreferrer">Download CV (PDF)</a>
       <a href="https://www.linkedin.com/in/sumitrajgiri" target="_blank" rel="noopener noreferrer">LinkedIn</a>
     </div>

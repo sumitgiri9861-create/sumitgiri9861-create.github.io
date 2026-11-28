@@ -7,6 +7,7 @@
 <meta name="description" content="Ongoing MSc dissertation at Birmingham City University testing detailed vs priority-filtered spoken street alerts for visually impaired pedestrians.">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#ffffff">
+<script src="../../scripts/motion-init.js"></script>
 <link rel="stylesheet" href="../../styles/exhibition.css">
 </head>
 <body>
@@ -23,6 +24,7 @@
       <a href="../../work.html">Visual work</a>
       <a href="../../index.html#human-story">About</a>
       <a href="../../assets/cv/Sumit-Raj-Giri-CV.pdf" target="_blank" rel="noopener noreferrer">Download CV (PDF)</a>
+      <button class="pill-btn pill-btn--ghost mono" id="motion-toggle" data-motion-toggle type="button" aria-pressed="false">Motion: <span data-motion-label>On</span></button>
       <a class="pill-btn pill-btn--dark" href="../../index.html#contact">Contact</a>
     </nav>
     <button class="pill-btn mobile-menu-btn" type="button" data-menu-open aria-expanded="false" aria-controls="nav-drawer">Menu</button>
@@ -38,8 +40,10 @@
     <a href="../../index.html">Home</a>
     <a href="../../case-studies.html">Case studies</a>
     <a href="../../work.html">Visual work</a>
+    <a href="../../photos.html">Shot on my phone</a>
     <a href="../../index.html#contact">Contact</a>
   </nav>
+  <button class="pill-btn pill-btn--ghost mono" data-motion-toggle type="button" aria-pressed="false">Motion: <span data-motion-label>On</span></button>
 </aside>
 
 <main id="main-content" class="container cs-page-wrap">
@@ -47,7 +51,7 @@
 
   <section class="cs-page-hero" data-tint="teal">
     <p class="availability-pill" style="margin:0 0 14px;">Ongoing research · Ethics approved</p>
-    <h1>Spoken street alerts for visually impaired walkers</h1>
+    <h1>Spoken street alerts for visually impaired <span class="hand-accent">walkers</span></h1>
     <p class="cs-page-lead">
       When a phone describes a busy street aloud, saying too little misses hazards and saying too much overwhelms the listener. My dissertation tests where to draw the line.
     </p>
@@ -59,14 +63,18 @@
       <div class="cs-tldr-cell"><span>Tools</span><strong>Python (YOLOv8n + TTS), ElevenLabs</strong></div>
     </div>
 
-    <div class="topic-pills" style="margin-bottom:18px;">
-      <span class="topic-pill">Audio wayfinding</span>
-      <span class="topic-pill">Low vision</span>
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;">
+      <div class="topic-pills">
+        <span class="topic-pill">Audio wayfinding</span>
+        <span class="topic-pill topic-pill--cool">Low vision</span>
+      </div>
+      <button class="pill-btn pill-btn--pop game-launch-btn" type="button" data-game-launch="too-much-talking">Play Too Much Talking mini-game</button>
     </div>
 
-    <div class="cs-hero-frame" style="background:#dfecea;">
+    <div class="cs-hero-frame vt-dissertation" data-tint="teal">
       <img src="../../assets/ux/dissertation-hero.jpg" alt="Diagram showing the Python pipeline sorting street scenes into left, centre, right priority alerts" width="1440" height="900">
     </div>
+    <p class="margin-note">Data collection is still live, so I report protocol and early design trade-offs rather than final results.</p>
   </section>
 
   <section class="cs-prose-section">

@@ -98,8 +98,8 @@ for (const file of siteFiles) {
 
 // 2. Count curated full-res artworks
 const workFull = siteFiles.filter((f) => /^assets\/work\/[^/]+\.jpg$/i.test(relSite(f)));
-if (workFull.length !== 29) {
-  errors.push(`Expected 29 curated high-res artworks in site/assets/work/, found ${workFull.length}`);
+if (workFull.length !== 34) {
+  errors.push(`Expected 34 curated high-res artworks in site/assets/work/, found ${workFull.length}`);
 }
 
 const referencedAssets = new Set();

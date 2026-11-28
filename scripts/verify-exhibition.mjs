@@ -234,7 +234,7 @@ try {
     };
   })()`);
   console.log('HOME 1440:', JSON.stringify(homeState));
-  if (homeState.dockDisplay !== 'none' || homeState.featuredCards !== 3 || homeState.secondaryCards !== 2 || homeState.visualStrip !== 4 || homeState.deskCount !== 10 || !homeState.deskFirstLabel.startsWith('01 ·') || !homeState.deskSeventhLabel.includes('Blood Bruise') || !homeState.hasAtkinsonFooter || homeState.badText || homeState.sw > homeState.iw) {
+  if (homeState.dockDisplay !== 'none' || homeState.featuredCards !== 1 || homeState.secondaryCards !== 4 || homeState.visualStrip !== 4 || homeState.deskCount !== 10 || !homeState.deskFirstLabel.startsWith('01 ·') || !homeState.deskSeventhLabel.includes('Blood Bruise') || !homeState.hasAtkinsonFooter || homeState.badText || homeState.sw > homeState.iw) {
     throw new Error(`Home 1440 failed: ${JSON.stringify(homeState)}`);
   }
 
@@ -276,12 +276,28 @@ try {
     document.getElementById('brief-form').dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
     await new Promise((r) => setTimeout(r, 400));
     const status = document.getElementById('brief-status')?.textContent;
-    return { l3Code, holdText, cobaltRatio, zoomLabel, targetsOn, hasDemoBtn, sky, status };
+
+    const motionBtn = document.getElementById('motion-toggle');
+    motionBtn?.click();
+    const motionAfterClick = document.documentElement.dataset.motion;
+    motionBtn?.click();
+    const motionRestored = document.documentElement.dataset.motion;
+
+    document.querySelector('[data-game-launch="find-mum"]')?.click();
+    await new Promise((r) => setTimeout(r, 350));
+    const gameOpen = Boolean(document.getElementById('game-dialog')?.open);
+    document.getElementById('game-skip-btn')?.click();
+    await new Promise((r) => setTimeout(r, 100));
+    const gameInsight = document.getElementById('game-body')?.textContent || '';
+    const eggText = document.getElementById('egg-counter')?.textContent || '';
+    return { l3Code, holdText, cobaltRatio, zoomLabel, targetsOn, hasDemoBtn, sky, status, motionAfterClick, motionRestored, gameOpen, hasInsight: gameInsight.includes('never moves'), eggText };
   })()`);
   console.log('INTERACTIVE 1440:', JSON.stringify(interState));
-  if (!interState.l3Code?.includes('Step 3') || interState.zoomLabel !== '150%' || !interState.targetsOn || !interState.hasDemoBtn || !interState.status?.includes('Sent') || capturedPosts.length !== 1) {
+  if (!interState.l3Code?.includes('Step 3') || interState.zoomLabel !== '150%' || !interState.targetsOn || !interState.hasDemoBtn || !interState.status?.includes('Sent') || capturedPosts.length !== 1 || interState.motionAfterClick !== 'reduce' || interState.motionRestored !== 'full' || !interState.gameOpen || !interState.hasInsight || !interState.eggText.includes('Found:')) {
     throw new Error(`Home interactive checks failed: ${JSON.stringify(interState)}`);
   }
+  await runAxe('Home + mini-game modal open');
+  await evalJs(`document.getElementById('game-close-btn')?.click();`);
 
   // 2. Check tablet (768x1024), 390x844, 375x844 Home overflow + mobile bottom bar + 44px targets
   for (const [w, h, mob] of [[768, 1024, false], [390, 844, true], [375, 844, true]]) {
@@ -311,7 +327,7 @@ try {
     return { groups, brandCards, personalCards, hasDims, sw: document.documentElement.scrollWidth, iw: window.innerWidth };
   })()`);
   console.log('WORK 1440:', JSON.stringify(workState));
-  if (workState.groups[0] !== 'section-brand' || workState.groups[1] !== 'section-personal' || workState.brandCards !== 18 || workState.personalCards !== 11 || workState.hasDims || workState.sw > workState.iw) {
+  if (workState.groups[0] !== 'section-brand' || workState.groups[1] !== 'section-personal' || workState.brandCards !== 23 || workState.personalCards !== 11 || workState.hasDims || workState.sw > workState.iw) {
     throw new Error(`Work page failed: ${JSON.stringify(workState)}`);
   }
   await runAxe('Work desktop');
@@ -320,7 +336,7 @@ try {
   // 4. Case studies hub + Photos + all 5 dedicated Case Study pages
   const subUrls = [
     ['/case-studies.html', 'Case Studies Hub', null],
-    ['/photos.html', 'Photos', null],
+    ['/photos.html', 'Photos', 'v9-photos-1440.png'],
     ['/case-studies/homescreen/', 'Homescreen+', 'v9-cs-homescreen-1440.png'],
     ['/case-studies/navigating-the-city/', 'Navigating the City', null],
     ['/case-studies/drift/', 'Drift', 'v9-cs-drift-1440.png'],

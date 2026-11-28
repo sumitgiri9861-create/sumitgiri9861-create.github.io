@@ -7,6 +7,7 @@
 <meta name="description" content="Solo outdoor field study in Birmingham comparing 2D maps, AR Live View, and audio-only walking directions across 18 street walks.">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#ffffff">
+<script src="../../scripts/motion-init.js"></script>
 <link rel="stylesheet" href="../../styles/exhibition.css">
 </head>
 <body>
@@ -23,6 +24,7 @@
       <a href="../../work.html">Visual work</a>
       <a href="../../index.html#human-story">About</a>
       <a href="../../assets/cv/Sumit-Raj-Giri-CV.pdf" target="_blank" rel="noopener noreferrer">Download CV (PDF)</a>
+      <button class="pill-btn pill-btn--ghost mono" id="motion-toggle" data-motion-toggle type="button" aria-pressed="false">Motion: <span data-motion-label>On</span></button>
       <a class="pill-btn pill-btn--dark" href="../../index.html#contact">Contact</a>
     </nav>
     <button class="pill-btn mobile-menu-btn" type="button" data-menu-open aria-expanded="false" aria-controls="nav-drawer">Menu</button>
@@ -38,8 +40,10 @@
     <a href="../../index.html">Home</a>
     <a href="../../case-studies.html">Case studies</a>
     <a href="../../work.html">Visual work</a>
+    <a href="../../photos.html">Shot on my phone</a>
     <a href="../../index.html#contact">Contact</a>
   </nav>
+  <button class="pill-btn pill-btn--ghost mono" data-motion-toggle type="button" aria-pressed="false">Motion: <span data-motion-label>On</span></button>
 </aside>
 
 <main id="main-content" class="container cs-page-wrap">
@@ -47,7 +51,7 @@
 
   <section class="cs-page-hero" data-tint="green">
     <p class="availability-pill" style="margin:0 0 14px;">Outdoor field evaluation</p>
-    <h1>Navigating the City: comparing 2D map, AR Live View, and audio directions</h1>
+    <h1>Navigating the City: comparing 2D map, AR Live View, and <span class="hand-accent">audio</span> directions</h1>
     <p class="cs-page-lead">
       I expected holding up a phone for AR directions to feel hardest on the street. Instead, audio-only caused the most wrong turns and the highest frustration.
     </p>
@@ -59,14 +63,18 @@
       <div class="cs-tldr-cell"><span>Tools</span><strong>Google Maps, NASA-TLX, SUS, SPSS</strong></div>
     </div>
 
-    <div class="topic-pills" style="margin-bottom:18px;">
-      <span class="topic-pill">Field study</span>
-      <span class="topic-pill">Quantitative UX</span>
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;">
+      <div class="topic-pills">
+        <span class="topic-pill">Field study</span>
+        <span class="topic-pill topic-pill--cool">Quantitative UX</span>
+      </div>
+      <button class="pill-btn pill-btn--pop game-launch-btn" type="button" data-game-launch="which-way">Play Which Way? mini-game</button>
     </div>
 
-    <div class="cs-hero-frame" style="background:#dcece2;">
+    <div class="cs-hero-frame vt-navcity" data-tint="green">
       <img src="../../assets/ux/nav-hero.jpg" alt="Comparison chart of mental workload and usability scores for 2D Map, AR Live View, and Audio-Only" width="1440" height="900">
     </div>
+    <p class="margin-note">3.83 errors per walk on audio-only is the moment this turned into my dissertation topic.</p>
   </section>
 
   <section class="cs-prose-section">

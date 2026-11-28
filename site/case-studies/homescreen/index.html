@@ -7,6 +7,7 @@
 <meta name="description" content="2nd place hackathon case study at Birmingham City University: a locked family-photo home screen on shared tablets for people living with dementia.">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#ffffff">
+<script src="../../scripts/motion-init.js"></script>
 <link rel="stylesheet" href="../../styles/exhibition.css">
 </head>
 <body>
@@ -23,6 +24,7 @@
       <a href="../../work.html">Visual work</a>
       <a href="../../index.html#human-story">About</a>
       <a href="../../assets/cv/Sumit-Raj-Giri-CV.pdf" target="_blank" rel="noopener noreferrer">Download CV (PDF)</a>
+      <button class="pill-btn pill-btn--ghost mono" id="motion-toggle" data-motion-toggle type="button" aria-pressed="false">Motion: <span data-motion-label>On</span></button>
       <a class="pill-btn pill-btn--dark" href="../../index.html#contact">Contact</a>
     </nav>
     <button class="pill-btn mobile-menu-btn" type="button" data-menu-open aria-expanded="false" aria-controls="nav-drawer">Menu</button>
@@ -38,8 +40,10 @@
     <a href="../../index.html">Home</a>
     <a href="../../case-studies.html">Case studies</a>
     <a href="../../work.html">Visual work</a>
+    <a href="../../photos.html">Shot on my phone</a>
     <a href="../../index.html#contact">Contact</a>
   </nav>
+  <button class="pill-btn pill-btn--ghost mono" data-motion-toggle type="button" aria-pressed="false">Motion: <span data-motion-label>On</span></button>
 </aside>
 
 <main id="main-content" class="container cs-page-wrap">
@@ -47,7 +51,7 @@
 
   <section class="cs-page-hero" data-tint="peach">
     <p class="availability-pill" style="margin:0 0 14px;">2nd place, Dementia Design Challenge</p>
-    <h1>Homescreen+: a shared tablet home screen that stays put</h1>
+    <h1>Homescreen+: a shared tablet home screen that <span class="hand-accent">stays put</span></h1>
     <p class="cs-page-lead">
       A home screen that keeps family photos in fixed places so someone with dementia doesn't panic when an update changes the layout.
     </p>
@@ -59,14 +63,18 @@
       <div class="cs-tldr-cell"><span>Tools</span><strong>Figma, paper sketching</strong></div>
     </div>
 
-    <div class="topic-pills" style="margin-bottom:18px;">
-      <span class="topic-pill">Accessibility</span>
-      <span class="topic-pill">Co-design</span>
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;">
+      <div class="topic-pills">
+        <span class="topic-pill">Accessibility</span>
+        <span class="topic-pill topic-pill--cool">Co-design</span>
+      </div>
+      <button class="pill-btn pill-btn--pop game-launch-btn" type="button" data-game-launch="find-mum">Play Find Mum mini-game</button>
     </div>
 
-    <div class="cs-hero-frame" style="background:#fbe8dd;">
+    <div class="cs-hero-frame vt-homescreen" data-tint="peach">
       <img src="../../assets/ux/homescreen-hero.jpg" alt="Homescreen+ hi-fi Home, Call, and Photos screens on a calm background" width="1440" height="900">
     </div>
+    <p class="margin-note">One locked HOME bar at the bottom meant nobody ever got stranded inside a sub-menu.</p>
   </section>
 
   <section class="cs-prose-section">
@@ -109,19 +117,19 @@
     <div class="cs-evidence-grid">
       <figure class="cs-figure">
         <img src="../../assets/ux/homescreen-home.jpg" alt="Locked nine-tile Home screen with time banner and permanent HOME button" width="650" height="1044" loading="lazy">
-        <figcaption>Why it works: fixed positions and plain labels stop accidental taps from feeling like a dead end.</figcaption>
+        <figcaption>I chose a locked 3×3 grid over standard scrollable Android rows so icons never move after OS updates.</figcaption>
       </figure>
       <figure class="cs-figure">
         <img src="../../assets/ux/homescreen-call.jpg" alt="Who do you want to call screen displaying large portraits for Daughter, Son, Spouse, and Doctor" width="652" height="1040" loading="lazy">
-        <figcaption>Why it works: tapping a familiar face is faster and safer than hunting through text contacts.</figcaption>
+        <figcaption>I rejected text-only contact lists because tapping a large face is faster than recalling full names.</figcaption>
       </figure>
       <figure class="cs-figure">
         <img src="../../assets/ux/homescreen-photos.jpg" alt="Photos screen showing Family Trip, Grandchildren, and Home Memories albums" width="650" height="1038" loading="lazy">
-        <figcaption>Why it works: large family albums mirror the digital photo frame that still brings comfort.</figcaption>
+        <figcaption>Fixed family albums mirror a familiar bedside photo frame instead of a cluttered camera roll.</figcaption>
       </figure>
       <figure class="cs-figure">
         <img src="../../assets/ux/homescreen-carer.jpg" alt="Carer edit screen with arrows to reorder family shortcuts safely" width="652" height="1040" loading="lazy">
-        <figcaption>Why it works: changes happen behind a carer view rather than on the live home screen.</figcaption>
+        <figcaption>Editing sits behind a separate carer view rather than long-pressing icons on the live home screen.</figcaption>
       </figure>
     </div>
   </section>

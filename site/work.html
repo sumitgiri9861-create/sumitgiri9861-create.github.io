@@ -14,7 +14,8 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://sumitgiri.com.np/work.html">
 <link rel="preload" href="assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/bricolage-grotesque-700.woff2" as="font" type="font/woff2" crossorigin>
+<script src="scripts/motion-init.js"></script>
 <link rel="stylesheet" href="styles/exhibition.css">
 </head>
 <body>
@@ -31,6 +32,7 @@
       <a href="work.html" aria-current="page">Visual work</a>
       <a href="index.html#human-story">About</a>
       <a href="assets/cv/Sumit-Raj-Giri-CV.pdf" target="_blank" rel="noopener noreferrer">Download CV (PDF)</a>
+      <button class="pill-btn pill-btn--ghost mono" id="motion-toggle" data-motion-toggle type="button" aria-pressed="false">Motion: <span data-motion-label>On</span></button>
       <a class="pill-btn pill-btn--dark" href="index.html#contact">Contact</a>
     </nav>
     <button class="pill-btn mobile-menu-btn" type="button" data-menu-open aria-expanded="false" aria-controls="nav-drawer">Menu</button>
@@ -46,18 +48,22 @@
     <a href="index.html">Home</a>
     <a href="case-studies.html">Case studies</a>
     <a href="work.html">Visual work</a>
+    <a href="photos.html">Shot on my phone</a>
     <a href="assets/cv/Sumit-Raj-Giri-CV.pdf" target="_blank" rel="noopener noreferrer">Download CV (PDF)</a>
     <a href="index.html#contact">Contact</a>
   </nav>
-  <span style="font-size:14px;color:var(--muted);">sumit.giri9861@gmail.com</span>
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+    <span style="font-size:14px;color:var(--muted);">sumit.giri9861@gmail.com</span>
+    <button class="pill-btn pill-btn--ghost mono" data-motion-toggle type="button" aria-pressed="false">Motion: <span data-motion-label>On</span></button>
+  </div>
 </aside>
 
 <main id="main-content">
   <section class="subpage-hero container">
     <p style="margin:0 0 8px;color:var(--brick);font-weight:700;">Four years before my MSc</p>
-    <h1>Brand, print, and poster work</h1>
+    <h1>Brand, print, and <span class="hand-accent">poster</span> work</h1>
     <p class="section-desc" style="max-width:64ch;">
-      Paid brand and print projects come first, followed by personal posters and 3D studies. Hover over any personal poster or switch on Wall mockup to frame it.
+      Paid brand and print projects come first, followed by personal posters and 3D work. Click any card to inspect full size, or play Match the Palette from the colours of these posters.
     </p>
   </section>
 
@@ -70,8 +76,8 @@
         <button class="pill-btn" type="button" data-cat-btn="print" aria-pressed="false">Print &amp; packaging</button>
       </div>
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-        <button class="pill-btn" type="button" id="wall-mockup-btn" aria-pressed="false">Wall mockup</button>
-        <span id="catalog-count" aria-live="polite" style="font-size:14px;color:var(--muted);">Showing 29 of 29</span>
+        <button class="pill-btn pill-btn--pop game-launch-btn" type="button" data-game-launch="match-palette">Play Match the Palette</button>
+        <span id="catalog-count" aria-live="polite" style="font-size:14px;color:var(--muted);">Showing 34 of 34</span>
         <div class="segmented" role="group" aria-label="Switch view">
           <button type="button" data-mode-btn="sheet" aria-pressed="true">Gallery</button>
           <button type="button" data-mode-btn="list" aria-pressed="false">List</button>
@@ -89,7 +95,7 @@
     <div class="footer-links">
       <a href="index.html">Home</a>
       <a href="case-studies.html">Case studies</a>
-      <a href="photos.html">Hike photos</a>
+      <a href="photos.html">Shot on my phone</a>
       <a href="assets/cv/Sumit-Raj-Giri-CV.pdf" target="_blank" rel="noopener noreferrer">Download CV (PDF)</a>
       <a href="https://www.linkedin.com/in/sumitrajgiri" target="_blank" rel="noopener noreferrer">LinkedIn</a>
     </div>
@@ -108,11 +114,10 @@
 <dialog class="media-viewer" id="media-viewer" aria-labelledby="mv-title">
   <div class="viewer-bar">
     <div>
-      <span class="mono" id="mv-folio" style="color:#d4d4d8;">01 / 29</span>
+      <span class="mono" id="mv-folio" style="color:#d4d4d8;">01 / 34</span>
       <strong id="mv-title" style="margin-left:10px;font-weight:500;">Work preview</strong>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
-      <button class="viewer-btn" type="button" id="mv-wall-btn" aria-pressed="false" hidden>Wall mockup</button>
       <button class="viewer-btn" type="button" id="mv-zoom-btn" aria-pressed="false">Zoom</button>
       <button class="viewer-btn" type="button" id="mv-copy-btn">Copy link</button>
       <button class="viewer-btn" type="button" id="mv-prev-btn" aria-label="Previous item">&larr;</button>
