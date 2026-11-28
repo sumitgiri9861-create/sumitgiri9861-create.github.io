@@ -1,6 +1,6 @@
 /* ==========================================================================
    SUMIT RAJ GIRI — UX DESIGNER & RESEARCHER PORTFOLIO
-   Warm paper palette (#FAF7F2) + Bhaktapur brick accent (#B23A2B)
+   Pure white canvas (#FFFFFF) + Blue accent (#2563EB) + Bhaktapur brick (#B23A2B)
    ========================================================================== */
 
 @font-face {
@@ -68,18 +68,18 @@
 }
 
 :root {
-  --bg: #faf7f2;
-  --paper: #faf7f2;
+  --bg: #ffffff;
+  --paper: #ffffff;
   --surface: #ffffff;
-  --surface-2: #f1ece3;
+  --surface-2: #f4f4f6;
   --ink: #141414;
   --muted: #52525b;
   --faint: #6f6f78;
-  --line: #e3dcd0;
-  --line-strong: #c9bfae;
+  --line: #e4e4e7;
+  --line-strong: #c8c8d0;
   --signal: #b23a2b;
   --brick: #b23a2b;
-  --marigold: #f2a93b;
+  --accent-blue: #2563eb;
   --brick-tint: #f6e3de;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --max-w: 1280px;
@@ -166,7 +166,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   position: sticky;
   top: 0;
   z-index: 60;
-  background: rgba(250, 247, 242, 0.92);
+  background: rgba(255, 255, 255, 0.94);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--line);
@@ -325,7 +325,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
     background: rgba(20, 20, 20, 0.96);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    color: #faf7f2;
+    color: #ffffff;
     padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
     justify-content: center;
     box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.16);
@@ -346,7 +346,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
     font-size: 13px;
     font-weight: 700;
     text-align: center;
-    color: #faf7f2;
+    color: #ffffff;
     background: rgba(255, 255, 255, 0.08);
     white-space: nowrap;
   }
@@ -1314,7 +1314,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   min-height: 44px;
   outline: 2px dashed #b23a2b;
   outline-offset: 4px;
-  box-shadow: 0 0 0 8px rgba(242, 169, 59, 0.25);
+  box-shadow: 0 0 0 8px rgba(37, 99, 235, 0.22);
 }
 
 /* Toy 03: Tactile Studio Desk + Loupe */
@@ -1553,10 +1553,18 @@ button, input, select, textarea { font: inherit; color: inherit; }
 }
 .footer-links a:hover { color: var(--ink); text-decoration: underline; }
 
-/* Marigold highlight, uniform topic tags, per-case headers & desktop note */
+/* Blue highlight underline, uniform topic tags, per-case headers & desktop note */
 .hero-highlight {
-  background: linear-gradient(180deg, transparent 58%, rgba(242, 169, 59, 0.55) 58%, rgba(242, 169, 59, 0.55) 94%, transparent 94%);
-  padding-inline: 2px;
+  text-decoration: underline;
+  text-decoration-color: var(--accent-blue);
+  text-decoration-thickness: 2.5px;
+  text-underline-offset: 4px;
+  text-decoration-skip-ink: auto;
+}
+
+.hero__headline .hero-highlight {
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.1em;
 }
 
 .topic-pills {
@@ -1570,8 +1578,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
   align-items: center;
   padding: 4px 10px;
   border-radius: 999px;
-  background: #fdf0d5;
-  color: #4a2c04;
+  background: #eff6ff;
+  color: #1e40af;
   font-size: 13px;
   font-weight: 700;
 }

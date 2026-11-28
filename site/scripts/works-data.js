@@ -3,8 +3,8 @@ export const STUDIO = {
   monogram: 'S',
   markLabel: 'Things I Design',
   role: 'UX Designer & Researcher',
-  location: 'Bristol, UK · MSc UX Design at Birmingham City University',
-  availability: 'Looking for a 20-week UX placement from 25 January 2027 (no visa sponsorship needed).',
+  location: 'MSc UX Design, Birmingham City University',
+  availability: 'UX design, research, and visual craft.',
   email: 'sumit.giri9861@gmail.com',
   education: [
     'MSc User Experience Design (with Professional Placement) — Birmingham City University, UK (Jan 2026 cohort)',
