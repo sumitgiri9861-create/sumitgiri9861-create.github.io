@@ -1754,6 +1754,11 @@ button, input, select, textarea { font: inherit; color: inherit; }
   display: grid;
   place-items: center;
   overflow: auto;
+  transition: background 260ms ease;
+}
+
+.viewer-stage.is-wall-mode {
+  background: radial-gradient(ellipse at 50% 8%, #eeebe3 0%, #cfc8ba 100%);
 }
 
 .viewer-stage img {
@@ -1763,7 +1768,17 @@ button, input, select, textarea { font: inherit; color: inherit; }
   height: auto;
   object-fit: contain;
   cursor: zoom-in;
-  transition: transform 240ms var(--ease);
+  box-sizing: border-box;
+  transition: transform 240ms var(--ease), padding 220ms ease, border-width 220ms ease, box-shadow 260ms ease;
+}
+
+.viewer-stage.is-wall-mode img {
+  max-height: calc(100dvh - 220px);
+  padding: clamp(10px, 2vw, 20px);
+  background: #faf9f6;
+  border: clamp(8px, 1.3vw, 14px) solid #18181b;
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08), 0 32px 68px rgba(0, 0, 0, 0.45), 0 8px 18px rgba(0, 0, 0, 0.25);
 }
 
 .viewer-stage img.is-zoomed {
@@ -1848,6 +1863,53 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 .cat-card:hover { transform: translateY(-2px); border-color: var(--ink); }
 
+.work-section-group {
+  margin-top: clamp(32px, 5vh, 54px);
+}
+
+.work-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 14px 32px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.work-section-title {
+  margin: 0;
+  font-size: clamp(24px, 2.8vw, 38px);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.06;
+}
+
+.cat-card__headrow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.poster-hover-hint {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.is-wall-mode .poster-hover-hint,
+.cat-card--poster:hover .poster-hover-hint {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
 .cat-card__thumb {
   height: 290px;
   border-radius: 8px;
@@ -1857,9 +1919,35 @@ button, input, select, textarea { font: inherit; color: inherit; }
   justify-content: center;
   padding: 10px;
   overflow: hidden;
+  transition: background 260ms ease, padding 260ms var(--ease);
 }
 
-.cat-card__thumb img { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+.cat-card__thumb img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  box-sizing: border-box;
+  transition: transform 280ms var(--ease), padding 220ms ease, border-width 220ms ease, box-shadow 280ms ease;
+}
+
+/* Live Gallery Wall Frame Mockup on Hover & Toggle */
+.cat-card--poster:hover .cat-card__thumb,
+.is-wall-mode .cat-card--poster .cat-card__thumb {
+  background: radial-gradient(ellipse at 50% 0%, #f7f4ed 0%, #e7e1d6 60%, #d4cdbf 100%);
+  padding: 22px 20px;
+}
+
+.cat-card--poster:hover .cat-card__thumb img,
+.is-wall-mode .cat-card--poster .cat-card__thumb img {
+  padding: 8px;
+  background: #faf9f6;
+  border: 6px solid #18181b;
+  border-radius: 1px;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08), 0 16px 30px rgba(0, 0, 0, 0.24), 0 4px 10px rgba(0, 0, 0, 0.14);
+}
 
 .cat-card__explain {
   margin: 0;

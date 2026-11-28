@@ -78,7 +78,9 @@ function initMediaViewer() {
   const mvNote = document.getElementById('mv-note');
   const mvSpecs = document.getElementById('mv-specs');
   const zoomBtn = document.getElementById('mv-zoom-btn');
+  const wallBtn = document.getElementById('mv-wall-btn');
   const copyBtn = document.getElementById('mv-copy-btn');
+  const mvStage = document.getElementById('mv-stage');
   const prevBtn = document.getElementById('mv-prev-btn');
   const nextBtn = document.getElementById('mv-next-btn');
   const closeBtn = document.getElementById('mv-close-btn');
@@ -92,12 +94,17 @@ function initMediaViewer() {
     if (!item || !mvImg) return;
     mvImg.classList.remove('is-zoomed');
     zoomBtn?.setAttribute('aria-pressed', 'false');
+    if (wallBtn) wallBtn.hidden = item.isPoster !== true;
+    if (item.isPoster !== true && mvStage) {
+      mvStage.classList.remove('is-wall-mode');
+      wallBtn?.setAttribute('aria-pressed', 'false');
+    }
     mvImg.src = item.full;
     mvImg.alt = `${item.title}${item.medium ? ` — ${item.medium}` : ''}`;
     if (mvFolio) mvFolio.textContent = `${item.folio || '01'} / ${String(list.length).padStart(2, '0')}`;
     if (mvTitle) mvTitle.textContent = item.title;
     if (mvNote) {
-      mvNote.textContent = item.brief ? `${item.brief} — ${item.craft}` : (item.note || '');
+      mvNote.textContent = item.brief ? `${item.brief} ${item.craft}` : (item.note || '');
     }
     if (mvSpecs) {
       mvSpecs.textContent = [item.client || item.location, item.dimensions, item.tools].filter(Boolean).join(' · ');
@@ -122,6 +129,8 @@ function initMediaViewer() {
 
   function close() {
     if (!dlg.open) return;
+    if (mvStage) mvStage.classList.remove('is-wall-mode');
+    wallBtn?.setAttribute('aria-pressed', 'false');
     dlg.close();
     if (history.location?.hash || location.hash) {
       history.replaceState(null, '', location.pathname + location.search);
@@ -134,6 +143,12 @@ function initMediaViewer() {
     const z = mvImg.classList.toggle('is-zoomed');
     zoomBtn.setAttribute('aria-pressed', String(z));
   };
+
+  wallBtn?.addEventListener('click', () => {
+    if (!mvStage) return;
+    const on = mvStage.classList.toggle('is-wall-mode');
+    wallBtn.setAttribute('aria-pressed', String(on));
+  });
 
   zoomBtn?.addEventListener('click', toggleZoom);
   mvImg?.addEventListener('click', toggleZoom);
@@ -247,7 +262,7 @@ function initStories(markEgg) {
     if (sheetProof) sheetProof.textContent = s.proof;
     if (sheetContext) sheetContext.textContent = s.context;
     if (sheetCraft) sheetCraft.textContent = s.craftMove;
-    if (sheetDeep) sheetDeep.href = s.deepLink || 'archive.html';
+    if (sheetDeep) sheetDeep.href = s.deepLink || 'work.html';
 
     if (sheetGallery) {
       sheetGallery.innerHTML = s.gallery.map((g) => `
@@ -608,7 +623,10 @@ function initStudioDesk(viewer) {
   const loupeBtn = document.getElementById('lt-loupe-btn');
   const shuffleBtn = document.getElementById('lt-shuffle-btn');
   const tidyBtn = document.getElementById('lt-tidy-btn');
-  const deskWorks = WORKS.slice(0, 10);
+  const deskWorks = [
+    ...WORKS.filter((w) => w.group === 'personal').slice(0, 5),
+    ...WORKS.filter((w) => w.group === 'brand').slice(0, 5),
+  ];
   let zTop = 20;
   const isPhone = () => window.innerWidth <= 768;
 
@@ -890,49 +908,121 @@ function initCaseStudyInteractive(viewer) {
 }
 
 /* --------------------------------------------------------------------------
-   24-Work Filterable Archive Catalog
+   30-Work Split Gallery (Personal Projects vs Brand & Client Work + Wall Mockups)
    -------------------------------------------------------------------------- */
 function initArchiveCatalog(viewer) {
-  const list = document.getElementById('catalog-list');
-  if (!list) return;
+  const wrap = document.getElementById('catalog-sections');
+  if (!wrap) return;
 
   const countEl = document.getElementById('catalog-count');
   const catBtns = document.querySelectorAll('[data-cat-btn]');
   const modeBtns = document.querySelectorAll('[data-mode-btn]');
+  const wallBtn = document.getElementById('wall-mockup-btn');
   let activeCat = 'all';
   let activeMode = 'sheet';
 
-  function render() {
-    const items = activeCat === 'all' ? WORKS : WORKS.filter((w) => w.cat === activeCat);
-    list.dataset.mode = activeMode;
-    if (countEl) countEl.textContent = `SHOWING ${String(items.length).padStart(2, '0')} OF ${WORKS.length}`;
-
-    list.innerHTML = items.map((w) => `
-      <li class="cat-card" data-cat-id="${w.id}" tabindex="0" role="button" aria-label="Open ${w.title}">
-        <div class="cat-card__thumb">
-          <img src="${w.thumb}" srcset="${buildSrcset(w)}" sizes="(max-width: 600px) 92vw, 30vw" alt="${w.title} — ${w.medium}" width="${w.w}" height="${w.h}" loading="lazy">
-        </div>
+  const cardMarkup = (w) => `
+    <li class="cat-card${w.isPoster ? ' cat-card--poster' : ''}" data-cat-id="${w.id}" tabindex="0" role="button" aria-label="Open ${w.title}">
+      <div class="cat-card__thumb">
+        <img src="${w.thumb}" srcset="${buildSrcset(w)}" sizes="(max-width: 600px) 92vw, 30vw" alt="${w.title} — ${w.medium}" width="${w.w}" height="${w.h}" loading="lazy">
+      </div>
+      <div class="cat-card__headrow">
         <span class="mono" style="color:var(--muted);">${w.folio} · ${w.discipline}</span>
-        <strong style="font-size:16px;font-weight:500;">${w.title}</strong>
-        <span class="cat-card__client" style="font-size:13px;color:var(--muted);">${w.client}</span>
-        <p class="cat-card__explain">${w.note}</p>
-        <span class="cat-card__disc mono" style="color:var(--muted);">${w.medium} · ${w.dimensions}</span>
-      </li>
-    `).join('');
+        ${w.isPoster ? '<span class="poster-hover-hint">Framed on hover</span>' : ''}
+      </div>
+      <strong style="font-size:16px;font-weight:500;">${w.title}</strong>
+      <span class="cat-card__client" style="font-size:13px;color:var(--muted);">${w.client}</span>
+      <p class="cat-card__explain">${w.note}</p>
+      <span class="cat-card__disc mono" style="color:var(--muted);">${w.medium} · ${w.dimensions}</span>
+    </li>
+  `;
 
+  function renderSection(id, kicker, title, desc, items) {
+    return `
+      <div class="work-section-group" id="section-${id}">
+        <div class="work-section-head">
+          <div>
+            <p class="mono section-kicker">${kicker}</p>
+            <h2 class="work-section-title">${title}</h2>
+          </div>
+          <p class="section-desc">${desc}</p>
+        </div>
+        <ol class="catalog-grid" data-mode="${activeMode}">${items.map(cardMarkup).join('')}</ol>
+      </div>
+    `;
+  }
+
+  function render() {
+    let totalShown = 0;
+    if (activeCat === 'all') {
+      const personal = WORKS.filter((w) => w.group === 'personal');
+      const brand = WORKS.filter((w) => w.group === 'brand');
+      totalShown = personal.length + brand.length;
+      wrap.innerHTML =
+        renderSection(
+          'personal',
+          `01 / Personal Projects [${personal.length}]`,
+          'Personal Posters & Explorations',
+          'Self-initiated posters, F1 studies, music tributes, and 3D work. Hover any poster — or switch Wall Mockup on above — to preview it hung inside a framed gallery wall.',
+          personal
+        ) +
+        renderSection(
+          'brand',
+          `02 / Brand & Client Work [${brand.length}]`,
+          'Brand Campaigns, Print & Packaging',
+          'Commercial work produced for Nepali & Singapore brands (Tattva Farms, Soaltee Hotels, HAMS Hospital, Naturo Earth, Pizza Kid, UIC, Luminous, KCM, Enagic, Arna) telling the story behind every brief.',
+          brand
+        );
+    } else if (activeCat === 'personal') {
+      const items = WORKS.filter((w) => w.group === 'personal');
+      totalShown = items.length;
+      wrap.innerHTML = renderSection(
+        'personal',
+        `01 / Personal Projects [${items.length}]`,
+        'Personal Posters & Explorations',
+        'Self-initiated posters, F1 studies, music tributes, and 3D work. Hover any poster — or switch Wall Mockup on above — to preview it framed.',
+        items
+      );
+    } else if (activeCat === 'brand') {
+      const items = WORKS.filter((w) => w.group === 'brand');
+      totalShown = items.length;
+      wrap.innerHTML = renderSection(
+        'brand',
+        `02 / Brand & Client Work [${items.length}]`,
+        'Brand Campaigns, Print & Packaging',
+        'Commercial packaging, brochures, hospitality spreads, and digital campaigns ordered strongest first.',
+        items
+      );
+    } else {
+      const items = WORKS.filter((w) => w.isPrint);
+      totalShown = items.length;
+      wrap.innerHTML = renderSection(
+        'print',
+        `03 / Print & Packaging [${items.length}]`,
+        'Tangible Print, Packaging & Spreads',
+        'Brochures, magazines, carrier bags, product catalogues, and retail packaging designed for real paper folds and grocery shelves.',
+        items
+      );
+    }
+
+    if (countEl) countEl.textContent = `SHOWING ${String(totalShown).padStart(2, '0')} OF ${WORKS.length}`;
     catBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.catBtn === activeCat)));
     modeBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.modeBtn === activeMode)));
   }
 
-  list.addEventListener('click', (e) => {
+  wrap.addEventListener('click', (e) => {
     const card = e.target.closest('.cat-card');
     if (card) viewer?.openWork(card.dataset.catId, card);
   });
-  list.addEventListener('keydown', (e) => {
+  wrap.addEventListener('keydown', (e) => {
     if (e.key === 'Enter' || e.key === ' ') {
       const card = e.target.closest('.cat-card');
       if (card) { e.preventDefault(); viewer?.openWork(card.dataset.catId, card); }
     }
+  });
+  wallBtn?.addEventListener('click', () => {
+    const on = wrap.classList.toggle('is-wall-mode');
+    wallBtn.setAttribute('aria-pressed', String(on));
   });
   catBtns.forEach((b) => b.addEventListener('click', () => { activeCat = b.dataset.catBtn || 'all'; render(); }));
   modeBtns.forEach((b) => b.addEventListener('click', () => { activeMode = b.dataset.modeBtn || 'sheet'; render(); }));

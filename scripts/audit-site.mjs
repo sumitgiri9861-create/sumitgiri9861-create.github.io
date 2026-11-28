@@ -4,7 +4,7 @@ import path from 'node:path';
 
 const ROOT = process.cwd();
 const SITE = path.join(ROOT, 'site');
-const PAGES = ['index.html', 'case-studies.html', 'archive.html'];
+const PAGES = ['index.html', 'case-studies.html', 'work.html'];
 
 const FORBIDDEN_PATTERNS = [
   'elfbar',
@@ -25,6 +25,10 @@ const FORBIDDEN_PATTERNS = [
   'sprite-truck',
   'poster-katana',
   'suzuki katana',
+  'worldlink-stupa-finish',
+  'worldlink-stupa-start',
+  'daraz-experience-zone',
+  'daraz-mahotsav-qr',
   '80% less frustration',
   '70% of 500k',
 ];

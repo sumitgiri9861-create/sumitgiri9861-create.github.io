@@ -215,7 +215,7 @@ try {
     document.getElementById('stamp-egg-btn')?.click();
     const eggAfterStamp = document.getElementById('egg-count')?.textContent || '';
 
-    document.querySelector('[data-work-open="worldlink-stupa-finish"]')?.click();
+    document.querySelector('[data-work-open="valentines-rotary"]')?.click();
     const mvOpen = document.getElementById('media-viewer')?.open === true;
     const mvTitle = document.getElementById('mv-title')?.textContent || '';
     document.getElementById('mv-next-btn')?.click();
@@ -234,12 +234,12 @@ try {
   if (homeState.cvStatus !== 200 || !homeState.netlifyFormOk) throw new Error(`Recruiter CV or Netlify form failed: ${JSON.stringify(homeState)}`);
   if (homeState.sw > homeState.iw) throw new Error(`Horizontal overflow at 1440px: ${homeState.sw} > ${homeState.iw}`);
   if (!homeState.eggAfterStamp.startsWith('1')) throw new Error(`Stamp Easter egg failed: ${homeState.eggAfterStamp}`);
-  if (!homeState.mvOpen || !homeState.mvTitle.includes('WorldLink') || !homeState.mvNextTitle.includes('Daraz')) {
+  if (!homeState.mvOpen || !homeState.mvTitle.includes('Loved Ones') || !homeState.mvNextTitle.includes('Blood Bruise')) {
     throw new Error(`Media viewer failed: ${JSON.stringify(homeState)}`);
   }
   if (!homeState.drawerOpen) throw new Error('Mobile nav drawer toggle failed');
 
-  await snap('v6-home-1440.png');
+  await snap('v7-home-1440.png');
 
   // 2. Ch. 2 Stories: Cards <-> List Accordion + Pacome Color-Blocked Story Sheet
   await evalJs(`(() => { const el = document.getElementById('stories'); window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 64, behavior: 'instant' }); })()`);
@@ -391,7 +391,7 @@ try {
     console.log(`INDEX VIEWPORT ${w}x${h}: scrollWidth=${m.sw} innerWidth=${m.iw}`);
     if (m.sw > w || m.iw !== w) throw new Error(`Index overflow at ${w}x${h}: scrollWidth=${m.sw}, innerWidth=${m.iw}`);
     if (w === 390) {
-      await snap('v6-home-390.png');
+      await snap('v7-home-390.png');
       const mobCheck = await evalJs(`(() => {
         const dock = document.querySelector('.floating-dock')?.getBoundingClientRect();
         document.getElementById('playground')?.scrollIntoView({ behavior: 'instant' });
@@ -414,7 +414,7 @@ try {
       if (mobCheck.dockW < 388 || mobCheck.dockBottomDelta > 2 || mobCheck.afterWcag !== 'wcag' || mobCheck.afterDesk !== 'desk' || mobCheck.firstCardPos !== 'static') {
         throw new Error(`Dedicated mobile layout check failed: ${JSON.stringify(mobCheck)}`);
       }
-      await snap('v6-playground-390.png');
+      await snap('v7-playground-390.png');
     }
   }
 
@@ -455,74 +455,106 @@ try {
   if (csMob.sw > 390 || csMob.iw !== 390 || csMob.jumpDisplay === 'none') throw new Error(`Case Studies mobile check failed: ${JSON.stringify(csMob)}`);
   await snap('v6-cases-390.png');
 
-  // 8. Archive page (archive.html) at 1440x900 + Filter/Mode + Explanations + Deep-link Media Viewer
+  // 8. Design Work page (work.html) at 1440x900 + Split Sections + Wall Mockups + Deep-link Lightbox
   await setViewport(1440, 900, false);
-  await nav(`${base}/archive.html`);
-  const archState = await evalJs(`(() => {
-    const mode0 = document.getElementById('catalog-list')?.dataset.mode;
-    const count0 = document.querySelectorAll('.cat-card').length;
-    const emptyExplains = [...document.querySelectorAll('.cat-card__explain')].filter((el) => (el.textContent || '').trim().length < 30).length;
-    const hasWorldLink = Boolean(document.querySelector('[data-cat-id="worldlink-stupa-finish"]'));
-    const hasDaraz = Boolean(document.querySelector('[data-cat-id="daraz-experience-zone"]'));
-    const croppedThumbs = [...document.querySelectorAll('.cat-card__thumb img')].filter((img) => {
+  await nav(`${base}/work.html`);
+  const workState = await evalJs(`(() => {
+    const personalCards = document.querySelectorAll('#section-personal .cat-card').length;
+    const brandCards = document.querySelectorAll('#section-brand .cat-card').length;
+    const totalCards = document.querySelectorAll('.cat-card').length;
+    const emptyExplains = [...document.querySelectorAll('.cat-card__explain')].filter((el) => (el.textContent || '').trim().length < 40).length;
+    const posterCount = document.querySelectorAll('.cat-card--poster').length;
+    const hasTattva = Boolean(document.querySelector('[data-cat-id="tattva-jaggery-packaging"]'));
+    const hasLipbalm = Boolean(document.querySelector('[data-cat-id="natures-lipbalm"]'));
+    const hasRemovedFlex = Boolean(document.querySelector('[data-cat-id*="worldlink"], [data-cat-id*="daraz"]'));
+    const croppedBefore = [...document.querySelectorAll('.cat-card__thumb img')].filter((img) => {
       const ir = img.getBoundingClientRect();
       const pr = img.parentElement.getBoundingClientRect();
       return ir.height > pr.height + 1 || ir.width > pr.width + 1;
     }).length;
-    document.querySelector('[data-cat-btn="posters"]')?.click();
-    const countPosters = document.getElementById('catalog-count')?.textContent;
+    document.querySelector('[data-cat-btn="personal"]')?.click();
+    const countPersonal = document.getElementById('catalog-count')?.textContent;
+    document.querySelector('[data-cat-btn="brand"]')?.click();
+    const countBrand = document.getElementById('catalog-count')?.textContent;
+    document.querySelector('[data-cat-btn="print"]')?.click();
+    const countPrint = document.getElementById('catalog-count')?.textContent;
     document.querySelector('[data-cat-btn="all"]')?.click();
     document.querySelector('[data-mode-btn="list"]')?.click();
-    const modeList = document.getElementById('catalog-list')?.dataset.mode;
+    const modeList = document.querySelector('.catalog-grid')?.dataset.mode;
     document.querySelector('[data-mode-btn="sheet"]')?.click();
     return {
-      mode0,
-      count0,
+      personalCards,
+      brandCards,
+      totalCards,
       emptyExplains,
-      hasWorldLink,
-      hasDaraz,
-      croppedThumbs,
-      countPosters,
+      posterCount,
+      hasTattva,
+      hasLipbalm,
+      hasRemovedFlex,
+      croppedBefore,
+      countPersonal,
+      countBrand,
+      countPrint,
       modeList,
       sw: document.documentElement.scrollWidth,
       iw: window.innerWidth,
     };
   })()`);
-  console.log('ARCHIVE 1440:', JSON.stringify(archState));
-  if (archState.mode0 !== 'sheet' || archState.count0 !== 30 || archState.emptyExplains > 0 || !archState.hasWorldLink || !archState.hasDaraz || archState.croppedThumbs > 0 || archState.countPosters !== 'SHOWING 10 OF 30' || archState.modeList !== 'list' || archState.sw > archState.iw) {
-    throw new Error(`Archive check failed: ${JSON.stringify(archState)}`);
+  console.log('WORK 1440:', JSON.stringify(workState));
+  if (workState.personalCards !== 12 || workState.brandCards !== 18 || workState.totalCards !== 30 || workState.emptyExplains > 0 || workState.posterCount !== 11 || !workState.hasTattva || !workState.hasLipbalm || workState.hasRemovedFlex || workState.croppedBefore > 0 || workState.countPersonal !== 'SHOWING 12 OF 30' || workState.countBrand !== 'SHOWING 18 OF 30' || workState.countPrint !== 'SHOWING 08 OF 30' || workState.modeList !== 'list' || workState.sw > workState.iw) {
+    throw new Error(`Work page check failed: ${JSON.stringify(workState)}`);
   }
-  await snap('v6-archive-1440.png');
+  await snap('v7-work-1440.png');
+
+  const wallState = await evalJs(`(() => {
+    document.getElementById('wall-mockup-btn')?.click();
+    const wallPressed = document.getElementById('wall-mockup-btn')?.getAttribute('aria-pressed');
+    const croppedWall = [...document.querySelectorAll('.cat-card__thumb img')].filter((img) => {
+      const ir = img.getBoundingClientRect();
+      const pr = img.parentElement.getBoundingClientRect();
+      return ir.height > pr.height + 1 || ir.width > pr.width + 1;
+    }).length;
+    document.getElementById('section-personal')?.scrollIntoView({ behavior: 'instant' });
+    return { wallPressed, croppedWall };
+  })()`);
+  console.log('WALL MOCKUP 1440:', JSON.stringify(wallState));
+  if (wallState.wallPressed !== 'true' || wallState.croppedWall > 0) {
+    throw new Error(`Wall mockup toggle failed: ${JSON.stringify(wallState)}`);
+  }
+  await snap('v7-work-wall-1440.png');
+  await evalJs(`document.getElementById('wall-mockup-btn')?.click();`);
 
   await nav('about:blank');
-  await nav(`${base}/archive.html#valentines-rotary`);
+  await nav(`${base}/work.html#valentines-rotary`);
   const viewerState = await evalJs(`(() => {
     const dlg = document.getElementById('media-viewer');
     const wasOpen = dlg?.open === true;
     const title1 = document.getElementById('mv-title')?.textContent;
+    document.getElementById('mv-wall-btn')?.click();
+    const mvWallOn = document.getElementById('mv-stage')?.classList.contains('is-wall-mode');
     document.getElementById('mv-zoom-btn')?.click();
     const zoomed = document.getElementById('mv-zoom-btn')?.getAttribute('aria-pressed');
     document.getElementById('mv-next-btn')?.click();
     const title2 = document.getElementById('mv-title')?.textContent;
     document.getElementById('mv-close-btn')?.click();
-    return { open: wasOpen, title1, zoomed, title2 };
+    return { open: wasOpen, title1, mvWallOn, zoomed, title2 };
   })()`);
   console.log('VIEWER DEEP LINK:', JSON.stringify(viewerState));
-  if (!viewerState.open || viewerState.title1 !== 'Check In On Your Loved Ones' || viewerState.zoomed !== 'true' || viewerState.title2 !== 'Blood Bruise') {
+  if (!viewerState.open || viewerState.title1 !== 'Check In On Your Loved Ones' || !viewerState.mvWallOn || viewerState.zoomed !== 'true' || viewerState.title2 !== 'Blood Bruise') {
     throw new Error(`Media viewer deep link failed: ${JSON.stringify(viewerState)}`);
   }
 
   await setViewport(390, 844, true);
   await wait(200);
-  const archMob = await evalJs(`({ sw: document.documentElement.scrollWidth, iw: window.innerWidth })`);
-  console.log(`ARCHIVE 390x844: scrollWidth=${archMob.sw} innerWidth=${archMob.iw}`);
-  if (archMob.sw > 390 || archMob.iw !== 390) throw new Error(`Archive mobile overflow: ${archMob.sw} > ${archMob.iw}`);
-  await snap('v6-archive-390.png');
+  const workMob = await evalJs(`({ sw: document.documentElement.scrollWidth, iw: window.innerWidth })`);
+  console.log(`WORK 390x844: scrollWidth=${workMob.sw} innerWidth=${workMob.iw}`);
+  if (workMob.sw > 390 || workMob.iw !== 390) throw new Error(`Work mobile overflow: ${workMob.sw} > ${workMob.iw}`);
+  await snap('v7-work-390.png');
 
   if (consoleErrors.length) throw new Error(`Console/JS errors: ${consoleErrors.join(' | ')}`);
   if (failedReqs.length) throw new Error(`Failed HTTP requests: ${failedReqs.join(' | ')}`);
 
-  console.log('VERIFY PASS: 0 console errors, 0 failed requests, 0 overflow across all viewports/pages, all v6 interactions verified.');
+  console.log('VERIFY PASS: 0 console errors, 0 failed requests, 0 overflow across all viewports/pages, all v7 interactions verified.');
 } finally {
   ws.close();
   chrome.kill('SIGKILL');
