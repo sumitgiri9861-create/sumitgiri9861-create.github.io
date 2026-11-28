@@ -14,6 +14,19 @@ const FORBIDDEN_PATTERNS = [
   'passport',
   'img_6074',
   'img_6075',
+  'crimson-hollow',
+  'crimson hollow',
+  'godsdontbleed',
+  "gods don't bleed",
+  'yirifi-kumari',
+  'yirifi-samurai',
+  'yirifi-onboarding',
+  'bishwojyoti',
+  'sprite-truck',
+  'poster-katana',
+  'suzuki katana',
+  '80% less frustration',
+  '70% of 500k',
 ];
 
 const errors = [];
@@ -48,8 +61,8 @@ for (const file of siteFiles) {
 
 // 2. Count curated full-res artworks
 const workFull = siteFiles.filter((f) => /^assets\/work\/[^/]+\.jpg$/i.test(relSite(f)));
-if (workFull.length !== 24) {
-  errors.push(`Expected 24 curated high-res artworks in site/assets/work/, found ${workFull.length}`);
+if (workFull.length !== 30) {
+  errors.push(`Expected 30 curated high-res artworks in site/assets/work/, found ${workFull.length}`);
 }
 
 const referencedAssets = new Set();

@@ -96,7 +96,9 @@ function initMediaViewer() {
     mvImg.alt = `${item.title}${item.medium ? ` — ${item.medium}` : ''}`;
     if (mvFolio) mvFolio.textContent = `${item.folio || '01'} / ${String(list.length).padStart(2, '0')}`;
     if (mvTitle) mvTitle.textContent = item.title;
-    if (mvNote) mvNote.textContent = item.note || '';
+    if (mvNote) {
+      mvNote.textContent = item.brief ? `${item.brief} — ${item.craft}` : (item.note || '');
+    }
     if (mvSpecs) {
       mvSpecs.textContent = [item.client || item.location, item.dimensions, item.tools].filter(Boolean).join(' · ');
     }
@@ -580,7 +582,24 @@ function initWcagGiftTool(markEgg) {
 }
 
 /* --------------------------------------------------------------------------
-   Toy 03: Tactile Studio Desk + Optical Loupe
+   Mobile Playground Switcher (<= 768px)
+   -------------------------------------------------------------------------- */
+function initMobilePlaygroundTabs() {
+  const stack = document.getElementById('playground-stack');
+  const tabs = document.querySelectorAll('[data-play-tab]');
+  if (!stack || !tabs.length) return;
+
+  tabs.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.playTab || 'drift';
+      stack.dataset.mobileToy = target;
+      tabs.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+    });
+  });
+}
+
+/* --------------------------------------------------------------------------
+   Toy 03: Tactile Studio Desk + Optical Loupe (Swipe Carousel on Mobile <= 768px)
    -------------------------------------------------------------------------- */
 function initStudioDesk(viewer) {
   const stage = document.getElementById('light-table-stage');
@@ -591,6 +610,7 @@ function initStudioDesk(viewer) {
   const tidyBtn = document.getElementById('lt-tidy-btn');
   const deskWorks = WORKS.slice(0, 10);
   let zTop = 20;
+  const isPhone = () => window.innerWidth <= 768;
 
   stage.innerHTML = deskWorks.map((w) => `
     <article class="desk-card" data-work-id="${w.id}">
@@ -610,7 +630,7 @@ function initStudioDesk(viewer) {
     let sx = 0, sy = 0, ol = 0, ot = 0;
 
     card.addEventListener('pointerdown', (e) => {
-      if (e.target.closest('[data-desk-inspect]')) return;
+      if (isPhone() || e.target.closest('[data-desk-inspect]')) return;
       dragging = true;
       zTop += 1;
       card.style.zIndex = String(zTop);
@@ -623,6 +643,7 @@ function initStudioDesk(viewer) {
     });
 
     card.addEventListener('pointermove', (e) => {
+      if (isPhone()) return;
       const box = card.querySelector('[data-loupe-box]');
       const loupe = card.querySelector('.desk-loupe');
       if (loupe && box && stage.classList.contains('is-loupe')) {
@@ -647,11 +668,28 @@ function initStudioDesk(viewer) {
 
   stage.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-desk-inspect]');
-    if (btn) viewer?.openWork(btn.dataset.deskInspect, btn);
+    if (btn) {
+      viewer?.openWork(btn.dataset.deskInspect, btn);
+      return;
+    }
+    if (isPhone()) {
+      const card = e.target.closest('.desk-card');
+      if (card?.dataset.workId) viewer?.openWork(card.dataset.workId, card);
+    }
   });
 
   function arrange(scattered = true) {
     const cards = [...stage.querySelectorAll('.desk-card')];
+    if (isPhone()) {
+      stage.style.minHeight = '';
+      cards.forEach((c) => {
+        c.style.left = '';
+        c.style.top = '';
+        c.style.transform = '';
+        c.style.zIndex = '';
+      });
+      return;
+    }
     const sw = Math.max(300, stage.clientWidth - 40);
     const cw = cards[0]?.offsetWidth || 180;
     const cols = Math.max(2, Math.floor(sw / (cw + 18)));
@@ -716,7 +754,6 @@ function initHumanFieldStudio(viewer, markEgg) {
             if (en.isIntersecting && !en.target.dataset.pausedManual) {
               if (v.preload === 'none') v.preload = 'metadata';
               v.play().then(() => {
-                en.target.classList.add('is-playing');
                 const badge = en.target.querySelector('.video-card__status');
                 if (badge) badge.textContent = 'LOOPING';
               }).catch(() => {});
@@ -734,8 +771,8 @@ function initHumanFieldStudio(viewer, markEgg) {
       if (!v) return;
       if (!allowAutoplay && badge) badge.textContent = 'CLICK TO PLAY';
 
-      v.addEventListener('playing', () => card.classList.add('is-playing'));
       v.addEventListener('timeupdate', () => {
+        if (v.currentTime > 0.05) card.classList.add('is-playing');
         if (bar && v.duration) bar.style.transform = `scaleX(${(v.currentTime / v.duration).toFixed(3)})`;
       });
 
@@ -744,7 +781,7 @@ function initHumanFieldStudio(viewer, markEgg) {
           delete card.dataset.pausedManual;
           if (v.preload === 'none') v.preload = 'metadata';
           v.play().then(() => {
-            card.classList.add('is-playing');
+            if (v.currentTime > 0.05) card.classList.add('is-playing');
             if (badge) badge.textContent = 'LOOPING';
           }).catch(() => {});
         } else {
@@ -875,10 +912,11 @@ function initArchiveCatalog(viewer) {
         <div class="cat-card__thumb">
           <img src="${w.thumb}" srcset="${buildSrcset(w)}" sizes="(max-width: 600px) 92vw, 30vw" alt="${w.title} — ${w.medium}" width="${w.w}" height="${w.h}" loading="lazy">
         </div>
-        <span class="mono" style="color:var(--muted);">${w.folio}</span>
-        <strong style="font-size:15px;font-weight:500;">${w.title}</strong>
+        <span class="mono" style="color:var(--muted);">${w.folio} · ${w.discipline}</span>
+        <strong style="font-size:16px;font-weight:500;">${w.title}</strong>
         <span class="cat-card__client" style="font-size:13px;color:var(--muted);">${w.client}</span>
-        <span class="cat-card__disc mono" style="color:var(--muted);">${w.discipline}</span>
+        <p class="cat-card__explain">${w.note}</p>
+        <span class="cat-card__disc mono" style="color:var(--muted);">${w.medium} · ${w.dimensions}</span>
       </li>
     `).join('');
 
@@ -973,6 +1011,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const viewer = initMediaViewer();
   initHeroStage(viewer, markEgg);
   initStories(markEgg);
+  initMobilePlaygroundTabs();
   initDriftToy(markEgg);
   initWcagGiftTool(markEgg);
   initStudioDesk(viewer);
