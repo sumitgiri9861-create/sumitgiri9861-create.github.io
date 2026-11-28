@@ -492,7 +492,7 @@ function initStudioDesk(viewer) {
     ...WORKS.filter((w) => w.group === 'personal').slice(0, 5),
   ];
   let zTop = 20;
-  const isPhone = () => window.innerWidth <= 768;
+  const isPhone = () => window.innerWidth <= 900;
 
   stage.innerHTML = deskWorks.map((w, i) => `
     <article class="desk-card" data-work-id="${w.id}">
