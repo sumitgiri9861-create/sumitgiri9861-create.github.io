@@ -19,6 +19,9 @@ const MIME = {
   '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg',
   '.png': 'image/png',
+  '.webp': 'image/webp',
+  '.woff2': 'font/woff2',
+  '.pdf': 'application/pdf',
   '.mp4': 'video/mp4',
   '.json': 'application/json',
 };
@@ -173,12 +176,22 @@ try {
   await setViewport(1440, 900, false);
   await nav(`${base}/index.html`);
 
-  const homeState = await evalJs(`(() => {
+  const homeState = await evalJs(`(async () => {
     const clock = document.querySelector('[data-studio-clock]')?.textContent || '';
+    const heroImg = document.getElementById('hero-plate-img');
     const heroBefore = document.getElementById('hero-title')?.textContent;
+    const heroSrcBefore = heroImg?.currentSrc || heroImg?.src || '';
     document.querySelector('[data-hero-select="f1-leclerc"]').click();
+    await new Promise((r) => setTimeout(r, 200));
     const heroAfter = document.getElementById('hero-title')?.textContent;
+    const heroSrcAfter = heroImg?.currentSrc || heroImg?.src || '';
     document.querySelector('[data-hero-select="valentines-rotary"]').click();
+    await new Promise((r) => setTimeout(r, 150));
+
+    const cvHref = document.querySelector('a[href*="Sumit-Raj-Giri-CV.pdf"]')?.getAttribute('href') || '';
+    const cvStatus = cvHref ? (await fetch(cvHref)).status : 0;
+    const formEl = document.getElementById('brief-form');
+    const netlifyFormOk = formEl?.hasAttribute('data-netlify') && Boolean(formEl?.querySelector('input[name="email"]'));
 
     const overflow = document.documentElement.scrollWidth > window.innerWidth;
     const sw = document.documentElement.scrollWidth;
@@ -205,19 +218,21 @@ try {
     const menuOpen = document.getElementById('menu-overlay')?.dataset.open === 'true';
     document.querySelector('[data-menu-close]').click();
 
-    return { clock, heroBefore, heroAfter, overflow, sw, iw, countPosters, modeSheet, modeLedger, sfxOn, briefOpen, menuOpen };
+    return { clock, heroBefore, heroAfter, heroSrcChanged: heroSrcBefore !== heroSrcAfter, cvStatus, netlifyFormOk, overflow, sw, iw, countPosters, modeSheet, modeLedger, sfxOn, briefOpen, menuOpen };
   })()`);
   console.log('HOME 1440:', JSON.stringify(homeState));
   if (!homeState.clock.includes('+05:45')) throw new Error('Studio clock missing +05:45');
   if (homeState.heroBefore !== 'Check In On Your Loved Ones') throw new Error(`Unexpected heroBefore: ${homeState.heroBefore}`);
   if (homeState.heroAfter !== 'Charles Leclerc × Scuderia Ferrari') throw new Error(`Hero selector failed: ${homeState.heroAfter}`);
+  if (!homeState.heroSrcChanged) throw new Error('Hero plate currentSrc did not change after clearing/updating WebP source');
+  if (homeState.cvStatus !== 200 || !homeState.netlifyFormOk) throw new Error(`Recruiter CV or Netlify form failed: ${JSON.stringify(homeState)}`);
   if (homeState.overflow) throw new Error(`Horizontal overflow at 1440px: ${homeState.sw} > ${homeState.iw}`);
   if (homeState.countPosters !== 'SHOWING 11 OF 24') throw new Error(`Filter failed: ${homeState.countPosters}`);
   if (homeState.modeSheet !== 'sheet' || homeState.modeLedger !== 'ledger') throw new Error('Mode switch failed');
   if (homeState.sfxOn !== 'true') throw new Error('SFX toggle failed');
   if (!homeState.briefOpen || !homeState.menuOpen) throw new Error('Menu or Brief drawer toggle failed');
 
-  await snap('v3-home-1440.png');
+  await snap('v4-home-1440.png');
 
   // Interactive Light Table check & screenshot
   await evalJs(`(() => { const el = document.getElementById('exhibition'); window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 48, behavior: 'instant' }); document.querySelector('[data-wall-mode="desk"]').click(); })()`);
@@ -252,7 +267,7 @@ try {
   if (uxTeaserState.badge !== '3m boundary' || uxTeaserState.mode !== 'expanded') {
     throw new Error(`Dynamic Island simulator failed: ${JSON.stringify(uxTeaserState)}`);
   }
-  await snap('v3-ux-1440.png');
+  await snap('v4-ux-1440.png');
 
   // Personal Studio, Credo tabs, Videos & Field Note viewer check
   await evalJs(`(() => { const el = document.getElementById('beyond-desk'); window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 48, behavior: 'instant' }); document.querySelector('[data-credo-tab="ux"]').click(); })()`);
@@ -272,15 +287,15 @@ try {
   })()`);
   console.log('PERSONAL STUDIO:', JSON.stringify(personalState));
   if (!personalState.heading?.includes('Autonomy')) throw new Error(`Credo switch failed: ${personalState.heading}`);
-  if (personalState.videoMeta.length !== 4 || personalState.videoMeta.some((v) => v.rs < 1 || v.vw <= 0)) {
+  if (personalState.videoMeta.length !== 3 || personalState.videoMeta.some((v) => v.rs < 1 || v.vw <= 0)) {
     throw new Error(`Video metadata failed: ${JSON.stringify(personalState.videoMeta)}`);
   }
-  await snap('v3-personal-1440.png');
+  await snap('v4-personal-1440.png');
 
   // Scroll to ambient video reels + Himalayan Field Index
   await evalJs(`(() => { const el = document.querySelector('[data-video-reel]'); window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 64, behavior: 'instant' }); })()`);
-  await wait(450);
-  await snap('v3-videos-field-1440.png');
+  await wait(550);
+  await snap('v4-videos-field-1440.png');
 
   // Test Field Note click opening Darkroom Viewer cleanly
   const fieldViewer = await evalJs(`(() => {
@@ -301,7 +316,7 @@ try {
   await wait(450);
   const subPaper = await evalJs(`document.documentElement.dataset.substrate`);
   if (subPaper !== 'paper') throw new Error('Paper mode toggle failed');
-  await snap('v3-paper-1440.png');
+  await snap('v4-paper-1440.png');
   await evalJs(`document.querySelector('[data-substrate-toggle]').click();`);
   await wait(200);
 
@@ -313,7 +328,7 @@ try {
     const m = await evalJs(`({ sw: document.documentElement.scrollWidth, iw: window.innerWidth })`);
     console.log(`INDEX VIEWPORT ${w}x${h}: scrollWidth=${m.sw} innerWidth=${m.iw}`);
     if (m.sw > w || m.iw !== w) throw new Error(`Index overflow at ${w}x${h}: scrollWidth=${m.sw}, innerWidth=${m.iw}`);
-    if (w === 390) await snap('v3-home-390.png');
+    if (w === 390) await snap('v4-home-390.png');
   }
 
   // 3. UX Case Studies page (case-studies.html) at 1440x900 & 390x844
@@ -342,7 +357,7 @@ try {
     throw new Error(`Bus wireframe switch failed: ${JSON.stringify(csState)}`);
   }
   if (!csState.uxDlgOpen) throw new Error('Case study UX inspect viewer did not open');
-  await snap('v3-cases-1440.png');
+  await snap('v4-cases-1440.png');
 
   await evalJs(`(() => { const el = document.getElementById('nx-bus'); window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 48, behavior: 'instant' }); })()`);
   await wait(450);

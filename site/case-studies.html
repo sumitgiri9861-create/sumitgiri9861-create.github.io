@@ -7,15 +7,14 @@
 <meta name="description" content="Human-Centred UX case studies by Sumit Raj Giri (MSc UX Design, Birmingham City University): Drift anti-doomscrolling system, NX Bus WCAG 2.2 accessibility redesign, and Dementia Hackathon & Navigation Modalities research.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="MSc UX Case Studies — Sumit Raj Giri">
-<meta property="og:url" content="https://sumitgiri9861-create.github.io/case-studies.html">
-<meta property="og:image" content="https://sumitgiri9861-create.github.io/share.jpg">
+<meta property="og:url" content="https://sumitgiri.com.np/case-studies.html">
+<meta property="og:image" content="https://sumitgiri.com.np/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#0a0a0c">
-<link rel="canonical" href="https://sumitgiri9861-create.github.io/case-studies.html">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="canonical" href="https://sumitgiri.com.np/case-studies.html">
+<link rel="preload" href="assets/fonts/big-shoulders-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles/exhibition.css">
 </head>
 <body>
@@ -39,18 +38,14 @@
     <nav class="topbar__cell topbar__links" aria-label="Primary navigation">
       <a href="index.html">EXHIBITION</a>
       <a href="case-studies.html" aria-current="page">UX CASES</a>
-      <a href="index.html#beyond-desk">FIELD NOTES</a>
       <a href="archive.html">ARCHIVE [24]</a>
+      <a href="assets/cv/Sumit-Raj-Giri-CV.pdf" target="_blank" rel="noopener noreferrer">CV PDF &#8599;</a>
+      <a href="https://www.linkedin.com/in/sumit-giri-4b048321b" target="_blank" rel="noopener noreferrer">LINKEDIN &#8599;</a>
     </nav>
     <div class="topbar__cell topbar__cell--plate topbar__plate">
       <strong>UX MONOGRAPH</strong> — BCU MSc UX
     </div>
-    <div class="topbar__cell topbar__cell--clock">
-      <span class="status-sq" aria-hidden="true"></span>
-      <span class="topbar__clock" data-studio-clock>BKT --:--:-- +05:45</span>
-    </div>
     <div class="topbar__cell topbar__cell--actions">
-      <button class="bar-btn bar-btn--sfx" type="button" data-sfx-toggle aria-pressed="false" aria-label="Toggle subtle mechanical sound effects">SFX: OFF</button>
       <button class="bar-btn" type="button" data-substrate-toggle aria-pressed="false" aria-label="Switch palette between Darkroom and Paper Proof">PAPER PROOF</button>
       <button class="bar-btn" type="button" data-menu-open aria-expanded="false" aria-controls="menu-overlay">[ MENU ]</button>
     </div>
@@ -100,7 +95,11 @@
   </div>
   <div class="menu-overlay__foot">
     <span>BIRMINGHAM CITY UNIVERSITY · MSC USER EXPERIENCE DESIGN</span>
-    <span><a href="mailto:thingsidesign.np@gmail.com">THINGSIDESIGN.NP@GMAIL.COM</a></span>
+    <span style="display:flex;flex-wrap:wrap;align-items:center;gap:14px;">
+      <button class="menu-sfx-btn" type="button" data-sfx-toggle aria-pressed="false" aria-label="Toggle subtle mechanical sound effects">SFX: OFF</button>
+      <a href="assets/cv/Sumit-Raj-Giri-CV.pdf" target="_blank" rel="noopener noreferrer">CV PDF &#8599;</a> ·
+      <a href="mailto:thingsidesign.np@gmail.com">THINGSIDESIGN.NP@GMAIL.COM</a>
+    </span>
   </div>
 </aside>
 
@@ -109,7 +108,7 @@
   <section class="cs-hero container" aria-labelledby="cs-h1">
     <p class="mono" style="margin:0 0 10px;font-size:11px;letter-spacing:0.08em;color:var(--signal);">BIRMINGHAM CITY UNIVERSITY · MSC USER EXPERIENCE DESIGN (2025–2026)</p>
     <h1 class="archive-hero__h1" id="cs-h1">HUMAN-CENTRED UX STUDIES</h1>
-    <p class="archive-hero__lead" style="margin-top:12px;">Structured around <strong>Problem + Solution + Real Constraints first</strong> (cutting textbook fluff). Built from verified primary research, physical guerrilla recruiting, Figma prototyping, WCAG 2.2 AA auditing, and NASA-TLX / SUS evaluation frameworks.</p>
+    <p class="archive-hero__lead" style="margin-top:12px;">Problem, design trade-offs, and research evidence upfront — built from campus recruiting, Figma prototyping, WCAG 2.2 AA auditing, and NASA-TLX / SUS evaluation.</p>
   </section>
 
   <nav class="cs-nav-band" aria-label="Case study index">
@@ -174,7 +173,7 @@
                       <span class="dyn-island__pill dyn-island__pill--hi">No lock</span>
                     </div>
                   </div>
-                  <img data-island-screen src="assets/ux/drift-welcome.jpg" alt="Drift iOS screen" width="415" height="900">
+                  <img data-island-screen src="assets/ux/drift-level3.jpg" alt="Drift iOS screen" width="415" height="900">
                 </div>
               </div>
             </div>
@@ -358,9 +357,11 @@
 
   <footer class="container colophon-section" style="padding-top:24px;">
     <div class="press-footer" style="margin-top:0;">
-      <span>ATELIER PRESS SHEET // <a href="mailto:thingsidesign.np@gmail.com">THINGSIDESIGN.NP@GMAIL.COM</a></span>
+      <span>SUMIT RAJ GIRI · <a href="mailto:thingsidesign.np@gmail.com">THINGSIDESIGN.NP@GMAIL.COM</a></span>
+      <span data-studio-clock>BKT --:--:-- +05:45</span>
       <div class="footer-links">
         <a href="index.html">EXHIBITION HOME</a>
+        <a href="assets/cv/Sumit-Raj-Giri-CV.pdf" target="_blank" rel="noopener noreferrer">CV PDF</a>
         <a href="archive.html">ARCHIVE [24]</a>
         <a href="https://www.linkedin.com/in/sumit-giri-4b048321b" target="_blank" rel="noopener noreferrer">LINKEDIN</a>
       </div>

@@ -10,6 +10,7 @@ const FORBIDDEN_PATTERNS = [
   'elfbar',
   'meloskin',
   '25188494',
+  '9861781316',
   'passport',
   'img_6074',
   'img_6075',
@@ -53,20 +54,21 @@ if (workFull.length !== 24) {
 
 const referencedAssets = new Set();
 
-function recordLocalRef(token, origin) {
+function recordLocalRef(token, origin, baseDir = SITE) {
   const cleanRel = token.split('?')[0].split('#')[0];
   if (!cleanRel) return;
-  const resolved = path.resolve(SITE, cleanRel);
+  const resolved = path.resolve(baseDir, cleanRel);
   if (!fs.existsSync(resolved)) {
     errors.push(`Broken local reference in ${origin}: ${token}`);
     return;
   }
-  if (/^assets\/(?:work|ux|personal|video)\//i.test(cleanRel)) {
-    referencedAssets.add(cleanRel);
+  const relFromSite = relSite(resolved);
+  if (/^assets\/(?:work|ux|personal|video|fonts|cv)\//i.test(relFromSite)) {
+    referencedAssets.add(relFromSite);
   }
 }
 
-// 3. Parse HTML pages for broken refs, sensitive strings, and insecure http:// links
+// 3. Parse HTML pages for broken refs, sensitive strings, third-party fonts, and insecure http:// links
 for (const page of PAGES) {
   const pagePath = path.join(SITE, page);
   if (!fs.existsSync(pagePath)) {
@@ -82,14 +84,16 @@ for (const page of PAGES) {
     }
   }
 
+  if (/fonts\.g(?:oogleapis|static)\.com/i.test(html)) {
+    errors.push(`Third-party Google Fonts reference left in site/${page}; expected self-hosted assets/fonts/`);
+  }
+
   for (const m of html.matchAll(/\bhref="(http:\/\/[^"]+)"/gi)) {
     errors.push(`Insecure http:// href in site/${page}: ${m[1]}`);
   }
 
   for (const m of html.matchAll(/(?:src|href|srcset|poster|data-bus-wire|data-ux-inspect)="([^"]+)"/gi)) {
     const rawAttr = m[1];
-    if (rawAttr.startsWith('https://fonts.googleapis.com/')) continue;
-
     for (const part of rawAttr.split(',')) {
       const token = part.trim().split(/\s+/)[0];
       if (!token || /^(https?:|mailto:|#|data:)/i.test(token)) continue;
@@ -112,14 +116,15 @@ for (const codeRel of ['scripts/works-data.js', 'scripts/exhibition.js', 'styles
       errors.push(`Forbidden or sensitive term "${pat}" found in site/${codeRel}`);
     }
   }
-  for (const m of src.matchAll(/['"](assets\/(?:work|ux|personal|video)\/[^'"]+\.(?:jpg|jpeg|png|webp|mp4|svg))['"]/gi)) {
-    recordLocalRef(m[1], `site/${codeRel}`);
+  for (const m of src.matchAll(/(?:['"(])((?:\.\.\/)?assets\/(?:work|ux|personal|video|fonts|cv)\/[^'"\s)]+\.(?:jpg|jpeg|png|webp|mp4|woff2|pdf|svg))['")]/gi)) {
+    const token = m[1];
+    recordLocalRef(token, `site/${codeRel}`, token.startsWith('../') ? path.dirname(codePath) : SITE);
   }
 }
 
-// 5. Ensure zero orphaned files exist in site/assets/{work,ux,personal,video}/
+// 5. Ensure zero orphaned files exist in site/assets/{work,ux,personal,video,fonts,cv}/
 const managedAssets = siteFiles.filter((f) =>
-  /^assets\/(?:work\/(?:s\/)?|ux\/|personal\/|video\/)[^/]+\.(?:jpg|jpeg|png|webp|mp4|svg)$/i.test(relSite(f))
+  /^assets\/(?:work\/(?:s\/)?|ux\/|personal\/|video\/|fonts\/|cv\/)[^/]+\.(?:jpg|jpeg|png|webp|mp4|woff2|pdf|svg)$/i.test(relSite(f))
 );
 for (const file of managedAssets) {
   const rel = relSite(file);

@@ -56,10 +56,11 @@ export const WORKS = [
     full: 'assets/work/ssd-personal-valentines-phone.jpg',
     thumb: 'assets/work/s/ssd-personal-valentines-phone-560.jpg',
     sm: 'assets/work/s/ssd-personal-valentines-phone-320.jpg',
+    webpSrcset: 'assets/work/s/ssd-personal-valentines-phone-560.webp 560w, assets/work/ssd-personal-valentines-phone.webp 1120w',
     safelight: '220, 42, 42',
     spotHex: '#DC262A',
     spotName: 'ROTARY CRIMSON',
-    note: 'Swiss-editorial isolation of a single crimson rotary receiver suspended inside unbroken cotton-paper negative space.',
+    note: "Minimal Valentine's reminder poster built around a single red rotary phone and open negative space.",
   },
   {
     folio: '02',
@@ -149,7 +150,7 @@ export const WORKS = [
     safelight: '220, 42, 38',
     spotHex: '#DC2A26',
     spotName: 'APRILIA RED',
-    note: 'Single-hue vermilion print poster staged outdoors on warm brick with organic leaf shadows and punchy headline restraint.',
+    note: 'Aprilia SR 150 campaign poster staged outdoors on sunlit brick with bold headline hierarchy.',
   },
   {
     folio: '06',
@@ -354,7 +355,7 @@ export const WORKS = [
     safelight: '52, 168, 88',
     spotHex: '#34A858',
     spotName: 'SPRITE EMERALD',
-    note: 'Large-format delivery truck wrap and Nepali out-of-home campaign proportioned accurately for real vehicle Panels.',
+    note: 'Large-format delivery truck wrap and Nepali out-of-home campaign proportioned accurately for real vehicle panels.',
   },
   {
     folio: '15',
@@ -376,7 +377,7 @@ export const WORKS = [
     safelight: '144, 98, 224',
     spotHex: '#7B4AE2',
     spotName: 'FINTECH VIOLET',
-    note: 'Recovered from SSD Figma archive: crisp structured B2B fintech onboarding email template balancing compliance clarity and scan rhythm.',
+    note: 'B2B fintech onboarding email template designed at Yirifi to guide new users through compliance setup in clear steps.',
   },
   {
     folio: '16',
@@ -602,7 +603,7 @@ export const ISLAND_STATES = [
     body: 'Gentle Dynamic Island expansion with soft 300ms haptic tap. Restores awareness of time without breaking flow or forcing dismissal.',
     actionLeft: 'Auto-shrinks in 2s',
     actionRight: 'No lock',
-    screenId: 'drift-welcome',
+    screenId: 'drift-level3',
     pillMode: 'compact',
   },
   {
@@ -885,17 +886,5 @@ export const VIDEO_REELS = [
     src: 'assets/video/ghandruk-peak.mp4',
     poster: 'assets/video/ghandruk-peak-poster.jpg',
     note: 'Vernacular stone roof geometry framed against glowing snow peaks above.',
-  },
-  {
-    id: 'sumit-kinetic',
-    folio: 'R04',
-    title: 'Circular Kinetic Wordmark Study',
-    tag: 'SELF-AUTHORED MOTION · 1:1',
-    ratio: '1 / 1',
-    w: 640,
-    h: 640,
-    src: 'assets/video/sumit-kinetic.mp4',
-    poster: 'assets/video/sumit-kinetic-poster.jpg',
-    note: 'Experimental circular-masked kinetic typography loop created during personal motion studies.',
   },
 ];

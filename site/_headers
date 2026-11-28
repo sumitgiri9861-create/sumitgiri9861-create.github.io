@@ -5,3 +5,18 @@
 
 /assets/work/*
   Cache-Control: public, max-age=31536000, immutable
+
+/assets/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/video/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+
+/assets/personal/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+
+/assets/ux/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+
+/assets/cv/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400

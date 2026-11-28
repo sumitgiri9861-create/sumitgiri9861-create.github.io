@@ -467,6 +467,7 @@ function initHeroStage(viewer) {
   if (!stage) return;
 
   const img = document.getElementById('hero-plate-img');
+  const webpSource = document.getElementById('hero-plate-webp');
   const spotLabel = document.getElementById('hero-spot-label');
   const folioEl = document.getElementById('hero-folio');
   const titleEl = document.getElementById('hero-title');
@@ -490,6 +491,15 @@ function initHeroStage(viewer) {
     applySafelight(w);
     if (!silent) playClick(980);
 
+    if (webpSource) {
+      if (w.webpSrcset) {
+        webpSource.srcset = w.webpSrcset;
+        webpSource.media = 'all';
+      } else {
+        webpSource.removeAttribute('srcset');
+        webpSource.media = 'not all';
+      }
+    }
     if (img) {
       img.src = w.hi || w.full;
       img.srcset = buildSrcset(w);
@@ -776,16 +786,24 @@ function initPersonalStudio(viewer) {
     })
   );
 
-  // Ambient unchromed video reels
+  // Ambient unchromed video reels with reduced-motion, Save-Data & viewport gating
   const reelCards = document.querySelectorAll('[data-video-reel]');
   if (reelCards.length) {
-    const io = 'IntersectionObserver' in window
+    const saveData = navigator.connection?.saveData === true;
+    const allowAutoplay = !prefersReduced && !saveData && window.innerWidth >= 768;
+
+    const io = allowAutoplay && 'IntersectionObserver' in window
       ? new IntersectionObserver((entries) => {
           entries.forEach((en) => {
             const v = en.target.querySelector('video');
             if (!v) return;
             if (en.isIntersecting && !en.target.dataset.pausedManual) {
-              v.play().then(() => en.target.classList.add('is-playing')).catch(() => {});
+              if (v.preload === 'none') v.preload = 'metadata';
+              v.play().then(() => {
+                en.target.classList.add('is-playing');
+                const badge = en.target.querySelector('.video-card__status');
+                if (badge) badge.textContent = 'LOOPING · MUTED';
+              }).catch(() => {});
             } else if (!en.isIntersecting) {
               v.pause();
             }
@@ -798,6 +816,9 @@ function initPersonalStudio(viewer) {
       const bar = card.querySelector('.video-card__progress');
       const badge = card.querySelector('.video-card__status');
       if (!v) return;
+      if (!allowAutoplay && badge) {
+        badge.textContent = 'CLICK TO PLAY';
+      }
 
       v.addEventListener('playing', () => card.classList.add('is-playing'));
       v.addEventListener('timeupdate', () => {
@@ -810,6 +831,7 @@ function initPersonalStudio(viewer) {
         playClick(860);
         if (v.paused) {
           delete card.dataset.pausedManual;
+          if (v.preload === 'none') v.preload = 'metadata';
           v.play().then(() => {
             card.classList.add('is-playing');
             if (badge) badge.textContent = 'LOOPING · MUTED';
@@ -817,6 +839,7 @@ function initPersonalStudio(viewer) {
         } else {
           card.dataset.pausedManual = 'true';
           v.pause();
+          card.classList.remove('is-playing');
           if (badge) badge.textContent = 'PAUSED · CLICK TO PLAY';
         }
       });
@@ -1044,14 +1067,45 @@ function initBriefDrawer() {
     } catch {}
   });
 
-  form?.addEventListener('submit', (e) => {
+  const statusEl = document.getElementById('brief-status');
+
+  form?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const fd = new FormData(form);
-    const subj = encodeURIComponent(`[Commission / UX Role] ${fd.get('scope') || 'Design Inquiry'} — ${fd.get('name') || 'Client'}`);
-    const body = encodeURIComponent(
-      `Name / Studio: ${fd.get('name') || ''}\nDiscipline: ${fd.get('scope') || ''}\nTimeline: ${fd.get('timeline') || ''}\n\nBrief:\n${fd.get('notes') || ''}`
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const name = String(fd.get('name') || 'Client').trim();
+    const email = String(fd.get('email') || '').trim();
+    const scope = String(fd.get('scope') || 'Design Inquiry');
+    const timeline = String(fd.get('timeline') || '');
+    const notes = String(fd.get('notes') || '');
+
+    const subj = encodeURIComponent(`[Portfolio Inquiry] ${scope} — ${name}`);
+    const mailBody = encodeURIComponent(
+      `Name / Studio: ${name}\nReply Email: ${email}\nDiscipline: ${scope}\nTimeline: ${timeline}\n\nBrief:\n${notes}`
     );
-    window.location.href = `mailto:${STUDIO.email}?subject=${subj}&body=${body}`;
+    const mailHref = `mailto:${STUDIO.email}?subject=${subj}&body=${mailBody}`;
+
+    if (submitBtn) submitBtn.disabled = true;
+    if (statusEl) statusEl.textContent = 'Sending inquiry...';
+
+    try {
+      const res = await fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(fd).toString(),
+      });
+      if (res.ok) {
+        playClick(1280);
+        form.reset();
+        if (statusEl) statusEl.textContent = `Sent — thank you, ${name}. Sumit will reply to ${email || 'your email'}.`;
+      } else {
+        if (statusEl) statusEl.innerHTML = `Direct form endpoint unavailable on this mirror — <a href="${mailHref}">open prefilled email draft</a> or copy ${STUDIO.email}.`;
+      }
+    } catch {
+      if (statusEl) statusEl.innerHTML = `Network issue submitting form — <a href="${mailHref}">open prefilled email draft</a> or copy ${STUDIO.email}.`;
+    } finally {
+      if (submitBtn) submitBtn.disabled = false;
+    }
   });
 }
 
