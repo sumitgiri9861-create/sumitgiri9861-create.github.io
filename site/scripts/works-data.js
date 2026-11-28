@@ -10,7 +10,7 @@ export const STUDIO = {
     'MSc User Experience Design (with Professional Placement) — Birmingham City University, UK (Jan 2026 cohort)',
     'BSc (Hons) Multimedia Technologies — Islington College, Kathmandu',
   ],
-  stack: ['Figma', 'Maze', 'SPSS', 'Unity / Quest 2', 'Adobe Illustrator', 'Photoshop', 'WCAG 2.2 AAA'],
+  stack: ['Figma', 'Maze', 'SPSS', 'Adobe Illustrator', 'Photoshop', 'InDesign', 'WCAG 2.2 AAA'],
   links: {
     behance: 'https://www.behance.net/SumitGiri_',
     motionReel: 'https://www.behance.net/gallery/124832925/Motion-Design',
@@ -22,7 +22,7 @@ export const STUDIO = {
     { name: 'Sudha Group Pvt. Ltd.', role: 'Senior Designer (Nov 2023 – Mar 2025)', focus: 'Soaltee Hotels · Luminous · NIC Asia Capital · HAMS Hospital' },
     { name: 'Ezer Commerce & Project A', role: 'Creative Designer (2022 – 2023)', focus: 'Brand collateral · Print brochures · KCM campaigns' },
     { name: 'Freelance Clients', role: 'Creative Designer (2021 – 2025)', focus: 'Daraz · WiFi Nepal · Signature · Outbox Creatives · HAMS Hospital' },
-    { name: 'KTM Care Home & Ads Market', role: 'Care Assistant & Design Intern (2021)', focus: 'Hands-on support for older residents · Event & print identity' },
+    { name: 'Ads Market Pvt. Ltd.', role: 'Graphic Designer Intern (Sep – Nov 2021)', focus: 'Event & digital brand assets' },
   ],
 };
 
@@ -330,7 +330,7 @@ export const WORKS = [
     "spotName": "MIST SLATE",
     "brief": "Early 3D modeling practice led me to build an open ocean sanctuary in Autodesk Maya.",
     "craft": "A metallic birdcage rests on a white circular platform above rippled water and spiral steps.",
-    "note": "This widescreen Maya render taught me how sky clouds, horizon distance, and ocean reflections create stillness. Those spatial habits carried straight into my later Unity VR work."
+    "note": "This widescreen Maya render taught me how sky clouds, horizon distance, and ocean reflections create stillness and depth."
   },
   {
     "folio": "12",
@@ -1246,21 +1246,6 @@ export const STORIES = [
     deepLink: 'case-studies/accobus/',
     title: 'AccoBus: accessible bus ticketing tested against four passenger needs',
     tagline: 'Live wheelchair bay availability, AR route reading, offline alerts, and dyslexia themes checked to 7:1 contrast.',
-  },
-  {
-    id: 'vessel-story',
-    slug: 'vessel',
-    tier: 'secondary',
-    tint: 'sage',
-    kicker: 'VR interaction · Meta Quest 2',
-    discipline: 'Pair project · Unity prototype',
-    year: '2026',
-    cover: 'assets/work/behance-3d-bird-cage.jpg',
-    coverW: 1920,
-    coverH: 1080,
-    deepLink: 'case-studies/vessel/',
-    title: 'VESSEL: tactile VR sandplay for beginners who drift during meditation',
-    tagline: 'Replacing passive breath-counting with low-pressure terrain building on Meta Quest 2.',
   },
 ];
 

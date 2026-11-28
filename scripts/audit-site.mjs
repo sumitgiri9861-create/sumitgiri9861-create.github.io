@@ -14,7 +14,6 @@ const PAGES = [
   'case-studies/drift/index.html',
   'case-studies/dissertation/index.html',
   'case-studies/accobus/index.html',
-  'case-studies/vessel/index.html',
 ];
 
 const FORBIDDEN_PATTERNS = [
@@ -57,6 +56,12 @@ const FORBIDDEN_PATTERNS = [
   'rello & baeza-yates',
   'rello &amp; baeza-yates',
   'software as a gift',
+  'ktm care',
+  'vessel',
+  'sandesh',
+  'yaminesh',
+  'harshada',
+  'sahas manikanta',
 ];
 
 const errors = [];

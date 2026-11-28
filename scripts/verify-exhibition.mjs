@@ -215,7 +215,7 @@ try {
     const visualStrip = document.querySelectorAll('#visual-work-strip .visual-strip-card').length;
     const deskCount = document.querySelectorAll('#light-table-stage .desk-card').length;
     const deskFirstLabel = document.querySelector('#light-table-stage .desk-card__foot span')?.textContent || '';
-    const badText = /gillian|bkt \\d|studio details:|software as a gift/i.test(document.body.innerText);
+    const badText = /gillian|bkt \\d|studio details:|software as a gift|ktm care|vessel|sandesh|yaminesh|harshada|sahas/i.test(document.body.innerText);
     return {
       dockDisplay,
       featuredCards,
@@ -229,7 +229,7 @@ try {
     };
   })()`);
   console.log('HOME 1440:', JSON.stringify(homeState));
-  if (homeState.dockDisplay !== 'none' || homeState.featuredCards !== 3 || homeState.secondaryCards !== 3 || homeState.visualStrip !== 4 || homeState.deskCount !== 10 || !homeState.deskFirstLabel.startsWith('01 ·') || homeState.badText || homeState.sw > homeState.iw) {
+  if (homeState.dockDisplay !== 'none' || homeState.featuredCards !== 3 || homeState.secondaryCards !== 2 || homeState.visualStrip !== 4 || homeState.deskCount !== 10 || !homeState.deskFirstLabel.startsWith('01 ·') || homeState.badText || homeState.sw > homeState.iw) {
     throw new Error(`Home 1440 failed: ${JSON.stringify(homeState)}`);
   }
 
@@ -303,7 +303,7 @@ try {
   await runAxe('Work desktop');
   await snap('v9-work-1440.png');
 
-  // 4. Case studies hub + Photos + all 6 dedicated Case Study pages
+  // 4. Case studies hub + Photos + all 5 dedicated Case Study pages
   const subUrls = [
     ['/case-studies.html', 'Case Studies Hub', null],
     ['/photos.html', 'Photos', null],
@@ -312,7 +312,6 @@ try {
     ['/case-studies/drift/', 'Drift', 'v9-cs-drift-1440.png'],
     ['/case-studies/dissertation/', 'Dissertation', null],
     ['/case-studies/accobus/', 'AccoBus', 'v9-cs-accobus-1440.png'],
-    ['/case-studies/vessel/', 'VESSEL', null],
   ];
   for (const [u, label, shot] of subUrls) {
     await setViewport(1440, 900, false);
