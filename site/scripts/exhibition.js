@@ -1050,6 +1050,12 @@ function initBriefDrawer() {
   const form = document.getElementById('brief-form');
   const copyMailBtn = document.getElementById('copy-mail-btn');
 
+  const openDrawer = () => {
+    if (!drawer) return;
+    drawer.hidden = false;
+    toggleBtn?.setAttribute('aria-expanded', 'true');
+  };
+
   toggleBtn?.addEventListener('click', () => {
     if (!drawer) return;
     const nextHidden = !drawer.hidden;
@@ -1057,6 +1063,14 @@ function initBriefDrawer() {
     toggleBtn.setAttribute('aria-expanded', String(!nextHidden));
     playClick(920);
   });
+
+  document.querySelectorAll('a[href="#contact"]').forEach((link) =>
+    link.addEventListener('click', () => {
+      openDrawer();
+      setTimeout(() => document.getElementById('bf-name')?.focus({ preventScroll: true }), 120);
+    })
+  );
+  if (location.hash === '#contact') openDrawer();
 
   copyMailBtn?.addEventListener('click', async () => {
     try {
@@ -1068,6 +1082,16 @@ function initBriefDrawer() {
   });
 
   const statusEl = document.getElementById('brief-status');
+
+  const setFallbackStatus = (prefix, mailHref) => {
+    if (!statusEl) return;
+    statusEl.textContent = `${prefix} — `;
+    const link = document.createElement('a');
+    link.href = mailHref;
+    link.textContent = 'open prefilled email draft';
+    statusEl.appendChild(link);
+    statusEl.appendChild(document.createTextNode(` or copy ${STUDIO.email}.`));
+  };
 
   form?.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -1099,10 +1123,10 @@ function initBriefDrawer() {
         form.reset();
         if (statusEl) statusEl.textContent = `Sent — thank you, ${name}. Sumit will reply to ${email || 'your email'}.`;
       } else {
-        if (statusEl) statusEl.innerHTML = `Direct form endpoint unavailable on this mirror — <a href="${mailHref}">open prefilled email draft</a> or copy ${STUDIO.email}.`;
+        setFallbackStatus('Direct form endpoint unavailable on this mirror', mailHref);
       }
     } catch {
-      if (statusEl) statusEl.innerHTML = `Network issue submitting form — <a href="${mailHref}">open prefilled email draft</a> or copy ${STUDIO.email}.`;
+      setFallbackStatus('Network issue submitting form', mailHref);
     } finally {
       if (submitBtn) submitBtn.disabled = false;
     }

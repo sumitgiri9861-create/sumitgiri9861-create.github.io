@@ -26,11 +26,34 @@ const MIME = {
   '.json': 'application/json',
 };
 
+const SECURITY_HEADERS = {
+  'Content-Security-Policy':
+    "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'",
+  'X-Frame-Options': 'DENY',
+  'X-Content-Type-Options': 'nosniff',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()',
+  'Cross-Origin-Opener-Policy': 'same-origin',
+  'Cross-Origin-Resource-Policy': 'same-origin',
+};
+
+const capturedPosts = [];
+
 const srv = http.createServer((req, res) => {
+  if (req.method === 'POST') {
+    const chunks = [];
+    req.on('data', (c) => chunks.push(c));
+    req.on('end', () => {
+      capturedPosts.push(Buffer.concat(chunks).toString('utf8'));
+      res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8', ...SECURITY_HEADERS });
+      res.end('OK');
+    });
+    return;
+  }
   const urlPath = decodeURIComponent((req.url || '/').split('?')[0]);
   const fp = path.join(SITE, urlPath === '/' ? 'index.html' : urlPath);
   if (!fs.existsSync(fp) || fs.statSync(fp).isDirectory()) {
-    res.writeHead(404);
+    res.writeHead(404, SECURITY_HEADERS);
     res.end('Not found');
     return;
   }
@@ -48,6 +71,7 @@ const srv = http.createServer((req, res) => {
         'Accept-Ranges': 'bytes',
         'Content-Length': String(end - start + 1),
         'Content-Type': ctype,
+        ...SECURITY_HEADERS,
       });
       fs.createReadStream(fp, { start, end }).pipe(res);
       return;
@@ -57,6 +81,7 @@ const srv = http.createServer((req, res) => {
     'Content-Type': ctype,
     'Content-Length': String(stat.size),
     'Accept-Ranges': 'bytes',
+    ...SECURITY_HEADERS,
   });
   fs.createReadStream(fp).pipe(res);
 });
@@ -233,6 +258,29 @@ try {
   if (!homeState.briefOpen || !homeState.menuOpen) throw new Error('Menu or Brief drawer toggle failed');
 
   await snap('v4-home-1440.png');
+
+  // End-to-end contact form test (anchor auto-open + Netlify POST serialization under strict CSP)
+  const formTest = await evalJs(`(async () => {
+    document.querySelector('a[href="#contact"]')?.click();
+    const drawerOpenFromCta = document.getElementById('brief-drawer')?.hidden === false;
+    document.getElementById('bf-name').value = 'Test Recruiter';
+    document.getElementById('bf-email').value = 'recruiter@example.com';
+    document.getElementById('bf-notes').value = 'UX role inquiry';
+    document.getElementById('brief-form').requestSubmit();
+    await new Promise((r) => setTimeout(r, 300));
+    const statusText = document.getElementById('brief-status')?.textContent || '';
+    document.getElementById('brief-toggle-btn').click();
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    return { drawerOpenFromCta, statusText };
+  })()`);
+  const lastPost = new URLSearchParams(capturedPosts[capturedPosts.length - 1] || '');
+  console.log('CONTACT FORM E2E:', JSON.stringify({ ...formTest, formName: lastPost.get('form-name'), name: lastPost.get('name'), email: lastPost.get('email') }));
+  if (!formTest.drawerOpenFromCta || !formTest.statusText.includes('Sent — thank you')) {
+    throw new Error(`Contact form UI failed: ${JSON.stringify(formTest)}`);
+  }
+  if (lastPost.get('form-name') !== 'contact' || lastPost.get('name') !== 'Test Recruiter' || lastPost.get('email') !== 'recruiter@example.com' || lastPost.get('notes') !== 'UX role inquiry') {
+    throw new Error(`Contact form payload mismatch: ${capturedPosts[capturedPosts.length - 1]}`);
+  }
 
   // Interactive Light Table check & screenshot
   await evalJs(`(() => { const el = document.getElementById('exhibition'); window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 48, behavior: 'instant' }); document.querySelector('[data-wall-mode="desk"]').click(); })()`);

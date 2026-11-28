@@ -3,12 +3,35 @@
 [build]
   publish = "site"
 
+[[redirects]]
+  from = "http://sumitgiri.com.np/*"
+  to = "https://sumitgiri.com.np/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://www.sumitgiri.com.np/*"
+  to = "https://sumitgiri.com.np/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.sumitgiri.com.np/*"
+  to = "https://sumitgiri.com.np/:splat"
+  status = 301
+  force = true
+
 [[headers]]
   for = "/*"
   [headers.values]
-    X-Frame-Options = "SAMEORIGIN"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests"
+    X-Frame-Options = "DENY"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    Cross-Origin-Opener-Policy = "same-origin"
+    Cross-Origin-Resource-Policy = "same-origin"
 
 [[headers]]
   for = "/assets/work/*"
