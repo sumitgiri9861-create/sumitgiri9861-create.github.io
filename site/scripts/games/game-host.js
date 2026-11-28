@@ -82,20 +82,22 @@ function ensureDialog() {
   return dlg;
 }
 
-export async function launchGame(gameId, triggerEl, rootPrefix = '') {
-  const loaders = {
-    'find-mum': () => import('./find-mum.js'),
-    'which-way': () => import('./which-way.js'),
-    'stop-scrolling': () => import('./stop-scrolling.js'),
-    'catch-126': () => import('./catch-126.js'),
-    'too-much-talking': () => import('./too-much-talking.js'),
-    'match-palette': () => import('./match-palette.js'),
-  };
-  const loader = loaders[gameId];
-  if (!loader) return;
-
-  const mod = await loader();
-  const game = mod.default;
+export async function launchGame(gameId, triggerEl, rootPrefix = '', preloadedGame = null) {
+  let game = preloadedGame;
+  if (!game) {
+    const loaders = {
+      'find-mum': () => import('./find-mum.js'),
+      'which-way': () => import('./which-way.js'),
+      'stop-scrolling': () => import('./stop-scrolling.js'),
+      'catch-126': () => import('./catch-126.js'),
+      'too-much-talking': () => import('./too-much-talking.js'),
+      'match-palette': () => import('./match-palette.js'),
+    };
+    const loader = loaders[gameId];
+    if (!loader) return;
+    const mod = await loader();
+    game = mod.default;
+  }
   const dlg = ensureDialog();
   const titleEl = dlg.querySelector('#game-dialog-title');
   const stepEl = dlg.querySelector('#game-head-step');

@@ -1021,13 +1021,17 @@ function initMagneticCta() {
 }
 
 function initMiniGames() {
+  const valid = new Set(['find-mum', 'which-way', 'stop-scrolling', 'catch-126', 'too-much-talking', 'match-palette']);
   document.addEventListener('click', async (e) => {
     const btn = e.target.closest('[data-game-launch]');
     if (!btn) return;
     const gameId = btn.dataset.gameLaunch;
-    if (!gameId) return;
-    const mod = await import('./games/game-host.js');
-    mod.launchGame(gameId, btn, ROOT);
+    if (!gameId || !valid.has(gameId)) return;
+    const [hostMod, gameMod] = await Promise.all([
+      import('./games/game-host.js'),
+      import(`./games/${gameId}.js`),
+    ]);
+    hostMod.launchGame(gameId, btn, ROOT, gameMod.default);
   });
 }
 
