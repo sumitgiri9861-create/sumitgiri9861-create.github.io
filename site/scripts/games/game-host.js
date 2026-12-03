@@ -67,7 +67,7 @@ function ensureDialog() {
     dlg.innerHTML = `
       <div class="game-head">
         <div>
-          <span class="mono" id="game-head-step" style="display:block;font-size:10px;opacity:0.85;">Story mini-game</span>
+          <span class="mono" id="game-head-step" style="display:block;font-size:12px;opacity:0.85;">Story mini-game</span>
           <h2 class="game-head__title" id="game-dialog-title">Loading…</h2>
         </div>
         <div style="display:flex;gap:8px;align-items:center;">

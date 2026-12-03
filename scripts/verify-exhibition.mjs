@@ -205,71 +205,55 @@ try {
   // 1. Desktop 1440x900 Home Checks & Screenshots
   await setViewport(1440, 900, false);
   await nav(`${base}/index.html`);
+  await evalJs(`document.getElementById('intro-curtain')?.classList.add('is-done');`);
 
   const homeState = await evalJs(`(() => {
-    const imgs = [...document.querySelectorAll('img')].filter((i) => !i.closest('dialog'));
-    const broken = imgs.filter((i) => { i.loading = 'eager'; return false; });
-    const dockDisplay = getComputedStyle(document.querySelector('.floating-dock')).display;
-    const featuredCards = document.querySelectorAll('#stories-featured .story-card').length;
-    const secondaryCards = document.querySelectorAll('#stories-secondary .story-card').length;
-    const visualStrip = document.querySelectorAll('#visual-work-strip .visual-strip-card').length;
-    const deskCount = document.querySelectorAll('#light-table-stage .desk-card').length;
-    const deskLabels = [...document.querySelectorAll('#light-table-stage .desk-card__foot span')].map((s) => s.textContent || '');
-    const deskFirstLabel = deskLabels[0] || '';
-    const deskSeventhLabel = deskLabels[6] || '';
+    const collageCards = document.querySelectorAll('#collage-stories .collage-card').length;
+    const skillsCount = document.querySelectorAll('#skills-wall .skill-word').length;
+    const hasEnvelope = Boolean(document.getElementById('floating-envelope'));
+    const hasMenuBtn = Boolean(document.querySelector('[data-menu-open]'));
+    const hasWatermark = document.querySelector('.footer-watermark')?.textContent?.includes('FIND THEIR WAY');
     const footerText = document.querySelector('.site-footer')?.textContent || '';
     const badText = /gillian|bkt \d|studio details:|software as a gift|ktm care|vessel|sandesh|yaminesh|harshada|sahas|\balex\b/i.test(document.body.innerText);
     return {
-      dockDisplay,
-      featuredCards,
-      secondaryCards,
-      visualStrip,
-      deskCount,
-      deskFirstLabel,
-      deskSeventhLabel,
-      hasAtkinsonFooter: footerText.includes('Atkinson Hyperlegible'),
+      collageCards,
+      skillsCount,
+      hasEnvelope,
+      hasMenuBtn,
+      hasWatermark,
+      hasBristolFooter: footerText.includes('handmade in Bristol'),
       badText,
       sw: document.documentElement.scrollWidth,
       iw: window.innerWidth,
     };
   })()`);
   console.log('HOME 1440:', JSON.stringify(homeState));
-  if (homeState.dockDisplay !== 'none' || homeState.featuredCards !== 1 || homeState.secondaryCards !== 4 || homeState.visualStrip !== 4 || homeState.deskCount !== 10 || !homeState.deskFirstLabel.startsWith('01 ·') || !homeState.deskSeventhLabel.includes('Blood Bruise') || !homeState.hasAtkinsonFooter || homeState.badText || homeState.sw > homeState.iw) {
+  if (homeState.collageCards !== 6 || homeState.skillsCount !== 6 || !homeState.hasEnvelope || !homeState.hasMenuBtn || !homeState.hasWatermark || !homeState.hasBristolFooter || homeState.badText || homeState.sw > homeState.iw) {
     throw new Error(`Home 1440 failed: ${JSON.stringify(homeState)}`);
   }
 
   await runAxe('Home desktop');
   await snap('v9-home-hero-1440.png');
+  await evalJs(`document.getElementById('skills-split')?.scrollIntoView({ behavior: 'instant' });`);
+  await wait(300);
+  await snap('v9-home-split-1440.png');
   await evalJs(`document.getElementById('stories')?.scrollIntoView({ behavior: 'instant' });`);
   await wait(300);
   await snap('v9-home-stories-1440.png');
-  await evalJs(`document.getElementById('playground')?.scrollIntoView({ behavior: 'instant' });`);
+  await evalJs(`document.getElementById('contact')?.scrollIntoView({ behavior: 'instant' });`);
   await wait(300);
-  await snap('v9-home-playground-1440.png');
+  await snap('v9-home-contact-1440.png');
 
-  // Test interactive modules + Netlify POST
+  // Test fullscreen menu, Find Mum 3-mission game + skip, motion toggle, and Netlify form POST
+  await evalJs(`window.scrollTo({ top: 0, behavior: 'instant' });`);
+  await evalJs(`document.querySelector('[data-menu-open]')?.click();`);
+  await wait(200);
+  await snap('v9-fullscreen-menu-1440.png');
+  await runAxe('Fullscreen menu open');
+  await evalJs(`document.querySelector('[data-menu-close]')?.click();`);
+  await wait(150);
+
   const interState = await evalJs(`(async () => {
-    document.querySelector('[data-island-lvl="L3"]')?.click();
-    const l3Code = document.querySelector('[data-island-code]')?.textContent;
-    const holdBtn = document.getElementById('hold-unlock-btn');
-    holdBtn?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
-    const holdText = document.getElementById('hold-unlock-label')?.textContent;
-
-    document.querySelector('[data-wcag-preset="cobalt"]')?.click();
-    const cobaltRatio = document.getElementById('wcag-ratio-num')?.textContent;
-    const zoomInput = document.getElementById('wcag-zoom-range');
-    if (zoomInput) {
-      zoomInput.value = '150';
-      zoomInput.dispatchEvent(new Event('input', { bubbles: true }));
-    }
-    const zoomLabel = document.getElementById('wcag-zoom-label')?.textContent;
-    document.getElementById('wcag-targets-btn')?.click();
-    const targetsOn = document.getElementById('wcag-preview')?.classList.contains('show-targets') || false;
-    const hasDemoBtn = Boolean(document.querySelector('#wcag-preview .wcag-demo-btn'));
-    document.getElementById('sky-toggle-btn')?.click();
-    const sky = document.getElementById('human-story')?.dataset.sky;
-    document.getElementById('sky-toggle-btn')?.click();
-
     document.getElementById('bf-name').value = 'Recruiter Test';
     document.getElementById('bf-email').value = 'uk@example.com';
     document.getElementById('bf-notes').value = '20-week UX placement check.';
@@ -284,36 +268,39 @@ try {
     const motionRestored = document.documentElement.dataset.motion;
 
     document.querySelector('[data-game-launch="find-mum"]')?.click();
-    await new Promise((r) => setTimeout(r, 350));
+    await new Promise((r) => setTimeout(r, 400));
     const gameOpen = Boolean(document.getElementById('game-dialog')?.open);
+    const introHasText = (document.getElementById('game-body')?.textContent || '').includes('tap my face');
     document.getElementById('game-skip-btn')?.click();
     await new Promise((r) => setTimeout(r, 100));
     const gameInsight = document.getElementById('game-body')?.textContent || '';
     const eggText = document.getElementById('egg-counter')?.textContent || '';
-    return { l3Code, holdText, cobaltRatio, zoomLabel, targetsOn, hasDemoBtn, sky, status, motionAfterClick, motionRestored, gameOpen, hasInsight: gameInsight.includes('never moves'), eggText };
+    return { status, motionAfterClick, motionRestored, gameOpen, introHasText, hasInsight: gameInsight.includes('never moves'), eggText };
   })()`);
   console.log('INTERACTIVE 1440:', JSON.stringify(interState));
-  if (!interState.l3Code?.includes('Step 3') || interState.zoomLabel !== '150%' || !interState.targetsOn || !interState.hasDemoBtn || !interState.status?.includes('Sent') || capturedPosts.length !== 1 || interState.motionAfterClick !== 'reduce' || interState.motionRestored !== 'full' || !interState.gameOpen || !interState.hasInsight || !interState.eggText.includes('Found:')) {
+  if (!interState.status?.includes('Sent') || capturedPosts.length !== 1 || interState.motionAfterClick !== 'reduce' || interState.motionRestored !== 'full' || !interState.gameOpen || !interState.introHasText || !interState.hasInsight || !interState.eggText.includes('Missions:')) {
     throw new Error(`Home interactive checks failed: ${JSON.stringify(interState)}`);
   }
-  await runAxe('Home + mini-game modal open');
+  await snap('v9-find-mum-1440.png');
+  await runAxe('Home + Find Mum modal open');
   await evalJs(`document.getElementById('game-close-btn')?.click();`);
 
-  // 2. Check tablet (768x1024), 390x844, 375x844 Home overflow + mobile bottom bar + 44px targets
-  for (const [w, h, mob] of [[768, 1024, false], [390, 844, true], [375, 844, true]]) {
+  // 2. Check tablet (768x1024), 390x844, 375x844, 320x700 Home overflow + 44px targets
+  for (const [w, h, mob] of [[768, 1024, false], [390, 844, true], [375, 844, true], [320, 700, true]]) {
     await setViewport(w, h, mob);
     const mState = await evalJs(`(() => {
-      const dockLinks = [...document.querySelectorAll('.floating-dock__links a')];
-      const dockDisplay = getComputedStyle(document.querySelector('.floating-dock')).display;
-      const minH = dockLinks.reduce((m, a) => Math.min(m, a.getBoundingClientRect().height), 999);
-      return { sw: document.documentElement.scrollWidth, iw: window.innerWidth, dockDisplay, minH };
+      const env = document.getElementById('floating-envelope');
+      const er = env ? env.getBoundingClientRect() : { width: 0, height: 0 };
+      return { sw: document.documentElement.scrollWidth, iw: window.innerWidth, envW: er.width, envH: er.height };
     })()`);
     console.log(`HOME ${w}x${h}:`, JSON.stringify(mState));
     if (mState.sw > mState.iw) throw new Error(`Overflow on Home ${w}x${h}`);
-    if (w <= 768 && (mState.dockDisplay === 'none' || mState.minH < 43)) {
-      throw new Error(`Mobile dock check failed at ${w}: ${JSON.stringify(mState)}`);
+    if (mState.envW < 44 || mState.envH < 44) throw new Error(`Envelope touch target too small at ${w}`);
+    if (w === 375) {
+      await evalJs(`window.scrollTo({ top: 0, behavior: 'instant' });`);
+      await wait(150);
+      await snap('v9-home-375.png');
     }
-    if (w === 375) await snap('v9-home-375.png');
   }
 
   // 3. Work page (Brand first, Personal second, no dimensions, Wall mockup, viewer)
