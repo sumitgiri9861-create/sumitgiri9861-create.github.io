@@ -212,6 +212,7 @@ function initHeroStage(viewer, markEgg) {
   const imgEl = document.getElementById('hero-reel-img');
   const counterEl = document.getElementById('hero-reel-counter');
   const titleEl = document.getElementById('hero-reel-title');
+  const linkEl = document.getElementById('hero-reel-link');
   const prevBtn = document.getElementById('hero-reel-prev');
   const nextBtn = document.getElementById('hero-reel-next');
   const pauseBtn = document.getElementById('hero-reel-pause');
@@ -222,26 +223,36 @@ function initHeroStage(viewer, markEgg) {
       src: 'assets/ux/homescreen-hero.webp',
       alt: 'Homescreen+ tablet interface designed to keep family photos fixed for people with dementia',
       title: 'Homescreen+ · Tablet UI for Dementia',
+      href: 'case-studies/homescreen/',
+      cta: 'Study →',
     },
     {
       src: 'assets/ux/drift-hero.webp',
       alt: 'Drift Dynamic Island stopping cues concept on iPhone',
       title: 'Drift · Dynamic Island Stopping Cues',
+      href: '#drift-toy',
+      cta: 'Try live →',
     },
     {
       src: 'assets/work/tattva-jaggery-packaging.webp',
       alt: 'Tattva Farms 600g jaggery powder flavour-coded packaging system',
       title: 'Tattva Farms · Packaging System',
+      href: 'work.html#tattva-jaggery-packaging',
+      cta: 'Inspect →',
     },
     {
       src: 'assets/work/gdrive-print-soaltee-magazine.webp',
       alt: 'Soaltee Hotels wedding print spread across six Nepal properties',
       title: 'Soaltee Hotels · Wedding Print Spread',
+      href: 'work.html#soaltee-magazine',
+      cta: 'Inspect →',
     },
     {
       src: 'assets/work/namaste-pay-brochure.webp',
       alt: 'Namaste Pay bilingual digital wallet print trifold brochure',
       title: 'Namaste Pay · Fintech Brochure',
+      href: 'work.html#namaste-pay-brochure',
+      cta: 'Inspect →',
     },
   ];
 
@@ -256,6 +267,10 @@ function initHeroStage(viewer, markEgg) {
     imgEl.alt = s.alt;
     if (counterEl) counterEl.textContent = `${String(idx + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
     if (titleEl) titleEl.textContent = s.title;
+    if (linkEl) {
+      linkEl.href = s.href.startsWith('#') ? s.href : assetUrl(s.href);
+      linkEl.textContent = s.cta || 'Open →';
+    }
   };
 
   const syncTimer = () => {
@@ -1138,18 +1153,260 @@ function initLiveClock() {
   setInterval(tick, 30000);
 }
 
+const VALID_GAMES = new Set([
+  'find-mum',
+  'which-way',
+  'stop-scrolling',
+  'catch-126',
+  'too-much-talking',
+  'match-palette',
+]);
+
+async function launchPortfolioGame(gameId, triggerEl) {
+  if (!gameId || !VALID_GAMES.has(gameId)) return;
+  const [hostMod, gameMod] = await Promise.all([
+    import('./games/game-host.js'),
+    import(`./games/${gameId}.js`),
+  ]);
+  hostMod.launchGame(gameId, triggerEl, ROOT, gameMod.default);
+}
+
+function initFoilToy() {
+  const card = document.getElementById('foil-card');
+  const finishLabel = document.getElementById('foil-finish-label');
+  const finishBtns = [...document.querySelectorAll('[data-foil-finish]')];
+  if (!card) return;
+
+  const LABELS = {
+    cotton: 'Matte Cotton',
+    foil: 'Holographic Foil',
+    emboss: 'Dark Emboss',
+  };
+
+  finishBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const f = btn.dataset.foilFinish || 'foil';
+      card.dataset.finish = f;
+      if (finishLabel) finishLabel.textContent = LABELS[f] || f;
+      finishBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+    });
+  });
+
+  if (!window.matchMedia?.('(hover: hover) and (pointer: fine)')?.matches) return;
+  let raf = 0;
+  card.addEventListener('pointermove', (e) => {
+    if (getMotionReduced()) return;
+    if (raf) cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(() => {
+      const r = card.getBoundingClientRect();
+      const px = Math.max(0, Math.min(1, (e.clientX - r.left) / Math.max(1, r.width)));
+      const py = Math.max(0, Math.min(1, (e.clientY - r.top) / Math.max(1, r.height)));
+      card.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`);
+      card.style.setProperty('--my', `${(py * 100).toFixed(1)}%`);
+      card.style.setProperty('--rx', `${((0.5 - py) * 7).toFixed(2)}deg`);
+      card.style.setProperty('--ry', `${((px - 0.5) * 9).toFixed(2)}deg`);
+    });
+  });
+  card.addEventListener('pointerleave', () => {
+    card.style.setProperty('--rx', '0deg');
+    card.style.setProperty('--ry', '0deg');
+    card.style.setProperty('--mx', '50%');
+    card.style.setProperty('--my', '40%');
+  });
+}
+
+function initCommandPalette() {
+  let dlg = null;
+  let inputEl = null;
+  let listEl = null;
+  let triggerEl = null;
+  let activeIdx = 0;
+  let filtered = [];
+
+  const jumpProto = (id, tabKey) => {
+    const stack = document.getElementById('playground-stack');
+    if (!stack) {
+      window.location.href = assetUrl(`index.html#${id}`);
+      return;
+    }
+    if (tabKey) {
+      stack.dataset.mobileToy = tabKey;
+      document.querySelectorAll('[data-play-tab]').forEach((b) => {
+        b.setAttribute('aria-selected', String(b.dataset.playTab === tabKey));
+      });
+    }
+    document.getElementById(id)?.scrollIntoView({ behavior: getMotionReduced() ? 'instant' : 'smooth' });
+  };
+
+  const COMMANDS = [
+    { group: 'Live Prototypes', label: 'Drift: Dynamic Island stopping cues', tag: 'Prototype 01', run: () => jumpProto('drift-toy', 'drift') },
+    { group: 'Live Prototypes', label: 'Contrast & dyslexia colour checker', tag: 'Prototype 02', run: () => jumpProto('toy-wcag', 'wcag') },
+    { group: 'Live Prototypes', label: 'Print & brand tactile studio desk', tag: 'Prototype 03', run: () => jumpProto('studio-desk', 'desk') },
+    { group: 'Live Prototypes', label: 'Tactile paper & foil sheen study', tag: 'Prototype 04', run: () => jumpProto('foil-toy', 'foil') },
+
+    { group: 'Playable UX Demos', label: 'Play Find Mum (Homescreen+)', tag: 'Mini-game', run: (trig) => launchPortfolioGame('find-mum', trig) },
+    { group: 'Playable UX Demos', label: 'Play Which Way? (Navigating the City)', tag: 'Mini-game', run: (trig) => launchPortfolioGame('which-way', trig) },
+    { group: 'Playable UX Demos', label: 'Play Stop Scrolling (Drift)', tag: 'Mini-game', run: (trig) => launchPortfolioGame('stop-scrolling', trig) },
+    { group: 'Playable UX Demos', label: 'Play Catch the 126 (AccoBus)', tag: 'Mini-game', run: (trig) => launchPortfolioGame('catch-126', trig) },
+    { group: 'Playable UX Demos', label: 'Play Too Much Talking (Dissertation)', tag: 'Mini-game', run: (trig) => launchPortfolioGame('too-much-talking', trig) },
+    { group: 'Playable UX Demos', label: 'Play Match the Palette (Visual Work)', tag: 'Mini-game', run: (trig) => launchPortfolioGame('match-palette', trig) },
+
+    { group: 'Case Studies & Work', label: 'Homescreen+: dementia tablet home screen', tag: '2nd place BCU', run: () => { window.location.href = assetUrl('case-studies/homescreen/'); } },
+    { group: 'Case Studies & Work', label: 'Navigating the City: map vs AR vs audio', tag: '18 walks', run: () => { window.location.href = assetUrl('case-studies/navigating-the-city/'); } },
+    { group: 'Case Studies & Work', label: 'Spoken street alerts (MSc Dissertation)', tag: 'Voice UX', run: () => { window.location.href = assetUrl('case-studies/dissertation/'); } },
+    { group: 'Case Studies & Work', label: 'AccoBus: WCAG 2.2 AAA bus ticketing', tag: 'SUS 76.7', run: () => { window.location.href = assetUrl('case-studies/accobus/'); } },
+    { group: 'Case Studies & Work', label: 'Drift: stopping cues without blocking', tag: 'iOS UI', run: () => { window.location.href = assetUrl('case-studies/drift/'); } },
+    { group: 'Case Studies & Work', label: 'Visual work archive (34 pieces)', tag: 'Brand & Print', run: () => { window.location.href = assetUrl('work.html'); } },
+    { group: 'Case Studies & Work', label: 'Clicked on my phone', tag: 'Photos', run: () => { window.location.href = assetUrl('photos.html'); } },
+
+    { group: 'Quick Actions', label: 'Toggle Motion (On / Reduced)', tag: 'Accessibility', run: () => document.getElementById('motion-toggle')?.click() },
+    {
+      group: 'Quick Actions',
+      label: 'Toggle Daylight / Dusk mode',
+      tag: 'Theme',
+      run: () => {
+        const skyBtn = document.getElementById('sky-toggle-btn');
+        if (skyBtn) {
+          skyBtn.click();
+          document.getElementById('human-story')?.scrollIntoView({ behavior: getMotionReduced() ? 'instant' : 'smooth' });
+        } else {
+          window.location.href = assetUrl('index.html#human-story');
+        }
+      },
+    },
+    { group: 'Quick Actions', label: 'Copy email (sumitgiri9861@gmail.com)', tag: 'Contact', run: () => navigator.clipboard?.writeText(STUDIO.email) },
+    { group: 'Quick Actions', label: 'Open CV (PDF)', tag: 'Resume', run: () => window.open(assetUrl('assets/cv/Sumit-Raj-Giri-CV.pdf'), '_blank', 'noopener,noreferrer') },
+  ];
+
+  const ensurePalette = () => {
+    if (dlg) return dlg;
+    dlg = document.createElement('dialog');
+    dlg.id = 'cmd-palette';
+    dlg.className = 'cmd-dialog';
+    dlg.setAttribute('aria-label', 'Command menu');
+    dlg.innerHTML = `
+      <div class="cmd-head">
+        <label class="sr-only" for="cmd-input">Search prototypes, case studies, and actions</label>
+        <input class="cmd-input" id="cmd-input" type="search" placeholder="Jump to a prototype, mini-game, case study, or action..." autocomplete="off">
+        <button class="cmd-close" type="button" id="cmd-close-btn">Esc</button>
+      </div>
+      <div class="cmd-list" id="cmd-list" role="listbox" aria-label="Command results"></div>
+    `;
+    document.body.appendChild(dlg);
+    inputEl = dlg.querySelector('#cmd-input');
+    listEl = dlg.querySelector('#cmd-list');
+
+    dlg.querySelector('#cmd-close-btn')?.addEventListener('click', closePalette);
+    dlg.addEventListener('cancel', (e) => { e.preventDefault(); closePalette(); });
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) closePalette(); });
+
+    inputEl.addEventListener('input', () => {
+      activeIdx = 0;
+      renderList();
+    });
+
+    inputEl.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        if (filtered.length) {
+          activeIdx = (activeIdx + 1) % filtered.length;
+          renderList();
+        }
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (filtered.length) {
+          activeIdx = (activeIdx - 1 + filtered.length) % filtered.length;
+          renderList();
+        }
+      } else if (e.key === 'Enter' && filtered[activeIdx]) {
+        e.preventDefault();
+        runCommand(filtered[activeIdx]);
+      }
+    });
+
+    listEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-cmd-idx]');
+      if (!btn) return;
+      const item = filtered[Number(btn.dataset.cmdIdx)];
+      if (item) runCommand(item);
+    });
+
+    return dlg;
+  };
+
+  const renderList = () => {
+    if (!listEl) return;
+    const q = (inputEl?.value || '').trim().toLowerCase();
+    filtered = q
+      ? COMMANDS.filter((c) => `${c.group} ${c.label} ${c.tag}`.toLowerCase().includes(q))
+      : COMMANDS;
+    if (activeIdx >= filtered.length) activeIdx = 0;
+
+    if (!filtered.length) {
+      listEl.innerHTML = '<div class="cmd-group-label">No matching commands</div>';
+      return;
+    }
+
+    let lastGroup = '';
+    listEl.innerHTML = filtered.map((c, i) => {
+      const heading = c.group !== lastGroup ? `<div class="cmd-group-label" role="presentation">${c.group}</div>` : '';
+      lastGroup = c.group;
+      const isAct = i === activeIdx;
+      return `${heading}<button class="cmd-item${isAct ? ' is-active' : ''}" type="button" role="option" aria-selected="${isAct}" data-cmd-idx="${i}"><span>${c.label}</span><span class="cmd-item__tag">${c.tag}</span></button>`;
+    }).join('');
+    const activeEl = listEl.querySelector('.cmd-item.is-active');
+    if (activeEl) {
+      const top = activeEl.offsetTop;
+      const bot = top + activeEl.offsetHeight;
+      if (top < listEl.scrollTop) listEl.scrollTop = top;
+      else if (bot > listEl.scrollTop + listEl.clientHeight) listEl.scrollTop = bot - listEl.clientHeight;
+    }
+  };
+
+  const closePalette = () => {
+    if (!dlg) return;
+    if (dlg.open) dlg.close();
+    if (triggerEl && typeof triggerEl.focus === 'function') {
+      triggerEl.focus({ preventScroll: true });
+    }
+  };
+
+  const runCommand = (item) => {
+    const backTo = triggerEl;
+    if (dlg?.open) dlg.close();
+    item.run(backTo);
+  };
+
+  const openPalette = (trig = document.activeElement) => {
+    triggerEl = trig;
+    const modal = ensurePalette();
+    activeIdx = 0;
+    inputEl.value = '';
+    renderList();
+    if (!modal.open) modal.showModal();
+    inputEl.focus();
+  };
+
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-cmd-open]');
+    if (btn) openPalette(btn);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      if (dlg?.open) closePalette();
+      else openPalette(document.activeElement);
+    }
+  });
+}
+
 function initMiniGames() {
-  const valid = new Set(['find-mum', 'which-way', 'stop-scrolling', 'catch-126', 'too-much-talking', 'match-palette']);
-  document.addEventListener('click', async (e) => {
+  document.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-game-launch]');
     if (!btn) return;
     const gameId = btn.dataset.gameLaunch;
-    if (!gameId || !valid.has(gameId)) return;
-    const [hostMod, gameMod] = await Promise.all([
-      import('./games/game-host.js'),
-      import(`./games/${gameId}.js`),
-    ]);
-    hostMod.launchGame(gameId, btn, ROOT, gameMod.default);
+    launchPortfolioGame(gameId, btn);
   });
 }
 
@@ -1165,6 +1422,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initDriftToy(markEgg);
   initWcagGiftTool(markEgg);
   initStudioDesk(viewer);
+  initFoilToy();
   initHumanFieldStudio(viewer, markEgg);
   initCaseStudyInteractive(viewer);
   initArchiveCatalog(viewer);
@@ -1172,6 +1430,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initRevealObserver();
   initMagneticCta();
   initLiveClock();
+  initCommandPalette();
   initMiniGames();
   tracker.syncCounter();
 

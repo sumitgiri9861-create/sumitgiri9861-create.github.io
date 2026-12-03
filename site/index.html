@@ -56,6 +56,7 @@
     </div>
 
     <div class="header-actions">
+      <button class="pill-btn pill-btn--ghost mono" id="cmd-open-btn" data-cmd-open type="button" title="Command menu (Cmd+K)" aria-label="&#8984;K — Open command menu">&#8984;K</button>
       <button class="pill-btn pill-btn--ghost mono" id="motion-toggle" data-motion-toggle type="button" aria-pressed="false">Motion: <span data-motion-label>On</span></button>
       <a class="pill-btn pill-btn--dark" href="#contact">Get in touch</a>
       <button class="pill-btn mobile-menu-btn" type="button" data-menu-open aria-expanded="false" aria-controls="nav-drawer">Menu</button>
@@ -97,6 +98,7 @@
           <strong class="hero-reel__title" id="hero-reel-title">Homescreen+ &middot; Tablet UI for Dementia</strong>
         </div>
         <div class="hero-reel__nav">
+          <a class="hero-reel__btn" id="hero-reel-link" href="case-studies/homescreen/">Open &rarr;</a>
           <button class="hero-reel__btn" type="button" id="hero-reel-prev" aria-label="Previous showreel slide">&larr;</button>
           <button class="hero-reel__btn" type="button" id="hero-reel-pause" aria-pressed="false">Pause</button>
           <button class="hero-reel__btn" type="button" id="hero-reel-next" aria-label="Next showreel slide">&rarr;</button>
@@ -119,13 +121,13 @@
       </p>
       <div class="hero__actions">
         <a class="pill-btn pill-btn--dark" href="#stories">Selected work &darr;</a>
-        <a class="pill-btn" href="assets/cv/Sumit-Raj-Giri-CV.pdf" target="_blank" rel="noopener noreferrer">Download CV (PDF)</a>
+        <a class="pill-btn" href="#playground">Try live prototypes</a>
       </div>
     </div>
 
     <div class="hero-scroll-cues" aria-hidden="true">
-      <span>&darr; Scroll for selected work</span>
-      <span>Case studies &amp; live prototypes &darr;</span>
+      <span>&darr; Scroll for work &amp; live playground</span>
+      <span>Press &#8984;K to jump anywhere</span>
     </div>
   </section>
 
@@ -135,7 +137,7 @@
       <div>
         <p class="section-kicker">Selected work</p>
         <h2 class="section-title reveal" id="stories-h">Case studies</h2>
-        <p class="section-desc" style="margin-top:8px;">Five projects from my MSc. Four of them ask the same question: what happens when a screen, a map or a menu stops helping someone find their way?</p>
+        <p class="section-desc" style="margin-top:8px;">Five MSc projects — play the 45-second interactive demo or open the full study.</p>
       </div>
       <div class="stories-controls">
         <a class="pill-btn" href="case-studies.html">All 5 case studies</a>
@@ -168,14 +170,15 @@
       <div>
         <p class="section-kicker">Interactive prototypes</p>
         <h2 class="section-title reveal" id="play-h">Try it yourself</h2>
-        <p class="section-desc" style="margin-top:8px;">Three small prototypes and tactile work running live in your browser.</p>
+        <p class="section-desc" style="margin-top:8px;">Four interactive prototypes and tactile micro-interactions running live in your browser.</p>
       </div>
     </div>
 
     <div class="play-mobile-tabs" role="tablist" aria-label="Switch prototype">
-      <button type="button" role="tab" data-play-tab="drift" aria-selected="true">Drift cues</button>
-      <button type="button" role="tab" data-play-tab="wcag" aria-selected="false">Colour checker</button>
-      <button type="button" role="tab" data-play-tab="desk" aria-selected="false">Print table</button>
+      <button type="button" role="tab" data-play-tab="drift" aria-selected="true">Drift</button>
+      <button type="button" role="tab" data-play-tab="wcag" aria-selected="false">Contrast</button>
+      <button type="button" role="tab" data-play-tab="desk" aria-selected="false">Prints</button>
+      <button type="button" role="tab" data-play-tab="foil" aria-selected="false">Foil</button>
     </div>
 
     <div class="playground-stack" id="playground-stack" data-mobile-toy="drift">
@@ -344,6 +347,44 @@
         </div>
 
         <div class="light-table-stage" id="light-table-stage" aria-label="Interactive print and poster table"></div>
+      </article>
+
+      <!-- TOY 4: TACTILE PAPER & FOIL MICRO-INTERACTION -->
+      <article class="play-module" id="foil-toy" data-toy="foil">
+        <div class="play-module__top">
+          <div>
+            <span class="play-module__index">04</span>
+            <h3 class="play-module__title">Micro-interaction: tactile paper &amp; foil sheen</h3>
+            <p class="play-module__sub">A 15-second surface experiment inspired by print craft. Move your cursor across the specimen card or switch paper finishes.</p>
+            <div class="topic-pills" style="margin-top:10px;">
+              <span class="topic-pill">Micro-interaction</span>
+              <span class="topic-pill">Print Finish</span>
+            </div>
+          </div>
+          <div class="foil-controls" role="group" aria-label="Select specimen paper finish">
+            <button class="pill-btn" type="button" data-foil-finish="cotton" aria-pressed="false">Matte Cotton</button>
+            <button class="pill-btn" type="button" data-foil-finish="foil" aria-pressed="true">Holographic Foil</button>
+            <button class="pill-btn" type="button" data-foil-finish="emboss" aria-pressed="false">Dark Emboss</button>
+          </div>
+        </div>
+
+        <div class="foil-stage" id="foil-stage">
+          <div class="foil-card" id="foil-card" data-finish="foil">
+            <div class="foil-card__glint" aria-hidden="true"></div>
+            <div class="foil-card__top">
+              <span class="mono">SPECIMEN 04 &middot; PRINT CRAFT</span>
+              <span class="mono" id="foil-finish-label">Holographic Foil</span>
+            </div>
+            <div class="foil-card__mid">
+              <strong>Sumit Raj Giri</strong>
+              <span>4 years print &amp; packaging &middot; MSc UX @ BCU</span>
+            </div>
+            <div class="foil-card__foot mono">
+              <span>Bricolage / Atkinson / IBM Plex</span>
+              <span>WCAG 2.2 AAA</span>
+            </div>
+          </div>
+        </div>
       </article>
     </div>
   </section>
