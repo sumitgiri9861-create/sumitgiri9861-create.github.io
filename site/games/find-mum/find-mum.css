@@ -1,5 +1,22 @@
 /* Find Mum — Lazy-Loaded 2D Storybook Mini-Game Styles (Dark Sky + Sun) */
+@font-face {
+  font-family: 'Shantell Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../../assets/fonts/shantell-sans-400.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Shantell Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../../assets/fonts/shantell-sans-600.woff2') format('woff2');
+}
+
 .fm-dialog {
+  --font-hand: 'Shantell Sans', cursive, sans-serif;
   width: min(860px, calc(100vw - 24px));
   max-height: 92dvh;
   margin: auto;
@@ -29,10 +46,11 @@
 
 .fm-head__title {
   margin: 0;
-  font-family: var(--font-display, 'Anton', sans-serif);
-  font-size: clamp(22px, 2.8vw, 32px);
-  line-height: 1;
-  text-transform: uppercase;
+  font-family: var(--font-sans, 'Atkinson Hyperlegible', sans-serif);
+  font-size: clamp(22px, 2.4vw, 28px);
+  font-weight: 700;
+  line-height: 1.1;
+  text-transform: none;
   color: var(--sun, #FFD23F);
 }
 

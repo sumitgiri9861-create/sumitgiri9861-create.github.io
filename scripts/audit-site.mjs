@@ -165,8 +165,8 @@ for (const page of PAGES) {
   }
 }
 
-// 4. Scan works-data.js + exhibition.js + exhibition.css for all local asset references and forbidden strings
-for (const codeRel of ['scripts/works-data.js', 'scripts/exhibition.js', 'styles/exhibition.css']) {
+// 4. Scan works-data.js + exhibition.js + exhibition.css + find-mum.css for all local asset references and forbidden strings
+for (const codeRel of ['scripts/works-data.js', 'scripts/exhibition.js', 'styles/exhibition.css', 'games/find-mum/find-mum.css']) {
   const codePath = path.join(SITE, codeRel);
   if (!fs.existsSync(codePath)) {
     errors.push(`Missing site/${codeRel}`);
@@ -179,7 +179,7 @@ for (const codeRel of ['scripts/works-data.js', 'scripts/exhibition.js', 'styles
       errors.push(`Forbidden or sensitive term "${pat}" found in site/${codeRel}`);
     }
   }
-  for (const m of src.matchAll(/(?:\.\.\/)?assets\/(?:work|ux|personal|video|fonts|cv)\/[a-zA-Z0-9_./-]+\.(?:jpg|jpeg|png|webp|mp4|woff2|pdf|svg)/gi)) {
+  for (const m of src.matchAll(/(?:\.\.\/)*assets\/(?:work|ux|personal|video|fonts|cv)\/[a-zA-Z0-9_./-]+\.(?:jpg|jpeg|png|webp|mp4|woff2|pdf|svg)/gi)) {
     const token = m[0];
     recordLocalRef(token, `site/${codeRel}`, token.startsWith('../') ? path.dirname(codePath) : SITE);
   }

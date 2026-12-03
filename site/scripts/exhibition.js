@@ -1190,19 +1190,11 @@ async function launchPortfolioGame(gameId, triggerEl) {
 }
 
 function initDarkChoreography() {
-  // Floating envelope button & Back to top
-  const envBtn = document.getElementById('floating-envelope');
-  if (envBtn && envBtn.tagName === 'BUTTON') {
-    envBtn.addEventListener('click', () => {
-      document.getElementById('contact')?.scrollIntoView({ behavior: getMotionReduced() ? 'instant' : 'smooth' });
-      setTimeout(() => document.getElementById('bf-name')?.focus({ preventScroll: true }), 260);
-    });
-  }
   document.getElementById('back-to-top-btn')?.addEventListener('click', () => {
     window.scrollTo({ top: 0, behavior: getMotionReduced() ? 'instant' : 'smooth' });
   });
 
-  // Intro sky-blue line curtain (first visit in session only, <= 900ms, full motion only)
+  // Intro sky-blue line curtain (first visit in session only, <= 600ms, full motion only)
   const curtain = document.getElementById('intro-curtain');
   const line = document.getElementById('intro-curtain-line');
   if (curtain && !getMotionReduced()) {
@@ -1225,51 +1217,6 @@ function initDarkChoreography() {
         setTimeout(finishIntro, 560);
       }
     }
-  }
-
-  // Skills scroll-focus blur (desktop + full motion only)
-  const skills = [...document.querySelectorAll('.skill-word')];
-  if (skills.length && !getMotionReduced() && window.innerWidth > 900) {
-    const updateSharp = () => {
-      if (getMotionReduced()) {
-        skills.forEach((s) => s.classList.add('is-sharp'));
-        return;
-      }
-      const mid = window.innerHeight * 0.5;
-      let best = skills[0];
-      let bestDist = Infinity;
-      for (const s of skills) {
-        const r = s.getBoundingClientRect();
-        const dist = Math.abs((r.top + r.height / 2) - mid);
-        if (dist < bestDist) {
-          bestDist = dist;
-          best = s;
-        }
-      }
-      skills.forEach((s) => s.classList.toggle('is-sharp', s === best));
-    };
-    window.addEventListener('scroll', updateSharp, { passive: true });
-    updateSharp();
-  } else {
-    skills.forEach((s) => s.classList.add('is-sharp'));
-  }
-
-  // GSAP + ScrollTrigger quote draw-on & subtle card reveals
-  if (!window.gsap || !window.ScrollTrigger || getMotionReduced()) return;
-  window.gsap.registerPlugin(window.ScrollTrigger);
-
-  const drawPath = document.getElementById('quote-draw-path');
-  if (drawPath) {
-    window.gsap.fromTo(
-      drawPath,
-      { strokeDashoffset: 520 },
-      {
-        strokeDashoffset: 0,
-        duration: 0.9,
-        ease: 'power3.out',
-        scrollTrigger: { trigger: drawPath, start: 'top 84%', once: true },
-      }
-    );
   }
 }
 
