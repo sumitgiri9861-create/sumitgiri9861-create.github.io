@@ -1,0 +1,248 @@
+/* Find Mum — Lazy-Loaded 2D Storybook Mini-Game Styles (Dark Sky + Sun) */
+.fm-dialog {
+  width: min(860px, calc(100vw - 24px));
+  max-height: 92dvh;
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--line-strong, #4A4F5A);
+  border-radius: 20px;
+  background: var(--bg-2, #16181D);
+  color: var(--ink, #F2F1EC);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72);
+  overflow: hidden;
+}
+
+.fm-dialog::backdrop {
+  background: rgba(10, 11, 14, 0.84);
+}
+
+.fm-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px 14px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--line, #2A2D34);
+  background: var(--bg, #0E0F12);
+}
+
+.fm-head__title {
+  margin: 0;
+  font-family: var(--font-display, 'Anton', sans-serif);
+  font-size: clamp(22px, 2.8vw, 32px);
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--sun, #FFD23F);
+}
+
+.fm-head__controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.fm-body {
+  padding: 18px;
+  display: grid;
+  gap: 16px;
+  max-height: calc(92dvh - 82px);
+  overflow-y: auto;
+}
+
+.fm-scene {
+  position: relative;
+  min-height: 210px;
+  border-radius: 16px;
+  border: 1px solid var(--line, #2A2D34);
+  background: #131B26;
+  padding: 16px;
+  display: grid;
+  align-content: space-between;
+  gap: 12px;
+  overflow: hidden;
+}
+
+.fm-layers {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.fm-layer {
+  position: absolute;
+  inset: -6px;
+  width: calc(100% + 12px);
+  height: calc(100% + 12px);
+}
+
+.fm-chars {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.fm-char-card {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px 6px 8px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(14, 15, 18, 0.85);
+}
+
+.fm-bubbles {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: 8px;
+}
+
+.fm-bubble {
+  max-width: 58ch;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--line-strong, #4A4F5A);
+  background: var(--bg, #0E0F12);
+  color: var(--ink, #F2F1EC);
+}
+
+.fm-bubble--hand {
+  font-family: var(--font-hand, 'Shantell Sans', cursive, sans-serif);
+  border-color: var(--sky, #6CC4FF);
+}
+
+.fm-bubble__who {
+  display: block;
+  font-family: var(--font-mono, monospace);
+  font-size: 12px;
+  color: var(--sky, #6CC4FF);
+  margin-bottom: 2px;
+}
+
+.fm-stage {
+  padding: 16px;
+  border-radius: 16px;
+  border: 1px solid var(--line, #2A2D34);
+  background: var(--bg, #0E0F12);
+  display: grid;
+  gap: 12px;
+}
+
+.fm-banner {
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--sky, #6CC4FF);
+  color: var(--bg, #0E0F12);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.fm-banner--notice {
+  background: var(--bg-2, #16181D);
+  color: var(--sun, #FFD23F);
+  border: 1px solid var(--sun, #FFD23F);
+}
+
+.fm-meter-track {
+  height: 12px;
+  border-radius: 999px;
+  background: var(--bg-2, #16181D);
+  border: 1px solid var(--line, #2A2D34);
+  overflow: hidden;
+}
+
+.fm-meter-fill {
+  height: 100%;
+  background: var(--sun, #FFD23F);
+  transition: width 260ms ease;
+}
+
+.fm-grid-3x3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.fm-tile {
+  min-height: 60px;
+  padding: 10px 8px;
+  border-radius: 12px;
+  border: 1px solid var(--line-strong, #4A4F5A);
+  background: var(--bg-2, #16181D);
+  color: var(--ink, #F2F1EC);
+  font-weight: 700;
+  font-size: 14px;
+  text-align: center;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  gap: 4px;
+  transition: transform 160ms cubic-bezier(0.34, 1.28, 0.64, 1), border-color 160ms ease, background-color 160ms ease;
+}
+
+.fm-tile:focus-visible {
+  outline: 2px solid var(--sky, #6CC4FF);
+  outline-offset: 2px;
+}
+
+.fm-tile--blue {
+  border-color: var(--sky, #6CC4FF);
+  background: #142838;
+  color: var(--sky, #6CC4FF);
+}
+
+.fm-tile.is-hit {
+  background: var(--sun, #FFD23F);
+  border-color: var(--sun, #FFD23F);
+  color: var(--bg, #0E0F12);
+}
+
+.fm-tile.is-miss {
+  border-color: #F87171;
+  background: #2C1519;
+}
+
+.fm-tile.is-home {
+  grid-column: 1 / -1;
+  background: var(--sun, #FFD23F);
+  color: var(--bg, #0E0F12);
+  border-color: var(--sun, #FFD23F);
+}
+
+html[data-motion="full"] .fm-tile:active {
+  transform: scale(0.97);
+}
+
+.fm-live-note {
+  margin: 0;
+  font-family: var(--font-mono, monospace);
+  font-size: 12px;
+  color: var(--sky, #6CC4FF);
+  min-height: 20px;
+}
+
+.fm-stats-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.fm-stat-card {
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line, #2A2D34);
+  background: var(--bg-2, #16181D);
+}
+
+@media (max-width: 600px) {
+  .fm-grid-3x3 { gap: 8px; }
+  .fm-tile { font-size: 13px; padding: 8px 6px; min-height: 54px; }
+  .fm-stats-row { grid-template-columns: 1fr; }
+}

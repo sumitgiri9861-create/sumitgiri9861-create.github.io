@@ -66,25 +66,55 @@ const rootSrcset = (w) => {
   return s.replaceAll('assets/', `${ROOT}assets/`);
 };
 
-function initNavDrawer() {
-  const drawer = document.getElementById('nav-drawer');
+function initFullscreenMenu() {
+  const menu = document.getElementById('fullscreen-menu');
   const openBtn = document.querySelector('[data-menu-open]');
   const closeBtn = document.querySelector('[data-menu-close]');
-  if (!drawer || !openBtn) return;
+  if (!menu || !openBtn) return;
+
+  const prevImg = document.getElementById('fs-menu-preview-img');
+  const prevCap = document.getElementById('fs-menu-preview-cap');
 
   const setOpen = (state) => {
-    drawer.hidden = !state;
+    menu.hidden = !state;
     openBtn.setAttribute('aria-expanded', String(state));
     document.body.style.overflow = state ? 'hidden' : '';
-    if (state) closeBtn?.focus();
-    else openBtn.focus();
+    if (state) {
+      closeBtn?.focus();
+    } else {
+      openBtn.focus({ preventScroll: true });
+    }
   };
 
   openBtn.addEventListener('click', () => setOpen(true));
   closeBtn?.addEventListener('click', () => setOpen(false));
-  drawer.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+  menu.querySelectorAll('a').forEach((a) => {
+    a.addEventListener('click', () => setOpen(false));
+    const swapPreview = () => {
+      if (prevImg && a.dataset.menuImg) prevImg.src = a.dataset.menuImg;
+      if (prevCap && a.dataset.menuCaption) prevCap.textContent = a.dataset.menuCaption;
+    };
+    a.addEventListener('mouseenter', swapPreview);
+    a.addEventListener('focus', swapPreview);
+  });
+
+  menu.addEventListener('keydown', (e) => {
+    if (e.key !== 'Tab') return;
+    const focusables = [...menu.querySelectorAll('button:not([hidden]):not(:disabled), a[href]')];
+    if (!focusables.length) return;
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  });
+
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !drawer.hidden) setOpen(false);
+    if (e.key === 'Escape' && !menu.hidden) setOpen(false);
   });
 }
 
@@ -336,35 +366,33 @@ function initStories() {
   const secondaryEl = document.getElementById('stories-secondary');
   const visualEl = document.getElementById('visual-work-strip');
 
-  const cardHtml = (s, eager = false) => `
-    <article class="story-card reveal" data-tint="${s.tint || 'paper'}">
-      <a class="story-card__media ${s.vtName || ''}" data-tint="${s.tint || 'paper'}" data-fit="${s.fit || 'cover'}" href="${assetUrl(s.deepLink)}">
+  const THEMES = ['navy', 'plum', 'forest', 'oxblood', 'slate'];
+  const cardHtml = (s, idx = 0, eager = false) => `
+    <article class="collage-card reveal" data-theme="${THEMES[idx % THEMES.length]}">
+      <div class="collage-card__top">
+        <span class="collage-card__num">${String(idx + 1).padStart(2, '0')} · ${s.kicker}</span>
+        ${s.award ? `<span class="collage-accent-tag collage-accent-tag--sun">${s.award}</span>` : `<span class="collage-accent-tag collage-accent-tag--sky">${s.year || '2026'}</span>`}
+      </div>
+      <a class="collage-card__media ${s.vtName || ''}" data-fit="${s.fit || 'cover'}" href="${assetUrl(s.deepLink)}">
         <img src="${assetUrl(s.cover)}" alt="${s.title}" width="${s.coverW}" height="${s.coverH}" loading="${eager ? 'eager' : 'lazy'}" ${eager ? 'fetchpriority="high"' : 'decoding="async"'}>
       </a>
-      <div class="story-card__body">
-        <div>
-          <p class="story-card__kicker">${s.kicker}</p>
-          <h3 class="story-card__title"><a href="${assetUrl(s.deepLink)}">${s.title}</a></h3>
-        </div>
-        ${s.connector ? `<p class="story-card__connector">${s.connector}</p>` : ''}
-        <p class="story-card__tagline">${s.tagline}</p>
-        ${Array.isArray(s.topics) && s.topics.length ? `<div class="topic-pills">${s.topics.map((t, ti) => `<span class="topic-pill${ti % 2 ? ' topic-pill--cool' : ''}">${t}</span>`).join('')}</div>` : ''}
-        <div class="story-card__foot">
-          <span style="font-size:14px;color:var(--muted);">${s.discipline}</span>
-          <div class="story-card__cta-group">
-            ${s.gameId ? `<button class="pill-btn game-launch-btn" type="button" data-game-launch="${s.gameId}">&#9654; ${s.gameLabel || 'Play demo'}</button>` : ''}
-            <a class="pill-btn pill-btn--dark" href="${assetUrl(s.deepLink)}" aria-label="Read case study: ${s.title}">Read case study &rarr;</a>
-          </div>
+      <h3 class="collage-card__title"><a href="${assetUrl(s.deepLink)}">${s.title}</a></h3>
+      <p class="collage-card__joke" style="color:var(--ink-2);">${s.tagline}</p>
+      <div class="collage-card__foot">
+        <span class="mono" style="color:var(--ink-2);">${s.discipline}</span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          ${s.gameId ? `<button class="pill-btn pill-btn--sun game-launch-btn" type="button" data-game-launch="${s.gameId}">${s.gameLabel || 'Play demo'} &#9656;</button>` : ''}
+          <a class="pill-btn pill-btn--sky" href="${assetUrl(s.deepLink)}" aria-label="Read case study: ${s.title}">Read case study &rarr;</a>
         </div>
       </div>
     </article>
   `;
 
   if (featuredEl) {
-    featuredEl.innerHTML = STORIES.filter((s) => s.tier === 'featured').map((s, idx) => cardHtml(s, idx === 0)).join('');
+    featuredEl.innerHTML = STORIES.filter((s) => s.tier === 'featured').map((s, idx) => cardHtml(s, idx, idx === 0)).join('');
   }
   if (secondaryEl) {
-    secondaryEl.innerHTML = STORIES.filter((s) => s.tier === 'secondary').map((s) => cardHtml(s, false)).join('');
+    secondaryEl.innerHTML = STORIES.filter((s) => s.tier === 'secondary').map((s, idx) => cardHtml(s, idx + 1, false)).join('');
   }
   if (visualEl) {
     visualEl.innerHTML = VISUAL_HIGHLIGHTS.map((v) => `
@@ -1058,10 +1086,10 @@ function initContactForm() {
         form.reset();
         if (statusEl) statusEl.textContent = `Sent — thank you, ${name}. Sumit will reply to ${email || 'your email'}.`;
       } else if (statusEl) {
-        statusEl.textContent = `Couldn't send. Email me directly at ${STUDIO.email}.`;
+        statusEl.textContent = `Couldn't send. Email me directly at sumit.giri9861@gmail.com.`;
       }
     } catch {
-      if (statusEl) statusEl.textContent = `Couldn't send. Email me directly at ${STUDIO.email}.`;
+      if (statusEl) statusEl.textContent = `Couldn't send. Email me directly at sumit.giri9861@gmail.com.`;
     } finally {
       if (submitBtn) submitBtn.disabled = false;
     }
@@ -1069,35 +1097,20 @@ function initContactForm() {
 }
 
 function createEggTracker() {
-  const KEY = 'sumit_eggs_v1';
-  const MISSIONS_KEY = 'sumit_storybook_missions_v1';
-  const readEggs = () => {
-    try {
-      const r = JSON.parse(localStorage.getItem(KEY) || '[]');
-      return new Set(Array.isArray(r) ? r : []);
-    } catch { return new Set(); }
-  };
+  const FM_KEY = 'sumit_find_mum_missions_v2';
   const syncCounter = () => {
     const el = document.getElementById('egg-counter');
     if (!el) return;
-    const eggs = readEggs().size;
     let mCount = 0;
     try {
-      const m = JSON.parse(localStorage.getItem(MISSIONS_KEY) || '[]');
+      const m = JSON.parse(localStorage.getItem(FM_KEY) || '[]');
       mCount = Array.isArray(m) ? m.length : 0;
     } catch {}
-    el.textContent = `Found: ${eggs}/3 · Missions: ${mCount}/18`;
+    el.textContent = `Missions: ${mCount}/3`;
   };
   window.addEventListener('portfolio-mission-update', syncCounter);
   return {
-    mark(id) {
-      const s = readEggs();
-      if (['stamp', 'sky-dusk', 'motion-toggle'].includes(id)) {
-        s.add(id);
-        try { localStorage.setItem(KEY, JSON.stringify([...s])); } catch {}
-        syncCounter();
-      }
-    },
+    mark() {},
     syncCounter,
   };
 }
@@ -1164,11 +1177,100 @@ const VALID_GAMES = new Set([
 
 async function launchPortfolioGame(gameId, triggerEl) {
   if (!gameId || !VALID_GAMES.has(gameId)) return;
+  if (gameId === 'find-mum') {
+    const mod = await import('../games/find-mum/index.js');
+    mod.launchFindMum(triggerEl, ROOT);
+    return;
+  }
   const [hostMod, gameMod] = await Promise.all([
     import('./games/game-host.js'),
     import(`./games/${gameId}.js`),
   ]);
   hostMod.launchGame(gameId, triggerEl, ROOT, gameMod.default);
+}
+
+function initDarkChoreography() {
+  // Floating envelope button & Back to top
+  const envBtn = document.getElementById('floating-envelope');
+  if (envBtn && envBtn.tagName === 'BUTTON') {
+    envBtn.addEventListener('click', () => {
+      document.getElementById('contact')?.scrollIntoView({ behavior: getMotionReduced() ? 'instant' : 'smooth' });
+      setTimeout(() => document.getElementById('bf-name')?.focus({ preventScroll: true }), 260);
+    });
+  }
+  document.getElementById('back-to-top-btn')?.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: getMotionReduced() ? 'instant' : 'smooth' });
+  });
+
+  // Intro sky-blue line curtain (first visit in session only, <= 900ms, full motion only)
+  const curtain = document.getElementById('intro-curtain');
+  const line = document.getElementById('intro-curtain-line');
+  if (curtain && !getMotionReduced()) {
+    let seen = false;
+    try { seen = sessionStorage.getItem('sumit_intro_seen') === '1'; } catch {}
+    if (!seen) {
+      curtain.hidden = false;
+      const finishIntro = () => {
+        curtain.classList.add('is-done');
+        curtain.hidden = true;
+        try { sessionStorage.setItem('sumit_intro_seen', '1'); } catch {}
+      };
+      curtain.addEventListener('click', finishIntro, { once: true });
+      document.addEventListener('keydown', finishIntro, { once: true });
+      if (window.gsap && line) {
+        window.gsap.timeline({ onComplete: finishIntro })
+          .fromTo(line, { scaleX: 0 }, { scaleX: 1, duration: 0.42, ease: 'power3.out' })
+          .to(curtain, { opacity: 0, duration: 0.35, ease: 'power2.inOut' }, '+=0.08');
+      } else {
+        setTimeout(finishIntro, 820);
+      }
+    }
+  }
+
+  // Skills scroll-focus blur (desktop + full motion only)
+  const skills = [...document.querySelectorAll('.skill-word')];
+  if (skills.length && !getMotionReduced() && window.innerWidth > 900) {
+    const updateSharp = () => {
+      if (getMotionReduced()) {
+        skills.forEach((s) => s.classList.add('is-sharp'));
+        return;
+      }
+      const mid = window.innerHeight * 0.5;
+      let best = skills[0];
+      let bestDist = Infinity;
+      for (const s of skills) {
+        const r = s.getBoundingClientRect();
+        const dist = Math.abs((r.top + r.height / 2) - mid);
+        if (dist < bestDist) {
+          bestDist = dist;
+          best = s;
+        }
+      }
+      skills.forEach((s) => s.classList.toggle('is-sharp', s === best));
+    };
+    window.addEventListener('scroll', updateSharp, { passive: true });
+    updateSharp();
+  } else {
+    skills.forEach((s) => s.classList.add('is-sharp'));
+  }
+
+  // GSAP + ScrollTrigger quote draw-on & subtle card reveals
+  if (!window.gsap || !window.ScrollTrigger || getMotionReduced()) return;
+  window.gsap.registerPlugin(window.ScrollTrigger);
+
+  const drawPath = document.getElementById('quote-draw-path');
+  if (drawPath) {
+    window.gsap.fromTo(
+      drawPath,
+      { strokeDashoffset: 520 },
+      {
+        strokeDashoffset: 0,
+        duration: 0.9,
+        ease: 'power3.out',
+        scrollTrigger: { trigger: drawPath, start: 'top 84%', once: true },
+      }
+    );
+  }
 }
 
 function initFoilToy() {
@@ -1223,58 +1325,34 @@ function initCommandPalette() {
   let activeIdx = 0;
   let filtered = [];
 
-  const jumpProto = (id, tabKey) => {
-    const stack = document.getElementById('playground-stack');
-    if (!stack) {
+  const jumpSection = (id) => {
+    const el = document.getElementById(id);
+    if (!el) {
       window.location.href = assetUrl(`index.html#${id}`);
       return;
     }
-    if (tabKey) {
-      stack.dataset.mobileToy = tabKey;
-      document.querySelectorAll('[data-play-tab]').forEach((b) => {
-        b.setAttribute('aria-selected', String(b.dataset.playTab === tabKey));
-      });
-    }
-    document.getElementById(id)?.scrollIntoView({ behavior: getMotionReduced() ? 'instant' : 'smooth' });
+    el.scrollIntoView({ behavior: getMotionReduced() ? 'instant' : 'smooth' });
   };
 
   const COMMANDS = [
-    { group: 'Live Prototypes', label: 'Drift: Dynamic Island stopping cues', tag: 'Prototype 01', run: () => jumpProto('drift-toy', 'drift') },
-    { group: 'Live Prototypes', label: 'Contrast & dyslexia colour checker', tag: 'Prototype 02', run: () => jumpProto('toy-wcag', 'wcag') },
-    { group: 'Live Prototypes', label: 'Print & brand tactile studio desk', tag: 'Prototype 03', run: () => jumpProto('studio-desk', 'desk') },
-    { group: 'Live Prototypes', label: 'Tactile paper & foil sheen study', tag: 'Prototype 04', run: () => jumpProto('foil-toy', 'foil') },
+    { group: 'Page Sections', label: 'Hero & availability', tag: 'Section 02', run: () => window.scrollTo({ top: 0, behavior: getMotionReduced() ? 'instant' : 'smooth' }) },
+    { group: 'Page Sections', label: 'Skills & manifesto', tag: 'Section 04', run: () => jumpSection('skills-split') },
+    { group: 'Page Sections', label: 'Work I’m proud of (collage)', tag: 'Section 05', run: () => jumpSection('stories') },
+    { group: 'Page Sections', label: 'Who’s behind the screen (About)', tag: 'Section 07', run: () => jumpSection('human-story') },
+    { group: 'Page Sections', label: 'Get in touch & form', tag: 'Section 09', run: () => jumpSection('contact') },
 
-    { group: 'Playable UX Demos', label: 'Play Find Mum (Homescreen+)', tag: 'Mini-game', run: (trig) => launchPortfolioGame('find-mum', trig) },
-    { group: 'Playable UX Demos', label: 'Play Which Way? (Navigating the City)', tag: 'Mini-game', run: (trig) => launchPortfolioGame('which-way', trig) },
-    { group: 'Playable UX Demos', label: 'Play Stop Scrolling (Drift)', tag: 'Mini-game', run: (trig) => launchPortfolioGame('stop-scrolling', trig) },
-    { group: 'Playable UX Demos', label: 'Play Catch the 126 (AccoBus)', tag: 'Mini-game', run: (trig) => launchPortfolioGame('catch-126', trig) },
-    { group: 'Playable UX Demos', label: 'Play Too Much Talking (Dissertation)', tag: 'Mini-game', run: (trig) => launchPortfolioGame('too-much-talking', trig) },
-    { group: 'Playable UX Demos', label: 'Play Match the Palette (Visual Work)', tag: 'Mini-game', run: (trig) => launchPortfolioGame('match-palette', trig) },
+    { group: 'Playable UX Demo', label: 'Play Find Mum (Homescreen+)', tag: 'Mini-game', run: (trig) => launchPortfolioGame('find-mum', trig) },
 
     { group: 'Case Studies & Work', label: 'Homescreen+: dementia tablet home screen', tag: '2nd place BCU', run: () => { window.location.href = assetUrl('case-studies/homescreen/'); } },
-    { group: 'Case Studies & Work', label: 'Navigating the City: map vs AR vs audio', tag: '18 walks', run: () => { window.location.href = assetUrl('case-studies/navigating-the-city/'); } },
+    { group: 'Case Studies & Work', label: 'Drift: stopping cues without blocking', tag: 'iOS UI', run: () => { window.location.href = assetUrl('case-studies/drift/'); } },
     { group: 'Case Studies & Work', label: 'Spoken street alerts (MSc Dissertation)', tag: 'Voice UX', run: () => { window.location.href = assetUrl('case-studies/dissertation/'); } },
     { group: 'Case Studies & Work', label: 'AccoBus: WCAG 2.2 AAA bus ticketing', tag: 'SUS 76.7', run: () => { window.location.href = assetUrl('case-studies/accobus/'); } },
-    { group: 'Case Studies & Work', label: 'Drift: stopping cues without blocking', tag: 'iOS UI', run: () => { window.location.href = assetUrl('case-studies/drift/'); } },
+    { group: 'Case Studies & Work', label: 'Navigating the City: map vs AR vs audio', tag: '18 walks', run: () => { window.location.href = assetUrl('case-studies/navigating-the-city/'); } },
     { group: 'Case Studies & Work', label: 'Visual work archive (34 pieces)', tag: 'Brand & Print', run: () => { window.location.href = assetUrl('work.html'); } },
     { group: 'Case Studies & Work', label: 'Clicked on my phone', tag: 'Photos', run: () => { window.location.href = assetUrl('photos.html'); } },
 
     { group: 'Quick Actions', label: 'Toggle Motion (On / Reduced)', tag: 'Accessibility', run: () => document.getElementById('motion-toggle')?.click() },
-    {
-      group: 'Quick Actions',
-      label: 'Toggle Daylight / Dusk mode',
-      tag: 'Theme',
-      run: () => {
-        const skyBtn = document.getElementById('sky-toggle-btn');
-        if (skyBtn) {
-          skyBtn.click();
-          document.getElementById('human-story')?.scrollIntoView({ behavior: getMotionReduced() ? 'instant' : 'smooth' });
-        } else {
-          window.location.href = assetUrl('index.html#human-story');
-        }
-      },
-    },
-    { group: 'Quick Actions', label: 'Copy email (sumitgiri9861@gmail.com)', tag: 'Contact', run: () => navigator.clipboard?.writeText(STUDIO.email) },
+    { group: 'Quick Actions', label: 'Copy email (sumit.giri9861@gmail.com)', tag: 'Contact', run: () => navigator.clipboard?.writeText('sumit.giri9861@gmail.com') },
     { group: 'Quick Actions', label: 'Open CV (PDF)', tag: 'Resume', run: () => window.open(assetUrl('assets/cv/Sumit-Raj-Giri-CV.pdf'), '_blank', 'noopener,noreferrer') },
   ];
 
@@ -1411,7 +1489,7 @@ function initMiniGames() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  initNavDrawer();
+  initFullscreenMenu();
   const tracker = createEggTracker();
   const markEgg = tracker.mark;
   initMotionToggle(markEgg);
@@ -1431,6 +1509,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initMagneticCta();
   initLiveClock();
   initCommandPalette();
+  initDarkChoreography();
   initMiniGames();
   tracker.syncCounter();
 
