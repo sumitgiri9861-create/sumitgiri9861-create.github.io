@@ -60,17 +60,17 @@ Draft build of **sumitgiri.com.np** on branch `feature/dark-sky-sun`, tested loc
 
 ---
 
-## 3. `[TODO]` Checklist & Placeholder Inventory (Needs Sumit Before `--prod`)
+## 3. Follow-Up Status & Remaining Optional Items
 
-No invented facts, quotes, or personal claims were shipped — every missing/placeholder item is visibly marked `[TODO]` on the site or noted below:
+All blocking `[TODO]` items on `/` have been resolved for launch (`p3`):
 
-1. **Transparent Hero Cut-Out PNG (`site/assets/personal/portrait-sumit.webp` fallback):** Replace the dusk rectangle portrait inside the Hero Figma frame with a transparent background-removed PNG/WebP cut-out of Sumit.
-2. **Sumit's Handwriting Font File (`Shantell Sans` active fallback):** Supply your own Calligraphr/scanned handwriting WOFF2 file if you want genuine handwriting in place of `Shantell Sans`.
-3. **Real Quote + Permission (`[TODO: real quote from someone I have worked with]`):** Currently displays the honest placeholder quote/source (`Sumit's real design belief until real quote lands`). Supply a real colleague/tutor quote + written permission, or keep your verified design statement cleanly without `[TODO]`.
-4. **Web-Safe CV PDF (`site/assets/cv/Sumit-Raj-Giri-CV.pdf`):** `Sumit-Raj-Giri-CV-web.pdf` was not present in the workspace; existing `Sumit-Raj-Giri-CV.pdf` was retained. Export a web-safe PDF without a personal phone number and swap it in.
-5. **Handwritten CTA Copy & More Games (`let's make it findable` + `Games Strip`):** Confirm you like the repeated `"let's make it findable"` CTA line and whether to keep `[More games coming]` or hide future game slots until built.
-6. **Direct Email Address Check:** Confirm `sumit.giri9861@gmail.com` is the exact inbox you want public across the footer, menu overlay, and form error fallback.
-7. **Painted `Find Mum` Art (`site/games/find-mum/ASSETS.md`):** Currently uses crisp vector SVG sky/hills + character avatars (`< 7 KB` gz total). Replace with painted raster/SVG art sized per `ASSETS.md` whenever ready.
-8. **URL Extension Canonical Note (`netlify.toml` & `sitemap.xml`):** `netlify.toml` still redirects `/work -> /work.html` and `/case-studies -> /case-studies.html` matching `sitemap.xml` and canonical tags (which also keeps local `python3 -m http.server` parity). Confirm whether to keep `.html` canonicals or rewrite clean URLs via Netlify before `--prod`.
-9. **Netlify Forms Notification & Live Inbox Test:** Enable Gmail notifications for the `contact` form inside the Netlify UI, run one live submission on the Draft Preview URL, and delete test entries afterwards.
-10. **Other Existing `[Verify]` Copy Items:** Confirm external photography/brand attribution permissions (`site/photos.html` + `site/work.html`), Rello & Bigham citation formatting on AccoBus, and manual testing on real iOS VoiceOver / Android TalkBack + Safari/Firefox at `200%`–`400%` browser zoom.
+1. **Resolved — Transparent Hero Cut-Out (`site/assets/personal/portrait-sumit-cutout.webp`):** Generated with Nano Banana (`image-generator`), keyed to clean alpha WebP (`576×768`), and framed over a subtle `--sky` glow inside the Hero Figma frame.
+2. **Resolved — Handwritten Layer (`Shantell Sans`):** Confirmed keeping `Shantell Sans` for the handwritten accent layer until a personal handwriting font is supplied later.
+3. **Resolved — Design Belief Only:** Removed `[TODO: Confirm supervisor or colleague quote]` placeholder; kept `"I design for the people interfaces usually leave out."` cleanly credited to `Design belief · Sumit Raj Giri`.
+4. **Optional Later — Web-Safe CV PDF (`site/assets/cv/Sumit-Raj-Giri-CV.pdf`):** `Sumit-Raj-Giri-CV-web.pdf` was not present in the workspace; existing `Sumit-Raj-Giri-CV.pdf` remains live. Swap in a phone-free web PDF whenever ready.
+5. **Optional Later — CTA & Future Games (`site/index.html`):** Removed the CTA `[TODO]` marker (`20-week placement · Late Jan 2027 · Bristol / UK`); `[More games coming]` slots remain clearly marked in the Games strip until built.
+6. **Direct Email Address:** `sumit.giri9861@gmail.com` is live across footer, menu overlay, and contact fallback.
+7. **Optional Later — Painted `Find Mum` Art (`site/games/find-mum/ASSETS.md`):** Currently ships crisp vector SVG sky/hills + character avatars (`6,367 B` gz total). Replace with painted assets anytime per `ASSETS.md`.
+8. **URL Redirects (`netlify.toml` & `sitemap.xml`):** `/work` and `/case-studies` redirect to `.html` canonicals matching `sitemap.xml`.
+9. **Post-Launch — Netlify Forms Notification & Inbox Check:** Verify Gmail notifications in Netlify UI and run one live form check on production.
+10. **Manual Device Testing:** Spot-check on physical iOS VoiceOver / Android TalkBack + Safari/Firefox at `200%`–`400%` zoom.
