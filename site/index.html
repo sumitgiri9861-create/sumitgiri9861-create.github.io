@@ -13,10 +13,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/personal/mark-dsgn.png">
-<meta name="theme-color" content="#0E0F12">
+<meta name="theme-color" content="#0B0D14">
 <link rel="canonical" href="https://sumitgiri.com.np/">
 <link rel="preload" href="assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="assets/ux/homescreen-hero.webp" fetchpriority="high">
 <link rel="modulepreload" href="scripts/works-data.js">
 <script src="scripts/motion-init.js"></script>
 <script type="application/ld+json">
@@ -34,16 +34,9 @@
 }
 </script>
 <link rel="stylesheet" href="styles/exhibition.css">
-<script defer src="scripts/vendor/gsap.min.js"></script>
-<script defer src="scripts/vendor/ScrollTrigger.min.js"></script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
-
-<!-- 0. INTRO CURTAIN (skipped automatically under reduced motion or repeat visit) -->
-<div class="intro-curtain" id="intro-curtain" hidden aria-hidden="true">
-  <div class="intro-curtain__line" id="intro-curtain-line"></div>
-</div>
 
 <!-- 1. TOP BAR -->
 <header class="site-header" aria-label="Site header">
@@ -70,36 +63,34 @@
 
   <!-- 2. HERO -->
   <section class="hero container" aria-label="Introduction">
-    <div class="hero-top-meta">
-      <p class="hero-subtitle-mono">UX designer who prototypes in code · Bristol, UK</p>
-    </div>
-
-    <div class="hero-stage">
-      <h1 class="hero-word hero-word--left" id="manifesto-headline">
-        <span>HELLO</span>
-        <span class="hero-word__sub">I'M</span>
-      </h1>
-
-      <div class="hero-portrait-wrap">
-        <div class="hero-portrait-frame">
-          <div class="hero-portrait-placeholder" role="img" aria-label="TODO: front-facing photo of Sumit Raj Giri">
-            <span class="mono">TODO</span>
-            <p>[front-facing photo]</p>
-          </div>
+    <div class="hero-split">
+      <div class="hero-copy">
+        <p class="hero-eyebrow">Sumit Raj Giri · Bristol, UK</p>
+        <h1 class="hero-headline" id="manifesto-headline">UX designer and researcher making everyday interfaces easier to navigate</h1>
+        <p class="hero-subhead">
+          Four years of commercial brand and print craft, now MSc User Experience Design at Birmingham City University.
+        </p>
+        <p class="hero-availability">Available late Jan 2027 · 20-week UK placement · No visa sponsorship needed</p>
+        <div class="hero-cta-row">
+          <a class="pill-btn pill-btn--primary" href="#stories">View projects</a>
+          <a class="pill-btn" href="assets/cv/Sumit-Raj-Giri-CV.pdf" target="_blank" rel="noopener noreferrer">Download CV</a>
         </div>
       </div>
 
-      <div class="hero-word hero-word--right" aria-hidden="true">
-        <span>SUMIT</span>
-      </div>
-    </div>
-
-    <div class="hero-foot-row">
-      <p class="hero-subtitle-mono">Available late Jan 2027 · 20-week UK placement · No visa sponsorship needed</p>
-      <div class="hero-cta-row">
-        <a class="pill-btn pill-btn--sky" href="#stories">Projects &darr;</a>
-        <a class="pill-btn pill-btn--sun" href="assets/cv/Sumit-Raj-Giri-CV.pdf" target="_blank" rel="noopener noreferrer">Download CV (PDF)</a>
-      </div>
+      <article class="hero-showcase" aria-label="Featured project preview">
+        <div class="hero-showcase__head">
+          <span>01 · Featured case study</span>
+          <span>2nd place · BCU</span>
+        </div>
+        <div class="hero-showcase__media">
+          <img src="assets/ux/homescreen-hero.webp" alt="Homescreen+ locked family-photo tablet interface for people living with dementia" width="1440" height="900" fetchpriority="high" decoding="async">
+        </div>
+        <p class="hero-showcase__cap">Homescreen+ keeps calls and family albums pinned to predictable spots across tablet updates</p>
+        <div class="hero-showcase__foot">
+          <a href="case-studies/homescreen/">Read case study &rarr;</a>
+          <button type="button" data-game-launch="find-mum">Play Find Mum demo</button>
+        </div>
+      </article>
     </div>
   </section>
 
@@ -108,14 +99,14 @@
     <div class="split-grid">
       <div class="split-sticky">
         <div>
-          <p class="section-kicker">What I actually do</p>
+          <p class="section-kicker">Practice</p>
           <h2 class="section-title-anton reveal" id="split-h">I make confusing things findable</h2>
         </div>
         <p class="split-prose">
           I run moderated field walks, usability benchmarks, and code prototypes to see where a real screen breaks under stress. Behind the research sits four years of commercial brand, print, and packaging craft.
         </p>
         <div>
-          <a class="mono-bracket-link" href="#contact">[ Hire me for your placement ]</a>
+          <a class="mono-bracket-link" href="#contact">Discuss a placement &rarr;</a>
         </div>
       </div>
     </div>
@@ -125,7 +116,7 @@
   <section class="section-band container" id="stories" aria-labelledby="stories-h">
     <div class="collage-head">
       <div>
-        <p class="section-kicker">Selected projects</p>
+        <p class="section-kicker">Selected work</p>
         <h2 class="section-title-anton reveal" id="stories-h">Projects</h2>
       </div>
       <div class="hero-cta-row">
@@ -135,96 +126,96 @@
     </div>
 
     <div class="collage-grid" id="collage-stories">
-      <a class="collage-card vt-homescreen" data-theme="navy" href="case-studies/homescreen/">
+      <a class="collage-card collage-card--lead vt-homescreen" href="case-studies/homescreen/">
         <div class="collage-card__top">
           <span class="collage-card__num">01 / Case study</span>
-          <span class="collage-accent-tag collage-accent-tag--sun">2nd place · BCU</span>
+          <span class="collage-accent-tag">2nd place · BCU</span>
         </div>
         <span class="collage-card__media" data-fit="contain">
           <img src="assets/ux/homescreen-hero.webp" alt="Homescreen+ locked tablet launcher for people living with dementia" width="1440" height="900" loading="lazy" decoding="async">
         </span>
         <h3 class="collage-card__title">Homescreen+</h3>
-        <p class="collage-card__joke">A home screen that <s>moves after every update</s> stays put.</p>
+        <p class="collage-card__joke">A home screen that <s>moves after every update</s> stays put</p>
         <div class="collage-card__foot">
           <span class="mono">Dementia · Co-design</span>
           <span class="mono" style="color:var(--sky);">Read study &rarr;</span>
         </div>
       </a>
 
-      <a class="collage-card vt-drift" data-theme="plum" href="case-studies/drift/">
+      <a class="collage-card vt-drift" href="case-studies/drift/">
         <div class="collage-card__top">
           <span class="collage-card__num">02 / Case study</span>
-          <span class="collage-accent-tag collage-accent-tag--sky">iOS Dynamic Island</span>
+          <span class="collage-accent-tag">iOS Dynamic Island</span>
         </div>
         <span class="collage-card__media" data-fit="contain">
           <img src="assets/ux/drift-hero.webp" alt="Drift Dynamic Island late-night scroll nudge screens" width="1440" height="900" loading="lazy" decoding="async">
         </span>
         <h3 class="collage-card__title">Drift</h3>
-        <p class="collage-card__joke">Gentle late-night stopping cues users <s>instantly delete</s> actually keep.</p>
+        <p class="collage-card__joke">Gentle late-night stopping cues users <s>instantly delete</s> actually keep</p>
         <div class="collage-card__foot">
           <span class="mono">Mobile UI · Behavioural UX</span>
           <span class="mono" style="color:var(--sky);">Read study &rarr;</span>
         </div>
       </a>
 
-      <a class="collage-card vt-dissertation" data-theme="forest" href="case-studies/dissertation/">
+      <a class="collage-card vt-dissertation" href="case-studies/dissertation/">
         <div class="collage-card__top">
           <span class="collage-card__num">03 / Dissertation</span>
-          <span class="collage-accent-tag collage-accent-tag--sky">Ongoing study</span>
+          <span class="collage-accent-tag">Ongoing study</span>
         </div>
         <span class="collage-card__media">
           <img src="assets/ux/dissertation-hero.webp" alt="Spoken street alerts research for visually impaired pedestrians" width="1440" height="900" loading="lazy" decoding="async">
         </span>
         <h3 class="collage-card__title">Spoken alerts</h3>
-        <p class="collage-card__joke">Cutting street chatter so blind walkers hear <s>every café sign</s> only hazards.</p>
+        <p class="collage-card__joke">Cutting street chatter so blind walkers hear <s>every cafe sign</s> only hazards</p>
         <div class="collage-card__foot">
           <span class="mono">Voice UX · Qualitative</span>
           <span class="mono" style="color:var(--sky);">Read study &rarr;</span>
         </div>
       </a>
 
-      <a class="collage-card vt-accobus" data-theme="oxblood" href="case-studies/accobus/">
+      <a class="collage-card vt-accobus" href="case-studies/accobus/">
         <div class="collage-card__top">
           <span class="collage-card__num">04 / Case study</span>
-          <span class="collage-accent-tag collage-accent-tag--sun">SUS 76.7 · AAA</span>
+          <span class="collage-accent-tag">SUS 76.7 · AAA</span>
         </div>
         <span class="collage-card__media" data-fit="contain">
           <img src="assets/ux/accobus-tablet.webp" alt="AccoBus WCAG 2.2 AAA accessible bus ticketing app" width="1400" height="898" loading="lazy" decoding="async">
         </span>
         <h3 class="collage-card__title">AccoBus</h3>
-        <p class="collage-card__joke">Tells wheelchair users if the bay is free <s>after the bus leaves</s> before they leave home.</p>
+        <p class="collage-card__joke">Tells wheelchair users if the bay is free <s>after the bus leaves</s> before they leave home</p>
         <div class="collage-card__foot">
           <span class="mono">WCAG 2.2 AAA · Transit</span>
           <span class="mono" style="color:var(--sky);">Read study &rarr;</span>
         </div>
       </a>
 
-      <a class="collage-card vt-navcity" data-theme="slate" href="case-studies/navigating-the-city/">
+      <a class="collage-card vt-navcity" href="case-studies/navigating-the-city/">
         <div class="collage-card__top">
           <span class="collage-card__num">05 / Field study</span>
-          <span class="collage-accent-tag collage-accent-tag--sky">18 live walks</span>
+          <span class="collage-accent-tag">18 live walks</span>
         </div>
         <span class="collage-card__media" data-fit="contain">
           <img src="assets/ux/nav-hero.webp" alt="Comparing 2D map, AR Live View, and audio directions outdoors" width="1440" height="900" loading="lazy" decoding="async">
         </span>
         <h3 class="collage-card__title">Navigating the City</h3>
-        <p class="collage-card__joke">Testing map vs AR vs audio outdoors so <s>guessing left or right</s> finding your way wins.</p>
+        <p class="collage-card__joke">Testing map vs AR vs audio outdoors so <s>guessing left or right</s> finding your way wins</p>
         <div class="collage-card__foot">
           <span class="mono">NASA-TLX · Field Study</span>
           <span class="mono" style="color:var(--sky);">Read study &rarr;</span>
         </div>
       </a>
 
-      <a class="collage-card vt-visual" data-theme="charcoal" href="work.html">
+      <a class="collage-card vt-visual" href="work.html">
         <div class="collage-card__top">
           <span class="collage-card__num">06 / Archive</span>
-          <span class="collage-accent-tag collage-accent-tag--sun">34 pieces</span>
+          <span class="collage-accent-tag">34 pieces</span>
         </div>
         <span class="collage-card__media">
           <img src="assets/work/s/tattva-jaggery-packaging-560.webp" alt="Tattva Farms packaging alongside four years of brand and print work" width="560" height="302" loading="lazy" decoding="async">
         </span>
         <h3 class="collage-card__title">Visual work</h3>
-        <p class="collage-card__joke">Four years of packaging, hotel spreads, and posters that <s>sit in a Figma draft</s> went to print.</p>
+        <p class="collage-card__joke">Four years of packaging, hotel spreads, and posters that <s>sit in a Figma draft</s> went to print</p>
         <div class="collage-card__foot">
           <span class="mono">Brand · Print · Posters</span>
           <span class="mono" style="color:var(--sky);">Open gallery &rarr;</span>
@@ -245,8 +236,8 @@
     <div class="games-strip-grid">
       <article class="game-feature-card">
         <div class="collage-card__top">
-          <span class="mono" style="color:var(--sun);">Homescreen+ · Playable now</span>
-          <span class="collage-accent-tag collage-accent-tag--sun">3 missions · ~45s</span>
+          <span class="mono" style="color:var(--sky);">Homescreen+ · Playable now</span>
+          <span class="collage-accent-tag">3 missions · ~45s</span>
         </div>
         <div>
           <h3 class="collage-card__title" style="margin-bottom:8px;">Find Mum</h3>
@@ -335,7 +326,7 @@
         </p>
         <div class="hero-cta-row">
           <button class="pill-btn" type="button" id="copy-mail-btn">Copy email</button>
-          <a class="pill-btn pill-btn--sun" href="assets/cv/Sumit-Raj-Giri-CV.pdf" target="_blank" rel="noopener noreferrer">Download CV (PDF)</a>
+          <a class="pill-btn" href="assets/cv/Sumit-Raj-Giri-CV.pdf" target="_blank" rel="noopener noreferrer">Download CV (PDF)</a>
           <a class="pill-btn" href="https://www.linkedin.com/in/sumitrajgiri" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         </div>
       </div>
@@ -356,8 +347,8 @@
         <div class="brief-field">
           <label for="bf-scope">Topic</label>
           <select id="bf-scope" name="topic">
-            <option>UX placement (20 weeks, from Jan 2027)</option>
-            <option>Product or interface collaboration</option>
+            <option>UX placement (Jan 2027)</option>
+            <option>Product or interface work</option>
             <option>Accessibility review (WCAG 2.2)</option>
             <option>Brand or visual design</option>
           </select>
@@ -368,11 +359,11 @@
         </div>
         <div class="brief-field brief-field--full">
           <label for="bf-notes">Message</label>
-          <textarea id="bf-notes" name="message" rows="4" placeholder="Tell me about what you're working on..." required></textarea>
+          <textarea id="bf-notes" name="message" rows="4" placeholder="Project or placement details" required></textarea>
         </div>
         <div class="brief-field--full" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
           <p class="brief-status" id="brief-status" role="status" aria-live="polite"></p>
-          <button class="pill-btn pill-btn--sun" type="submit" id="magnetic-submit-btn">Send message &rarr;</button>
+          <button class="pill-btn pill-btn--primary" type="submit" id="magnetic-submit-btn">Send message &rarr;</button>
         </div>
       </form>
     </div>
@@ -435,23 +426,21 @@
     </div>
 
     <div class="footer-nav-cols" aria-label="Numbered site index">
-      <a class="footer-num-link" href="index.html"><span>01 HOME</span><span>&rarr;</span></a>
-      <a class="footer-num-link" href="case-studies/homescreen/"><span>05 HOMESCREEN+</span><span>&rarr;</span></a>
-      <a class="footer-num-link" href="case-studies.html"><span>02 CASE STUDIES</span><span>&rarr;</span></a>
-      <a class="footer-num-link" href="case-studies/drift/"><span>06 DRIFT</span><span>&rarr;</span></a>
-      <a class="footer-num-link" href="work.html"><span>03 VISUAL WORK</span><span>&rarr;</span></a>
-      <a class="footer-num-link" href="case-studies/dissertation/"><span>07 DISSERTATION</span><span>&rarr;</span></a>
-      <a class="footer-num-link" href="photos.html"><span>04 PHONE PHOTOS</span><span>&rarr;</span></a>
-      <a class="footer-num-link" href="case-studies/accobus/"><span>08 ACCOBUS</span><span>&rarr;</span></a>
+      <a class="footer-num-link" href="index.html"><span>01 Home</span><span>&rarr;</span></a>
+      <a class="footer-num-link" href="case-studies/homescreen/"><span>05 Homescreen+</span><span>&rarr;</span></a>
+      <a class="footer-num-link" href="case-studies.html"><span>02 Case studies</span><span>&rarr;</span></a>
+      <a class="footer-num-link" href="case-studies/drift/"><span>06 Drift</span><span>&rarr;</span></a>
+      <a class="footer-num-link" href="work.html"><span>03 Visual work</span><span>&rarr;</span></a>
+      <a class="footer-num-link" href="case-studies/dissertation/"><span>07 Dissertation</span><span>&rarr;</span></a>
+      <a class="footer-num-link" href="photos.html"><span>04 Phone photos</span><span>&rarr;</span></a>
+      <a class="footer-num-link" href="case-studies/accobus/"><span>08 AccoBus</span><span>&rarr;</span></a>
     </div>
   </div>
 
   <div class="footer-bottom-bar">
-    <span>&copy; 2026 Sumit Raj Giri · handmade in Bristol with &#9749; and Figma</span>
-    <button class="pill-btn pill-btn--ghost" type="button" id="back-to-top-btn">[ BACK TO TOP ]</button>
+    <span>&copy; 2026 Sumit Raj Giri · Built in Bristol</span>
+    <button class="pill-btn pill-btn--ghost" type="button" id="back-to-top-btn">Back to top</button>
   </div>
-
-  <p class="footer-watermark" aria-hidden="true">FIND THEIR WAY</p>
 </footer>
 
 <!-- Uncropped Lightbox -->

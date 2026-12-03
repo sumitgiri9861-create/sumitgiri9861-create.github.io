@@ -210,21 +210,21 @@ try {
   const homeState = await evalJs(`(() => {
     const collageCards = document.querySelectorAll('#collage-stories .collage-card').length;
     const hasMenuBtn = Boolean(document.querySelector('[data-menu-open]'));
-    const hasWatermark = document.querySelector('.footer-watermark')?.textContent?.includes('FIND THEIR WAY');
+    const hasShowcase = Boolean(document.querySelector('.hero-showcase img'));
     const footerText = document.querySelector('.site-footer')?.textContent || '';
     const projectsH = document.getElementById('stories-h')?.textContent?.trim();
     const removedPresent = Boolean(
       document.getElementById('motion-toggle') ||
       document.getElementById('cmd-open-btn') ||
       document.getElementById('floating-envelope') ||
-      document.querySelector('.hero-redline-box, .hero-squiggle, .scatter-squiggle, #skills-wall, .collage-card--tilt-a')
+      document.querySelector('.hero-redline-box, .hero-squiggle, .scatter-squiggle, #skills-wall, .collage-card--tilt-a, .footer-watermark')
     );
     const badText = /gillian|bkt \d|studio details:|software as a gift|ktm care|vessel|sandesh|yaminesh|harshada|sahas|\balex\b/i.test(document.body.innerText);
     return {
       collageCards,
       hasMenuBtn,
-      hasWatermark,
-      hasBristolFooter: footerText.includes('handmade in Bristol'),
+      hasShowcase,
+      hasBristolFooter: footerText.includes('Built in Bristol'),
       projectsH,
       removedPresent,
       badText,
@@ -233,24 +233,24 @@ try {
     };
   })()`);
   console.log('HOME 1440:', JSON.stringify(homeState));
-  if (homeState.collageCards !== 6 || !homeState.hasMenuBtn || !homeState.hasWatermark || !homeState.hasBristolFooter || homeState.projectsH !== 'Projects' || homeState.removedPresent || homeState.badText || homeState.sw > homeState.iw) {
+  if (homeState.collageCards !== 6 || !homeState.hasMenuBtn || !homeState.hasShowcase || !homeState.hasBristolFooter || homeState.projectsH !== 'Projects' || homeState.removedPresent || homeState.badText || homeState.sw > homeState.iw) {
     throw new Error(`Home 1440 failed: ${JSON.stringify(homeState)}`);
   }
 
   await runAxe('Home desktop');
-  await snap('v10-home-hero-1440.png');
+  await snap('v11-unslop-hero-1440.png');
   await evalJs(`document.getElementById('stories')?.scrollIntoView({ behavior: 'instant' });`);
   await wait(300);
-  await snap('v10-home-projects-1440.png');
+  await snap('v11-unslop-projects-1440.png');
   await evalJs(`document.getElementById('contact')?.scrollIntoView({ behavior: 'instant' });`);
   await wait(300);
-  await snap('v10-home-contact-1440.png');
+  await snap('v11-unslop-contact-1440.png');
 
   // Test fullscreen menu, Find Mum game + skip, and Netlify form POST
   await evalJs(`window.scrollTo({ top: 0, behavior: 'instant' });`);
   await evalJs(`document.querySelector('[data-menu-open]')?.click();`);
   await wait(200);
-  await snap('v10-fullscreen-menu-1440.png');
+  await snap('v11-unslop-menu-1440.png');
   await runAxe('Fullscreen menu open');
   await evalJs(`document.querySelector('[data-menu-close]')?.click();`);
   await wait(150);
@@ -277,7 +277,7 @@ try {
   if (!interState.status?.includes('Sent') || capturedPosts.length !== 1 || !interState.gameOpen || !interState.introHasText || !interState.hasInsight || !interState.eggText.includes('Missions:')) {
     throw new Error(`Home interactive checks failed: ${JSON.stringify(interState)}`);
   }
-  await snap('v10-find-mum-1440.png');
+  await snap('v11-unslop-findmum-1440.png');
   await runAxe('Home + Find Mum modal open');
   await evalJs(`document.getElementById('game-close-btn')?.click();`);
 
@@ -290,10 +290,10 @@ try {
     if (w === 390) {
       await evalJs(`window.scrollTo({ top: 0, behavior: 'instant' });`);
       await wait(150);
-      await snap('v10-home-hero-390.png');
+      await snap('v11-unslop-hero-390.png');
       await evalJs(`document.getElementById('stories')?.scrollIntoView({ behavior: 'instant' });`);
       await wait(200);
-      await snap('v10-home-projects-390.png');
+      await snap('v11-unslop-projects-390.png');
     }
   }
 

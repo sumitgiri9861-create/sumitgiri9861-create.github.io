@@ -1193,31 +1193,6 @@ function initDarkChoreography() {
   document.getElementById('back-to-top-btn')?.addEventListener('click', () => {
     window.scrollTo({ top: 0, behavior: getMotionReduced() ? 'instant' : 'smooth' });
   });
-
-  // Intro sky-blue line curtain (first visit in session only, <= 600ms, full motion only)
-  const curtain = document.getElementById('intro-curtain');
-  const line = document.getElementById('intro-curtain-line');
-  if (curtain && !getMotionReduced()) {
-    let seen = false;
-    try { seen = sessionStorage.getItem('sumit_intro_seen') === '1'; } catch {}
-    if (!seen) {
-      curtain.hidden = false;
-      const finishIntro = () => {
-        curtain.classList.add('is-done');
-        curtain.hidden = true;
-        try { sessionStorage.setItem('sumit_intro_seen', '1'); } catch {}
-      };
-      curtain.addEventListener('click', finishIntro, { once: true });
-      document.addEventListener('keydown', finishIntro, { once: true });
-      if (window.gsap && line) {
-        window.gsap.timeline({ onComplete: finishIntro })
-          .fromTo(line, { scaleX: 0 }, { scaleX: 1, duration: 0.28, ease: 'power3.out' })
-          .to(curtain, { opacity: 0, duration: 0.22, ease: 'power2.inOut' }, '+=0.04');
-      } else {
-        setTimeout(finishIntro, 560);
-      }
-    }
-  }
 }
 
 function initFoilToy() {
