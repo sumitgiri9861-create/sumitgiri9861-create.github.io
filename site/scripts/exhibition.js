@@ -191,7 +191,7 @@ function initMediaViewer() {
 }
 
 /* --------------------------------------------------------------------------
-   Chapter 1: Hero Stamp Easter Egg & Interactive Reel
+   Chapter 1: First-10-Seconds Visual Hero Showreel
    -------------------------------------------------------------------------- */
 function initHeroStage(viewer, markEgg) {
   const stampBtn = document.getElementById('stamp-egg-btn');
@@ -206,6 +206,111 @@ function initHeroStage(viewer, markEgg) {
   document.querySelectorAll('[data-work-open]').forEach((btn) =>
     btn.addEventListener('click', () => viewer?.openWork(btn.dataset.workOpen, btn))
   );
+
+  const reel = document.getElementById('hero-reel');
+  const stage = document.getElementById('hero-reel-stage');
+  const imgEl = document.getElementById('hero-reel-img');
+  const counterEl = document.getElementById('hero-reel-counter');
+  const titleEl = document.getElementById('hero-reel-title');
+  const prevBtn = document.getElementById('hero-reel-prev');
+  const nextBtn = document.getElementById('hero-reel-next');
+  const pauseBtn = document.getElementById('hero-reel-pause');
+  if (!reel || !imgEl) return;
+
+  const slides = [
+    {
+      src: 'assets/ux/homescreen-hero.webp',
+      alt: 'Homescreen+ tablet interface designed to keep family photos fixed for people with dementia',
+      title: 'Homescreen+ · Tablet UI for Dementia',
+    },
+    {
+      src: 'assets/ux/drift-hero.webp',
+      alt: 'Drift Dynamic Island stopping cues concept on iPhone',
+      title: 'Drift · Dynamic Island Stopping Cues',
+    },
+    {
+      src: 'assets/work/tattva-jaggery-packaging.webp',
+      alt: 'Tattva Farms 600g jaggery powder flavour-coded packaging system',
+      title: 'Tattva Farms · Packaging System',
+    },
+    {
+      src: 'assets/work/gdrive-print-soaltee-magazine.webp',
+      alt: 'Soaltee Hotels wedding print spread across six Nepal properties',
+      title: 'Soaltee Hotels · Wedding Print Spread',
+    },
+    {
+      src: 'assets/work/namaste-pay-brochure.webp',
+      alt: 'Namaste Pay bilingual digital wallet print trifold brochure',
+      title: 'Namaste Pay · Fintech Brochure',
+    },
+  ];
+
+  let idx = 0;
+  let userPaused = false;
+  let hovering = false;
+  let timer = null;
+
+  const renderSlide = () => {
+    const s = slides[idx];
+    imgEl.src = assetUrl(s.src);
+    imgEl.alt = s.alt;
+    if (counterEl) counterEl.textContent = `${String(idx + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+    if (titleEl) titleEl.textContent = s.title;
+  };
+
+  const syncTimer = () => {
+    if (timer) {
+      clearInterval(timer);
+      timer = null;
+    }
+    const shouldPlay = !userPaused && !hovering && !getMotionReduced();
+    if (pauseBtn) {
+      pauseBtn.setAttribute('aria-pressed', String(userPaused || getMotionReduced()));
+      pauseBtn.textContent = userPaused || getMotionReduced() ? 'Play' : 'Pause';
+    }
+    if (shouldPlay) {
+      timer = setInterval(() => {
+        idx = (idx + 1) % slides.length;
+        renderSlide();
+      }, 3600);
+    }
+  };
+
+  prevBtn?.addEventListener('click', () => {
+    idx = (idx - 1 + slides.length) % slides.length;
+    renderSlide();
+  });
+  nextBtn?.addEventListener('click', () => {
+    idx = (idx + 1) % slides.length;
+    renderSlide();
+  });
+  pauseBtn?.addEventListener('click', () => {
+    userPaused = !userPaused;
+    syncTimer();
+  });
+
+  reel.addEventListener('mouseenter', () => { hovering = true; syncTimer(); });
+  reel.addEventListener('mouseleave', () => { hovering = false; imgEl.style.transform = ''; syncTimer(); });
+
+  if (stage && window.matchMedia?.('(hover: hover) and (pointer: fine)')?.matches) {
+    stage.addEventListener('pointermove', (e) => {
+      if (getMotionReduced()) return;
+      const r = stage.getBoundingClientRect();
+      const dx = (((e.clientX - r.left) / Math.max(1, r.width)) - 0.5) * -10;
+      const dy = (((e.clientY - r.top) / Math.max(1, r.height)) - 0.5) * -10;
+      imgEl.style.transform = `scale(1.02) translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
+    });
+    stage.addEventListener('pointerleave', () => {
+      imgEl.style.transform = '';
+    });
+  }
+
+  new MutationObserver(() => {
+    if (getMotionReduced()) imgEl.style.transform = '';
+    syncTimer();
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-motion'] });
+
+  syncTimer();
 }
 
 /* --------------------------------------------------------------------------
@@ -232,7 +337,7 @@ function initStories() {
         <div class="story-card__foot">
           <span style="font-size:14px;color:var(--muted);">${s.discipline}</span>
           <div class="story-card__cta-group">
-            ${s.gameId ? `<button class="pill-btn pill-btn--pop game-launch-btn" type="button" data-game-launch="${s.gameId}">${s.gameLabel || 'Play story'}</button>` : ''}
+            ${s.gameId ? `<button class="pill-btn game-launch-btn" type="button" data-game-launch="${s.gameId}">&#9654; ${s.gameLabel || 'Play demo'}</button>` : ''}
             <a class="pill-btn pill-btn--dark" href="${assetUrl(s.deepLink)}" aria-label="Read case study: ${s.title}">Read case study &rarr;</a>
           </div>
         </div>
@@ -1020,6 +1125,19 @@ function initMagneticCta() {
   btn.addEventListener('pointerleave', () => { btn.style.transform = ''; });
 }
 
+function initLiveClock() {
+  const el = document.getElementById('uk-live-clock');
+  if (!el) return;
+  const fmt = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Europe/London',
+    hour: '2-digit',
+    minute: '2-digit',
+  });
+  const tick = () => { el.textContent = fmt.format(new Date()); };
+  tick();
+  setInterval(tick, 30000);
+}
+
 function initMiniGames() {
   const valid = new Set(['find-mum', 'which-way', 'stop-scrolling', 'catch-126', 'too-much-talking', 'match-palette']);
   document.addEventListener('click', async (e) => {
@@ -1053,6 +1171,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initContactForm();
   initRevealObserver();
   initMagneticCta();
+  initLiveClock();
   initMiniGames();
   tracker.syncCounter();
 

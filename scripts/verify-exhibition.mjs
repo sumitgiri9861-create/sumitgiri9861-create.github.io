@@ -234,7 +234,7 @@ try {
     };
   })()`);
   console.log('HOME 1440:', JSON.stringify(homeState));
-  if (homeState.dockDisplay !== 'none' || homeState.featuredCards !== 1 || homeState.secondaryCards !== 4 || homeState.visualStrip !== 4 || homeState.deskCount !== 10 || !homeState.deskFirstLabel.startsWith('01 ·') || !homeState.deskSeventhLabel.includes('Blood Bruise') || !homeState.hasAtkinsonFooter || homeState.badText || homeState.sw > homeState.iw) {
+  if (homeState.dockDisplay === 'none' || homeState.featuredCards !== 1 || homeState.secondaryCards !== 4 || homeState.visualStrip !== 4 || homeState.deskCount !== 10 || !homeState.deskFirstLabel.startsWith('01 ·') || !homeState.deskSeventhLabel.includes('Blood Bruise') || !homeState.hasAtkinsonFooter || homeState.badText || homeState.sw > homeState.iw) {
     throw new Error(`Home 1440 failed: ${JSON.stringify(homeState)}`);
   }
 
