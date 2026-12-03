@@ -209,46 +209,48 @@ try {
 
   const homeState = await evalJs(`(() => {
     const collageCards = document.querySelectorAll('#collage-stories .collage-card').length;
-    const skillsCount = document.querySelectorAll('#skills-wall .skill-word').length;
-    const hasEnvelope = Boolean(document.getElementById('floating-envelope'));
     const hasMenuBtn = Boolean(document.querySelector('[data-menu-open]'));
-    const hasWatermark = document.querySelector('.footer-watermark')?.textContent?.includes('FIND THEIR WAY');
+    const hasShowcase = Boolean(document.querySelector('.hero-showcase img'));
     const footerText = document.querySelector('.site-footer')?.textContent || '';
+    const projectsH = document.getElementById('stories-h')?.textContent?.trim();
+    const removedPresent = Boolean(
+      document.getElementById('motion-toggle') ||
+      document.getElementById('cmd-open-btn') ||
+      document.getElementById('floating-envelope') ||
+      document.querySelector('.hero-redline-box, .hero-squiggle, .scatter-squiggle, #skills-wall, .collage-card--tilt-a, .footer-watermark')
+    );
     const badText = /gillian|bkt \d|studio details:|software as a gift|ktm care|vessel|sandesh|yaminesh|harshada|sahas|\balex\b/i.test(document.body.innerText);
     return {
       collageCards,
-      skillsCount,
-      hasEnvelope,
       hasMenuBtn,
-      hasWatermark,
-      hasBristolFooter: footerText.includes('handmade in Bristol'),
+      hasShowcase,
+      hasBristolFooter: footerText.includes('Built in Bristol'),
+      projectsH,
+      removedPresent,
       badText,
       sw: document.documentElement.scrollWidth,
       iw: window.innerWidth,
     };
   })()`);
   console.log('HOME 1440:', JSON.stringify(homeState));
-  if (homeState.collageCards !== 6 || homeState.skillsCount !== 6 || !homeState.hasEnvelope || !homeState.hasMenuBtn || !homeState.hasWatermark || !homeState.hasBristolFooter || homeState.badText || homeState.sw > homeState.iw) {
+  if (homeState.collageCards !== 6 || !homeState.hasMenuBtn || !homeState.hasShowcase || !homeState.hasBristolFooter || homeState.projectsH !== 'Projects' || homeState.removedPresent || homeState.badText || homeState.sw > homeState.iw) {
     throw new Error(`Home 1440 failed: ${JSON.stringify(homeState)}`);
   }
 
   await runAxe('Home desktop');
-  await snap('v9-home-hero-1440.png');
-  await evalJs(`document.getElementById('skills-split')?.scrollIntoView({ behavior: 'instant' });`);
-  await wait(300);
-  await snap('v9-home-split-1440.png');
+  await snap('v11-unslop-hero-1440.png');
   await evalJs(`document.getElementById('stories')?.scrollIntoView({ behavior: 'instant' });`);
   await wait(300);
-  await snap('v9-home-stories-1440.png');
+  await snap('v11-unslop-projects-1440.png');
   await evalJs(`document.getElementById('contact')?.scrollIntoView({ behavior: 'instant' });`);
   await wait(300);
-  await snap('v9-home-contact-1440.png');
+  await snap('v11-unslop-contact-1440.png');
 
-  // Test fullscreen menu, Find Mum 3-mission game + skip, motion toggle, and Netlify form POST
+  // Test fullscreen menu, Find Mum game + skip, and Netlify form POST
   await evalJs(`window.scrollTo({ top: 0, behavior: 'instant' });`);
   await evalJs(`document.querySelector('[data-menu-open]')?.click();`);
   await wait(200);
-  await snap('v9-fullscreen-menu-1440.png');
+  await snap('v11-unslop-menu-1440.png');
   await runAxe('Fullscreen menu open');
   await evalJs(`document.querySelector('[data-menu-close]')?.click();`);
   await wait(150);
@@ -261,12 +263,6 @@ try {
     await new Promise((r) => setTimeout(r, 400));
     const status = document.getElementById('brief-status')?.textContent;
 
-    const motionBtn = document.getElementById('motion-toggle');
-    motionBtn?.click();
-    const motionAfterClick = document.documentElement.dataset.motion;
-    motionBtn?.click();
-    const motionRestored = document.documentElement.dataset.motion;
-
     document.querySelector('[data-game-launch="find-mum"]')?.click();
     await new Promise((r) => setTimeout(r, 400));
     const gameOpen = Boolean(document.getElementById('game-dialog')?.open);
@@ -275,31 +271,29 @@ try {
     await new Promise((r) => setTimeout(r, 100));
     const gameInsight = document.getElementById('game-body')?.textContent || '';
     const eggText = document.getElementById('egg-counter')?.textContent || '';
-    return { status, motionAfterClick, motionRestored, gameOpen, introHasText, hasInsight: gameInsight.includes('never moves'), eggText };
+    return { status, gameOpen, introHasText, hasInsight: gameInsight.includes('never moves'), eggText };
   })()`);
   console.log('INTERACTIVE 1440:', JSON.stringify(interState));
-  if (!interState.status?.includes('Sent') || capturedPosts.length !== 1 || interState.motionAfterClick !== 'reduce' || interState.motionRestored !== 'full' || !interState.gameOpen || !interState.introHasText || !interState.hasInsight || !interState.eggText.includes('Missions:')) {
+  if (!interState.status?.includes('Sent') || capturedPosts.length !== 1 || !interState.gameOpen || !interState.introHasText || !interState.hasInsight || !interState.eggText.includes('Missions:')) {
     throw new Error(`Home interactive checks failed: ${JSON.stringify(interState)}`);
   }
-  await snap('v9-find-mum-1440.png');
+  await snap('v11-unslop-findmum-1440.png');
   await runAxe('Home + Find Mum modal open');
   await evalJs(`document.getElementById('game-close-btn')?.click();`);
 
-  // 2. Check tablet (768x1024), 390x844, 375x844, 320x700 Home overflow + 44px targets
+  // 2. Check tablet (768x1024), 390x844, 375x844, 320x700 Home overflow + 390px mobile screenshots
   for (const [w, h, mob] of [[768, 1024, false], [390, 844, true], [375, 844, true], [320, 700, true]]) {
     await setViewport(w, h, mob);
-    const mState = await evalJs(`(() => {
-      const env = document.getElementById('floating-envelope');
-      const er = env ? env.getBoundingClientRect() : { width: 0, height: 0 };
-      return { sw: document.documentElement.scrollWidth, iw: window.innerWidth, envW: er.width, envH: er.height };
-    })()`);
+    const mState = await evalJs(`(() => ({ sw: document.documentElement.scrollWidth, iw: window.innerWidth }))()`);
     console.log(`HOME ${w}x${h}:`, JSON.stringify(mState));
     if (mState.sw > mState.iw) throw new Error(`Overflow on Home ${w}x${h}`);
-    if (mState.envW < 44 || mState.envH < 44) throw new Error(`Envelope touch target too small at ${w}`);
-    if (w === 375) {
+    if (w === 390) {
       await evalJs(`window.scrollTo({ top: 0, behavior: 'instant' });`);
       await wait(150);
-      await snap('v9-home-375.png');
+      await snap('v11-unslop-hero-390.png');
+      await evalJs(`document.getElementById('stories')?.scrollIntoView({ behavior: 'instant' });`);
+      await wait(200);
+      await snap('v11-unslop-projects-390.png');
     }
   }
 
