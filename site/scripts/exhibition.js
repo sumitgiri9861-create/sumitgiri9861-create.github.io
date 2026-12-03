@@ -1219,10 +1219,10 @@ function initDarkChoreography() {
       document.addEventListener('keydown', finishIntro, { once: true });
       if (window.gsap && line) {
         window.gsap.timeline({ onComplete: finishIntro })
-          .fromTo(line, { scaleX: 0 }, { scaleX: 1, duration: 0.42, ease: 'power3.out' })
-          .to(curtain, { opacity: 0, duration: 0.35, ease: 'power2.inOut' }, '+=0.08');
+          .fromTo(line, { scaleX: 0 }, { scaleX: 1, duration: 0.28, ease: 'power3.out' })
+          .to(curtain, { opacity: 0, duration: 0.22, ease: 'power2.inOut' }, '+=0.04');
       } else {
-        setTimeout(finishIntro, 820);
+        setTimeout(finishIntro, 560);
       }
     }
   }

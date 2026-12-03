@@ -1633,6 +1633,9 @@ dialog.game-dialog { width: min(860px, calc(100vw - 24px)); max-height: 92dvh; m
 .game-choice.is-miss { background: #3B1820; border-color: #F87171; color: var(--ink); }
 .game-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding-top: 8px; border-top: 1px solid var(--line); }
 
+.stories-grid--featured:empty { min-height: 520px; }
+.stories-grid--secondary:empty { min-height: 360px; }
+
 /* ---------------- Motion & View Transitions ---------------- */
 html.js[data-motion="full"] .reveal { opacity: 0; transform: translateY(14px); }
 html.js[data-motion="full"] .reveal.in-view { opacity: 1; transform: none; transition: opacity var(--dur-reveal) var(--ease), transform var(--dur-reveal) var(--ease); transition-delay: calc(var(--i, 0) * var(--stagger)); }
