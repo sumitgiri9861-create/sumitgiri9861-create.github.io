@@ -21,15 +21,15 @@
       problem: 'Normal view. Pick one of the other views to see the problem it simulates.',
     },
     tablet: {
-      problem: "Aisha is an illustrative persona from Homescreen+, a home screen for people living with dementia. Here an update moves her tiles and puts HOME at the top. Our co-designers stopped trusting launchers that moved things around after updates.",
+      problem: "Aisha is an illustrative persona from Homescreen+, a home screen for people living with dementia. Here an update shuffles her tiles and puts HOME at the top, which is exactly the kind of change that makes her anxious.",
       fixed: 'Fixed: Homescreen+ never rearranges itself, and HOME stays at the bottom. 3 of 5 testers missed it when it sat at the top.',
       fix: 'Fix it: lock the layout',
       href: 'case-studies/homescreen/',
       label: 'Read the Homescreen+ case study',
     },
     vision: {
-      problem: 'A rough blur and low-contrast simulation. It is not what every person with low vision sees, but small, faint text fails a lot of people.',
-      fixed: 'Fixed: bigger text and strong contrast. In AccoBus I designed to WCAG 2.2 AAA contrast from the start, not as an extra.',
+      problem: 'A rough blur and low-contrast simulation. It is not what everyone with low vision sees, but small, faint text fails a lot of people.',
+      fixed: 'Fixed: bigger text and strong contrast. I designed AccoBus to WCAG 2.2 AAA contrast from the first sketch.',
       fix: 'Fix it: AAA contrast and bigger text',
       href: 'case-studies/accobus/',
       label: 'Read the AccoBus case study',
