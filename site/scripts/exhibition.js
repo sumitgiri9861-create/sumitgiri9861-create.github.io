@@ -1251,12 +1251,12 @@ function initDarkChoreography() {
         { y: 0, duration: 0.5, stagger: 0.05, ease: 'power3.out', clearProps: 'transform' }
       );
     }
-    const heroArt = document.querySelector('.hero-proof__sheet');
+    const heroArt = document.querySelector('.nh-photo img');
     if (heroArt) {
       window.gsap.fromTo(
         heroArt,
-        { scale: 0.985 },
-        { scale: 1, duration: 0.45, delay: 0.12, ease: 'power2.out', clearProps: 'transform' }
+        { y: 40, rotate: -2 },
+        { y: 0, rotate: 0, duration: 0.7, delay: 0.1, ease: 'power3.out', clearProps: 'transform' }
       );
     }
     if (window.ScrollTrigger) {

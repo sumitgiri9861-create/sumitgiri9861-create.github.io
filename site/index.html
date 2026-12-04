@@ -17,7 +17,7 @@
 <link rel="canonical" href="https://sumitgiri.com.np/">
 <link rel="preload" href="assets/fonts/zodiak-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="assets/ux/homescreen-hero.webp" imagesrcset="assets/ux/homescreen-hero-720.webp 720w, assets/ux/homescreen-hero.webp 1440w" imagesizes="(max-width: 900px) 92vw, 46vw" fetchpriority="high">
+<link rel="preload" as="image" href="assets/personal/sumit-cutout-900.webp" imagesrcset="assets/personal/sumit-cutout-560.webp 560w, assets/personal/sumit-cutout-900.webp 900w" imagesizes="(max-width: 900px) 78vw, 40vw" fetchpriority="high">
 <link rel="modulepreload" href="scripts/works-data.js">
 <script src="scripts/motion-init.js"></script>
 <script type="application/ld+json">
@@ -65,65 +65,39 @@
 <main id="main-content">
 
   <!-- 1. HERO -->
-  <section class="hero container" aria-label="Introduction">
-    <div class="hero-split">
-      <div class="hero-copy">
-        <p class="hero-eyebrow hero-stagger">Sumit Raj Giri · UX designer &amp; researcher · Bristol</p>
-        <h1 class="hero-headline hero-stagger" id="manifesto-headline">
-          I design and test interfaces for older adults, blind walkers and shared family tablets
-        </h1>
-        <p class="hero-subhead hero-stagger">
-          Four years of print and packaging design in Nepal, now an MSc UX student at Birmingham City University. I code my own prototypes and test them in real streets and living rooms.
-        </p>
-        <p class="hero-availability hero-stagger">Looking for a 20-week UK UX placement from January 2027 · no visa sponsorship needed</p>
-        <div class="hero-cta-row hero-stagger">
-          <a class="btn btn--primary" href="#projects">View work</a>
-          <a class="btn btn--ghost" href="assets/cv/Sumit-Raj-Giri-CV.pdf" target="_blank" rel="noopener noreferrer">Download CV (PDF)</a>
-        </div>
-      </div>
+  <section class="nh container" aria-labelledby="manifesto-headline">
+    <h1 class="nh-title" id="manifesto-headline">
+      <span class="nh-name hero-stagger" aria-hidden="true"><span>Sumit</span><span>Raj Giri</span></span>
+      <span class="sr-only">Sumit Raj Giri</span>
+      <span class="nh-line hero-stagger">designs for the people tech forgets, then tests it on them. Not on himself.</span>
+    </h1>
 
-      <figure class="hero-visual hero-proof">
-        <div class="hero-proof__sheet">
-          <span class="crop crop--tl" aria-hidden="true"></span><span class="crop crop--tr" aria-hidden="true"></span>
-          <span class="crop crop--bl" aria-hidden="true"></span><span class="crop crop--br" aria-hidden="true"></span>
-          <div class="hero-proof__stage">
-            <img src="assets/ux/homescreen-hero.webp" srcset="assets/ux/homescreen-hero-720.webp 720w, assets/ux/homescreen-hero.webp 1440w" sizes="(max-width: 900px) 92vw, 46vw" alt="Three Homescreen+ tablet screens for Aisha: a fixed home grid, a who-to-call screen with family photos, and a photos screen, each with a large HOME button at the bottom" width="1440" height="900" fetchpriority="high" decoding="async">
-            <svg class="proof-mark" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
-              <path class="proof-mark__ink" pathLength="1" d="M88 772 C 96 718, 300 712, 470 722 C 545 728, 548 790, 480 806 C 330 830, 120 822, 92 796 C 80 784, 90 760, 140 744"/>
-            </svg>
-          </div>
-        </div>
-        <figcaption class="hero-proof__note"><span class="hand-note">3 of 5 testers missed HOME at the top, so I moved it to the bottom.</span> Homescreen+, 2nd place in the BCU Dementia Design Challenge.</figcaption>
-      </figure>
+    <figure class="nh-photo">
+      <img src="assets/personal/sumit-cutout-900.webp" srcset="assets/personal/sumit-cutout-560.webp 560w, assets/personal/sumit-cutout-900.webp 900w" sizes="(max-width: 900px) 78vw, 40vw" alt="Sumit Raj Giri, smiling, in a black hoodie" width="900" height="1112" fetchpriority="high" decoding="async">
+      <figcaption class="sr-only">Photo of Sumit</figcaption>
+    </figure>
+    <p class="nh-note nh-note--me hand-note" aria-hidden="true">that's me &rarr;</p>
+    <p class="nh-note nh-note--kern hand-note" aria-hidden="true">ex print guy. still checks the kerning.</p>
+
+    <div class="nh-foot">
+      <p class="nh-sub hero-stagger">UX designer &amp; researcher in Bristol. Four years of posters and packaging in Nepal, now an MSc UX student at Birmingham City University. I design for older adults, blind walkers and shared family tablets, and I code my own prototypes.</p>
+      <div class="hero-cta-row hero-stagger">
+        <a class="btn btn--primary" href="#projects">See the work</a>
+        <a class="btn btn--ghost" href="assets/cv/Sumit-Raj-Giri-CV.pdf" target="_blank" rel="noopener noreferrer">Download CV (PDF)</a>
+      </div>
     </div>
+    <p class="nh-sticker"><strong>Free from Jan 2027</strong> for a 20-week UK UX placement. No visa sponsorship needed.</p>
   </section>
 
-  <!-- 1b. STORY -->
-  <section class="section-band container story-proof" id="story" aria-labelledby="story-proof-h">
-    <div class="section-head">
-      <div>
-        <p class="section-kicker">How I work</p>
-        <h2 class="section-title" id="story-proof-h">Proofs before pixels</h2>
-      </div>
-    </div>
-    <ol class="story-proof__steps">
-      <li class="story-proof__step">
-        <span class="story-proof__num" aria-hidden="true">01</span>
-        <h3 class="story-proof__title">What I do</h3>
-        <p>I design for people products often leave out: older adults living with dementia, blind and partially sighted walkers, and wheelchair users. I build the prototypes in HTML, CSS and JavaScript myself, so testers use real focus, contrast and timing instead of a static mockup.</p>
-      </li>
-      <li class="story-proof__step">
-        <span class="story-proof__num" aria-hidden="true">02</span>
-        <h3 class="story-proof__title">Why I'm different</h3>
-        <p>Before UX I spent four years on posters, packaging and brand systems for clients like Tattva Farms, HAMS Hospital and Soaltee. In print, a mistake is expensive once the run is printed, so every job goes through proofs first. I treat interfaces the same way: put a working proof in front of people, mark up what breaks, then revise.</p>
-      </li>
-      <li class="story-proof__step">
-        <span class="story-proof__num" aria-hidden="true">03</span>
-        <h3 class="story-proof__title">How the ideas start</h3>
-        <p>From what people actually do. Homescreen+ started when our co-designers stopped trusting launchers that rearranged themselves after updates. My dissertation started when audio-only directions came last across 18 walks in Navigating the City.</p>
-      </li>
+  <!-- 1b. SHORT VERSION -->
+  <section class="section-band container nv" id="story" aria-labelledby="story-proof-h">
+    <p class="section-kicker">The short version</p>
+    <h2 class="nv-title" id="story-proof-h">Print taught me to proof everything. <em>UX let me proof it on people.</em></h2>
+    <ol class="nv-list">
+      <li><span class="nv-num" aria-hidden="true">01</span><p><strong>What I do.</strong> Interfaces for people products leave out: older adults living with dementia, blind and partially sighted walkers, wheelchair users. I build the prototypes myself in HTML, CSS and JavaScript, so testers poke real focus, contrast and timing, not a pretty picture.</p></li>
+      <li><span class="nv-num" aria-hidden="true">02</span><p><strong>Why I'm a bit different.</strong> Four years of posters, packaging and brand work for Tattva Farms, HAMS Hospital and Soaltee. In print, a typo costs you a whole run, so nothing ships without a proof. I treat interfaces the same way: proof, mark up what breaks, revise.</p></li>
+      <li><span class="nv-num" aria-hidden="true">03</span><p><strong>Where ideas come from.</strong> Watching people, not mood boards. Homescreen+ started when our co-designers stopped trusting launchers that shuffled after updates. My dissertation started when audio-only directions came last across 18 walks.</p></li>
     </ol>
-    <p class="story-proof__origin">I'm from Bhaktapur, Nepal. I learned design from YouTube tutorials and my BSc (Hons) Multimedia Technologies, then from clients. <a href="#human-story">More about me</a></p>
   </section>
 
   <!-- 1c. LENS -->
@@ -285,6 +259,26 @@
     </div>
   </section>
 
+  <!-- 2b. PRINT COLLAGE -->
+  <section class="section-band container pc" id="print" aria-labelledby="print-h">
+    <div class="section-head">
+      <div>
+        <p class="section-kicker">Before UX</p>
+        <h2 class="section-title" id="print-h">I made things you could hold</h2>
+      </div>
+      <a class="pill-btn btn--ghost" href="work/">All 34 pieces &rarr;</a>
+    </div>
+    <ul class="pc-wall" role="list">
+      <li class="pc-item pc-item--1"><a href="work/"><img src="assets/work/ssd-nepathya-concert.webp" width="1024" height="1280" alt="Nepathya concert poster with the singer lit in yellow" loading="lazy" decoding="async"></a></li>
+      <li class="pc-item pc-item--2"><a href="work/"><img src="assets/work/tattva-jaggery-packaging.webp" width="1600" height="864" alt="Tattva Farms jaggery powder jars on a green hillside" loading="lazy" decoding="async"></a></li>
+      <li class="pc-item pc-item--3"><a href="work/"><img src="assets/work/behance-poster-astronaut.webp" width="1152" height="1440" alt="Feeling Lost? poster with an astronaut in front of a blue vortex" loading="lazy" decoding="async"></a></li>
+      <li class="pc-item pc-item--4"><a href="work/"><img src="assets/work/gdrive-concept-nepali-girl.webp" width="960" height="1200" alt="Bruise poster concept with a portrait of a Nepali girl" loading="lazy" decoding="async"></a></li>
+      <li class="pc-item pc-item--5"><a href="work/"><img src="assets/work/natures-lipbalm.webp" width="1080" height="1350" alt="Natural strawberry lip balm product ad" loading="lazy" decoding="async"></a></li>
+      <li class="pc-item pc-item--6"><a href="work/"><img src="assets/work/gdrive-print-hams-bag.webp" width="1600" height="1067" alt="HAMS Hospital printed carry bags" loading="lazy" decoding="async"></a></li>
+    </ul>
+    <p class="pc-note hand-note">none of these went to print without a proof. old habit.</p>
+  </section>
+
   <!-- 3. PLAY THE RESEARCH -->
   <section class="section-band container" id="games-strip" aria-labelledby="games-h">
     <div class="section-head">
@@ -324,32 +318,48 @@
   <section class="section-band container" id="about" aria-labelledby="about-h">
     <div class="section-head">
       <div>
-        <p class="section-kicker">Background</p>
-        <h2 class="section-title" id="about-h">About</h2>
+        <p class="section-kicker">About</p>
+        <h2 class="section-title" id="about-h">From Bhaktapur to Bristol</h2>
       </div>
       <a class="pill-btn btn--ghost" href="photos/">Phone photography &rarr;</a>
     </div>
 
     <div class="about-spread">
-      <figure class="about-photo-frame">
-        <img src="assets/personal/phone-harbour-dusk.webp" alt="Bristol harbour dusk reflections taken on Sumit's phone" width="768" height="1024" loading="lazy">
-        <figcaption>Bristol harbour · clicked on my phone</figcaption>
+      <figure class="about-photo-frame about-photo-frame--me">
+        <img src="assets/personal/sumit-sky.webp" alt="Sumit looking up at a blue sky with clouds" width="800" height="1067" loading="lazy" decoding="async">
+        <figcaption class="hand-note">thinking about button sizes, probably</figcaption>
       </figure>
 
       <div class="about-prose">
-        <p>
-          I am an MSc User Experience Design student at Birmingham City University based in Bristol. I learned design through YouTube tutorials alongside my BSc (Hons) Multimedia Technologies at Islington College, Kathmandu (London Metropolitan University, 2019–2022).
-        </p>
-        <p>
-          Before my MSc, I worked for four years across print systems, packaging, and UI visuals for Namaste Pay, Tattva Farms, Soaltee Hotels, HAMS Hospital, Sudha Group, and remotely for Yirifi.ai.
-        </p>
-        <p>
-          I write HTML, CSS, and JavaScript prototypes myself so usability sessions test real keyboard focus, contrast, and movement rather than static mockups.
-        </p>
-        <div class="topic-pills" style="margin-top:4px;">
-          <span class="topic-pill topic-pill--cool">MSc UX Design · BCU</span>
-          <span class="topic-pill">BSc (Hons) Multimedia Technologies</span>
-          <span class="topic-pill">34 shipped visual pieces</span>
+        <p>I grew up in Bhaktapur, Nepal. I learned design from YouTube tutorials alongside a BSc (Hons) Multimedia Technologies at Islington College, Kathmandu (London Metropolitan University, 2019–2022), then from clients.</p>
+        <p>Four years of print, packaging and UI visuals followed, for Namaste Pay, Tattva Farms, Soaltee Hotels, HAMS Hospital, Sudha Group and, remotely, Yirifi.ai. Now I'm doing an MSc in User Experience Design at Birmingham City University and living in Bristol.</p>
+
+        <h3 class="faq-title" id="faq-h">Before you ask</h3>
+        <div class="faq" aria-labelledby="faq-h">
+          <details>
+            <summary>Designer or developer?</summary>
+            <p>Designer. I code my own prototypes because testers should poke something real. I'm not applying for developer roles, but I won't hand your developers a mockup that can't exist.</p>
+          </details>
+          <details>
+            <summary>Do you need visa sponsorship?</summary>
+            <p>No. That one's easy.</p>
+          </details>
+          <details>
+            <summary>When can you start?</summary>
+            <p>January 2027, for a 20-week UK placement.</p>
+          </details>
+          <details>
+            <summary>Print to UX? Really?</summary>
+            <p>Really. Print is unforgiving: a typo costs you a whole run. That habit of proofing everything is exactly what usability testing is.</p>
+          </details>
+          <details>
+            <summary>Why accessibility?</summary>
+            <p>Because the people who struggle most with an interface find every problem in it. Design for them and everyone else gets a better product for free.</p>
+          </details>
+          <details>
+            <summary>Is the game actually playable?</summary>
+            <p>Yes. <a href="#games-strip">Find Mum</a> runs in your browser. It's short, I promise.</p>
+          </details>
         </div>
       </div>
     </div>
@@ -360,7 +370,8 @@
     <div class="contact-grid">
       <div>
         <p class="section-kicker">Contact</p>
-        <h2 class="section-title" id="contact-h">Get in touch</h2>
+        <h2 class="contact-loud" id="contact-h">Say hi.</h2>
+        <p class="hand-note contact-aside">I reply faster than my prototypes load.</p>
         <a class="contact-email-link" href="mailto:sumitgiri9861@gmail.com">sumitgiri9861@gmail.com</a>
         <p class="section-desc" style="margin-bottom:22px;">
           Available from late January 2027 for a 20-week UK UX placement with no visa sponsorship required. Send a note if your team ships accessible, research-led products.
