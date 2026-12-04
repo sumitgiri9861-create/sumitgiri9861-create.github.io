@@ -1816,3 +1816,9 @@ html[data-motion="reduce"] .pc-item a { transition: none; }
 html[data-motion="reduce"] .cs-page-wrap .cs-next-card strong { transition: none; }
 .cs-page-wrap .cs-tldr-cell { align-content: start; }
 @media (max-width: 900px) { .cs-page-wrap .cs-page-hero h1 { font-weight: 700; } }
+.nh-photo img {
+  -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent 98%), linear-gradient(to right, transparent 0, #000 14%, #000 88%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to bottom, #000 70%, transparent 98%), linear-gradient(to right, transparent 0, #000 14%, #000 88%, transparent 100%);
+  mask-composite: intersect;
+}
