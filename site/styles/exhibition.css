@@ -1781,3 +1781,38 @@ html[data-motion="reduce"] .pc-item a { transition: none; }
 .contact-aside { font-size: 20px; transform: rotate(-2deg); margin-bottom: 18px; }
 .nh-photo img { -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent 100%); mask-image: linear-gradient(to bottom, #000 82%, transparent 100%); }
 @media (min-width: 901px) { .nh-photo { width: clamp(300px, 34vw, 500px); } .nh-sticker { bottom: clamp(60px, 9vw, 130px); right: clamp(0px, 1.5vw, 24px); } }
+
+/* ===== Case studies restyle: match the loud home page ===== */
+.cs-page-wrap { counter-reset: cs; }
+.cs-page-wrap .cs-page-hero { background: none; border: 0; border-radius: 0; padding: clamp(8px, 2vw, 24px) 0 0; margin-bottom: clamp(32px, 5vw, 64px); }
+.cs-page-wrap .cs-page-hero h1 { font-weight: 700; font-size: clamp(44px, 7vw, 108px); line-height: 0.92; letter-spacing: -0.04em; max-width: 14ch; margin: 18px 0 24px; }
+.cs-page-wrap .cs-page-hero h1 .hand-accent { font-family: var(--font-display); font-weight: 700; color: var(--tomato); font-size: inherit; }
+.cs-page-wrap .cs-page-lead { font-family: var(--font-display); font-size: clamp(21px, 2.2vw, 30px); line-height: 1.25; color: var(--ink); max-width: 34ch; }
+.cs-page-wrap .cs-tldr-strip { gap: 0; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--line-strong); margin-bottom: 28px; }
+.cs-page-wrap .cs-tldr-cell { border: 0; border-radius: 0; background: none; padding: 14px 16px 14px 0; }
+.cs-page-wrap .cs-tldr-cell + .cs-tldr-cell { border-left: 1px solid var(--line-strong); padding-left: 16px; }
+.cs-page-wrap .cs-tldr-cell span { text-transform: uppercase; letter-spacing: 0.08em; font-size: 12px; font-weight: 700; color: var(--tomato); }
+.cs-page-wrap .cs-hero-frame { background: #fff; border: 0; border-radius: 0; padding: 10px; box-shadow: 0 14px 32px rgba(26, 23, 18, 0.14); transform: rotate(-0.6deg); }
+.cs-page-wrap .cs-prose-section { border-top: 2px solid var(--ink); padding-block: clamp(28px, 4vw, 48px); }
+.cs-page-wrap .cs-prose-section h2 { counter-increment: cs; font-weight: 700; font-size: clamp(32px, 4vw, 56px); line-height: 1; letter-spacing: -0.03em; margin-bottom: 20px; }
+.cs-page-wrap .cs-prose-section h2::before { content: counter(cs, decimal-leading-zero); display: block; font-size: 0.42em; color: var(--tomato); margin-bottom: 10px; font-variant-numeric: tabular-nums; letter-spacing: 0; }
+.cs-page-wrap .cs-prose-section--navy { border-top: 0; border-radius: 0; }
+.cs-page-wrap .cs-prose-section--navy h2::before { color: var(--mustard); }
+.cs-page-wrap .cs-figure { background: #fff; border: 0; border-radius: 0; padding: 10px 10px 14px; box-shadow: 0 10px 24px rgba(26, 23, 18, 0.12); }
+.cs-page-wrap .cs-evidence-grid { gap: clamp(18px, 2.5vw, 32px); }
+.cs-page-wrap .cs-evidence-grid .cs-figure:nth-child(odd) { transform: rotate(-0.8deg); }
+.cs-page-wrap .cs-evidence-grid .cs-figure:nth-child(even) { transform: rotate(0.8deg); }
+.cs-page-wrap details.research-details { background: none; border: 0; border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong); border-radius: 0; padding: 4px 0; }
+.cs-page-wrap .cs-next-grid { border-top: 2px solid var(--ink); }
+.cs-page-wrap .cs-next-card { background: none; border: 0; border-radius: 0; padding: 12px 0; }
+.cs-page-wrap .cs-next-card strong { font-weight: 700; font-size: clamp(28px, 3.4vw, 48px); line-height: 1; letter-spacing: -0.03em; transition: color var(--dur-hover) var(--ease); }
+.cs-page-wrap .cs-next-card:hover strong, .cs-page-wrap .cs-next-card:focus-visible strong { color: var(--tomato); }
+@media (max-width: 700px) {
+  .cs-page-wrap .cs-tldr-strip { grid-template-columns: 1fr 1fr; }
+  .cs-page-wrap .cs-tldr-cell:nth-child(3) { border-left: 0; padding-left: 0; }
+  .cs-page-wrap .cs-tldr-cell:nth-child(n+3) { border-top: 1px solid var(--line-strong); }
+  .cs-page-wrap .cs-evidence-grid .cs-figure { transform: none; }
+}
+html[data-motion="reduce"] .cs-page-wrap .cs-next-card strong { transition: none; }
+.cs-page-wrap .cs-tldr-cell { align-content: start; }
+@media (max-width: 900px) { .cs-page-wrap .cs-page-hero h1 { font-weight: 700; } }
