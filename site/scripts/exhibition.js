@@ -942,7 +942,7 @@ function initArchiveCatalog(viewer) {
         <img src="${assetUrl(w.thumb)}" srcset="${rootSrcset(w)}" sizes="(max-width: 600px) 92vw, 30vw" alt="${w.title} — ${w.medium}" width="${w.w}" height="${w.h}" loading="lazy" decoding="async">
       </div>
       <div class="cat-card__headrow">
-        <span style="font-size:13px;font-weight:700;color:var(--brick);">${w.discipline}</span>
+        <span style="font-size:14px;font-weight:700;color:var(--brick);">${w.discipline}</span>
       </div>
       <strong style="font-size:17px;font-weight:700;">${w.title}</strong>
       <span class="cat-card__client" style="font-size:14px;color:var(--muted);">${w.client}</span>
@@ -1215,22 +1215,22 @@ function initDarkChoreography() {
     requestAnimationFrame(raf);
   }
 
-  // GSAP Hero stagger (600ms ease-out) + ScrollTrigger work card scale 0.96 -> 1
+  // GSAP Hero lift (500ms ease-out) + ScrollTrigger work card scale 0.97 -> 1 (preserve full opacity contrast)
   if (window.gsap) {
     const heroItems = document.querySelectorAll('.hero-stagger');
     if (heroItems.length) {
       window.gsap.fromTo(
         heroItems,
-        { y: 18, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.6, stagger: 0.06, ease: 'power3.out', clearProps: 'transform,opacity' }
+        { y: 14 },
+        { y: 0, duration: 0.5, stagger: 0.05, ease: 'power3.out', clearProps: 'transform' }
       );
     }
     const heroArt = document.querySelector('.hero-illustration');
     if (heroArt) {
       window.gsap.fromTo(
         heroArt,
-        { opacity: 0, scale: 0.98 },
-        { opacity: 1, scale: 1, duration: 0.55, delay: 0.22, ease: 'power2.out', clearProps: 'transform,opacity' }
+        { scale: 0.985 },
+        { scale: 1, duration: 0.45, delay: 0.12, ease: 'power2.out', clearProps: 'transform' }
       );
     }
     if (window.ScrollTrigger) {
@@ -1238,13 +1238,13 @@ function initDarkChoreography() {
       document.querySelectorAll('.project-card').forEach((card) => {
         window.gsap.fromTo(
           card,
-          { scale: 0.96, opacity: 0.85 },
+          { scale: 0.97, y: 14 },
           {
             scale: 1,
-            opacity: 1,
+            y: 0,
             duration: 0.45,
             ease: 'power2.out',
-            clearProps: 'transform,opacity',
+            clearProps: 'transform',
             scrollTrigger: { trigger: card, start: 'top 90%', once: true },
           }
         );
