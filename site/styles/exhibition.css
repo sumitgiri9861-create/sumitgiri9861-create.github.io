@@ -846,6 +846,10 @@ img { max-width: 100%; height: auto; display: block; }
 }
 
 /* ---------------- Full-Screen Menu Overlay ---------------- */
+.fullscreen-menu[hidden] {
+  display: none;
+}
+
 .fullscreen-menu {
   position: fixed;
   inset: 0;
