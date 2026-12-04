@@ -1432,7 +1432,7 @@ function initCommandPalette() {
       },
     },
     { group: 'Quick Actions', label: 'Copy email (sumitgiri9861@gmail.com)', tag: 'Contact', run: () => navigator.clipboard?.writeText('sumitgiri9861@gmail.com') },
-    { group: 'Quick Actions', label: 'Open CV (PDF)', tag: 'Resume', run: () => window.open(assetUrl('assets/cv/Sumit-Raj-Giri-CV.pdf'), '_blank', 'noopener,noreferrer') },
+    { group: 'Quick Actions', label: 'Open CV (PDF)', tag: 'Resume', run: () => window.open(assetUrl('assets/cv/Sumit-Raj-Giri-CV.pdf?v=20261204'), '_blank', 'noopener,noreferrer') },
   ];
 
   const ensurePalette = () => {
