@@ -49,6 +49,16 @@ Derived from direct inspection of 18 individual portfolios (`worksruthi.com`, `a
 
 ---
 
+## Story, Concept & Experience Rules
+
+1. **One Concept Carried Through Every Section** — Root visual tokens, copy, and interactions in one authentic personal thesis (for Sumit: **press-proof precision** connecting 4 years of physical print/packaging in Nepal & Singapore to coded, Birmingham street-tested inclusive UX).
+2. **Person & Trade Origin Visible in 5 Seconds** — Show the person's real face, hand, or physical artifact above the fold alongside plain-English hiring proof (who you help, solo attribution, downloadable CV, and UK work-eligibility clarity). Never ship an empty silhouette or generic stock illustration (stock plants/abstract blobs are worse than no image).
+3. **Show How the Idea Sparked** — Frame project rows around `Human Problem -> Proof/Design Decision -> Coded Prototype -> Field Outcome` plus a brief *"Origin spark"* explaining why the idea happened in plain language (avoiding unexplained insider names or acronyms like bare `SUS 76.7` without stakes).
+4. **Scoped Environmental Proof, Never Global Sabotage** — Prove accessibility skill inside interactive `[data-lens-stage]` demo sandboxes (click-triggered audio, contrast/glare toggles, `Esc` reset, `prefers-reduced-motion` static fallback) instead of blurring or scrambling the portfolio's own navigation or breaking WCAG AA.
+5. **Break Section Rhythm & Provide Jump Navigation** — Never repeat the exact same card-in-card layout more than twice in a row; add an above-the-fold jump index and a static preview/outcome fallback alongside click-to-boot interactive games.
+
+---
+
 ## Pre-Ship Review Checklist (Every Page)
 
 - [ ] **Palette & Contrast:** Tinted paper/dark ramp only, single accent per screen (`#C43B1E` tomato on paper / `#E9B23A` mustard on `#1F2A44` navy), zero gradients behind text, all body & UI text `>= 4.5:1` (`axe` 0 serious/critical).
@@ -57,3 +67,5 @@ Derived from direct inspection of 18 individual portfolios (`worksruthi.com`, `a
 - [ ] **Layout & Mobile First (`390 / 768 / 1440`):** Mobile hero stacks painted art above text; all tap targets `>= 44px`; `0` horizontal overflow or overlaps.
 - [ ] **Hero & Speed Budget:** Clean URLs (`.html` redirected cleanly), painted hero WebP `<= 200 KB`, total homepage transfer `<= 2.5 MB`, `0 B` of Phaser/game code loaded until Play is clicked, Lighthouse mobile Perf `>= 85` / LCP `<= 2.5s`.
 - [ ] **Motion & Transitions:** GSAP/Lenis gated on `!prefers-reduced-motion`, hero text rise (`600ms`) + subtle idle, work-card hover `"view"` disc cursor only on cards, 400ms paper-wipe transition (`reduce` uses fades only).
+- [ ] **5-Second Stranger Test & Storytelling:** A cold visitor immediately grasps what Sumit does, why his print-to-code background differs, how each idea originated, solo vs team role, CV download, and UK placement eligibility without insider jargon or placeholder silhouettes.
+- [ ] **Section Rhythm & Mobile/Scoped-Demo Parity:** Varied section structures (no > 2 identical card blocks in a row, no card-in-card nesting, no empty image slots), any lens/audio demos strictly scoped inside `[data-lens-stage]` with `Esc` reset, and verified on `375px` mobile with inline annotations.
