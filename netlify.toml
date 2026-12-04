@@ -23,31 +23,31 @@
 
 [[redirects]]
   from = "/archive.html"
-  to = "/work.html"
+  to = "/work/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/archive"
-  to = "/work.html"
+  to = "/work/"
   status = 301
   force = true
 
 [[redirects]]
-  from = "/case-studies"
-  to = "/case-studies.html"
+  from = "/case-studies.html"
+  to = "/case-studies/"
   status = 301
   force = true
 
 [[redirects]]
-  from = "/work"
-  to = "/work.html"
+  from = "/work.html"
+  to = "/work/"
   status = 301
   force = true
 
 [[redirects]]
-  from = "/photos"
-  to = "/photos.html"
+  from = "/photos.html"
+  to = "/photos/"
   status = 301
   force = true
 
@@ -55,7 +55,7 @@
   for = "/*"
   [headers.values]
     Strict-Transport-Security = "max-age=31536000; includeSubDomains"
-    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests"
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests"
     X-Frame-Options = "DENY"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"

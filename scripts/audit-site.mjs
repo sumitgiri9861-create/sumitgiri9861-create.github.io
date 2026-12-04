@@ -6,9 +6,9 @@ const ROOT = process.cwd();
 const SITE = path.join(ROOT, 'site');
 const PAGES = [
   'index.html',
-  'case-studies.html',
-  'work.html',
-  'photos.html',
+  'case-studies/index.html',
+  'work/index.html',
+  'photos/index.html',
   'thanks/index.html',
   '404.html',
   'case-studies/homescreen/index.html',
