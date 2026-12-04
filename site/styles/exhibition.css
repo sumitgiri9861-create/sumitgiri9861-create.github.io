@@ -787,6 +787,7 @@ img { max-width: 100%; height: auto; display: block; }
 
 .site-footer a { color: var(--navy-ink); }
 .site-footer a:hover { color: var(--mustard); }
+.site-footer .brand-mark-img { filter: brightness(0) invert(0.94); }
 
 .footer-nav-cols {
   display: grid;

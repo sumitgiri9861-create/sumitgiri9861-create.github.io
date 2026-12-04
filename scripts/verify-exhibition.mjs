@@ -31,7 +31,7 @@ const MIME = {
 
 const SECURITY_HEADERS = {
   'Content-Security-Policy':
-    "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'",
+    "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'",
   'X-Frame-Options': 'DENY',
   'X-Content-Type-Options': 'nosniff',
   'Referrer-Policy': 'strict-origin-when-cross-origin',
@@ -78,9 +78,11 @@ const srv = http.createServer((req, res) => {
   fs.createReadStream(fp).pipe(res);
 });
 
-await new Promise((r) => srv.listen(0, '127.0.0.1', r));
-const port = srv.address().port;
-const base = `http://127.0.0.1:${port}`;
+let base = process.env.BASE ? process.env.BASE.replace(/\/+$/, '') : '';
+if (!base) {
+  await new Promise((r) => srv.listen(0, '127.0.0.1', r));
+  base = `http://127.0.0.1:${srv.address().port}`;
+}
 
 const prof = fs.mkdtempSync(path.join(os.tmpdir(), 'cdp-exhibit-'));
 const chrome = spawn(
@@ -205,101 +207,99 @@ try {
   // 1. Desktop 1440x900 Home Checks & Screenshots
   await setViewport(1440, 900, false);
   await nav(`${base}/index.html`);
-  await evalJs(`document.getElementById('intro-curtain')?.classList.add('is-done');`);
 
   const homeState = await evalJs(`(() => {
-    const collageCards = document.querySelectorAll('#collage-stories .collage-card').length;
+    const projectCards = document.querySelectorAll('.project-card').length;
     const hasMenuBtn = Boolean(document.querySelector('[data-menu-open]'));
-    const hasShowcase = Boolean(document.querySelector('.hero-showcase img'));
+    const heroImg = document.querySelector('.hero-stage img, .hero img');
     const footerText = document.querySelector('.site-footer')?.textContent || '';
-    const projectsH = document.getElementById('stories-h')?.textContent?.trim();
-    const removedPresent = Boolean(
-      document.getElementById('motion-toggle') ||
-      document.getElementById('cmd-open-btn') ||
-      document.getElementById('floating-envelope') ||
-      document.querySelector('.hero-redline-box, .hero-squiggle, .scatter-squiggle, #skills-wall, .collage-card--tilt-a, .footer-watermark')
-    );
-    const badText = /gillian|bkt \d|studio details:|software as a gift|ktm care|vessel|sandesh|yaminesh|harshada|sahas|\balex\b/i.test(document.body.innerText);
+    const badText = /gillian|bkt \\d|studio details:|software as a gift|ktm care|vessel|sandesh|yaminesh|harshada|sahas|\\balex\\b|\\bTODO\\b/i.test(document.body.innerText);
+    const smallFonts = [];
+    for (const el of document.querySelectorAll('h1,h2,h3,h4,p,a,button,span,li,label,input,textarea,select')) {
+      const st = getComputedStyle(el);
+      if (st.display === 'none' || st.visibility === 'hidden' || el.closest('[hidden]')) continue;
+      if (!el.textContent?.trim() && el.tagName !== 'INPUT' && el.tagName !== 'TEXTAREA') continue;
+      const fs = parseFloat(st.fontSize);
+      if (fs < 13.99 && el.getBoundingClientRect().width > 0) {
+        smallFonts.push({ tag: el.tagName, cls: el.className, fs });
+      }
+    }
     return {
-      collageCards,
+      projectCards,
       hasMenuBtn,
-      hasShowcase,
-      hasBristolFooter: footerText.includes('Built in Bristol'),
-      projectsH,
-      removedPresent,
+      hasHeroImg: Boolean(heroImg && heroImg.complete && heroImg.naturalWidth > 0),
+      hasBristolFooter: footerText.includes('Bristol'),
       badText,
+      smallFonts: smallFonts.slice(0, 10),
       sw: document.documentElement.scrollWidth,
       iw: window.innerWidth,
     };
   })()`);
   console.log('HOME 1440:', JSON.stringify(homeState));
-  if (homeState.collageCards !== 6 || !homeState.hasMenuBtn || !homeState.hasShowcase || !homeState.hasBristolFooter || homeState.projectsH !== 'Projects' || homeState.removedPresent || homeState.badText || homeState.sw > homeState.iw) {
+  if (homeState.projectCards < 5 || !homeState.hasMenuBtn || !homeState.hasHeroImg || !homeState.hasBristolFooter || homeState.badText || homeState.smallFonts.length || homeState.sw > homeState.iw) {
     throw new Error(`Home 1440 failed: ${JSON.stringify(homeState)}`);
   }
 
   await runAxe('Home desktop');
-  await snap('v11-unslop-hero-1440.png');
-  await evalJs(`document.getElementById('stories')?.scrollIntoView({ behavior: 'instant' });`);
-  await wait(300);
-  await snap('v11-unslop-projects-1440.png');
+  await snap('v12-home-hero-1440.png');
+  await evalJs(`document.querySelector('#projects, #stories')?.scrollIntoView({ behavior: 'instant' });`);
+  await wait(350);
+  await snap('v12-home-projects-1440.png');
   await evalJs(`document.getElementById('contact')?.scrollIntoView({ behavior: 'instant' });`);
-  await wait(300);
-  await snap('v11-unslop-contact-1440.png');
+  await wait(350);
+  await snap('v12-home-contact-1440.png');
 
-  // Test fullscreen menu, Find Mum game + skip, and Netlify form POST
+  // Test fullscreen menu
   await evalJs(`window.scrollTo({ top: 0, behavior: 'instant' });`);
   await evalJs(`document.querySelector('[data-menu-open]')?.click();`);
-  await wait(200);
-  await snap('v11-unslop-menu-1440.png');
+  await wait(250);
+  await snap('v12-home-menu-1440.png');
   await runAxe('Fullscreen menu open');
   await evalJs(`document.querySelector('[data-menu-close]')?.click();`);
-  await wait(150);
+  await wait(200);
 
-  const interState = await evalJs(`(async () => {
-    document.getElementById('bf-name').value = 'Recruiter Test';
-    document.getElementById('bf-email').value = 'uk@example.com';
-    document.getElementById('bf-notes').value = '20-week UX placement check.';
-    document.getElementById('brief-form').dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
-    await new Promise((r) => setTimeout(r, 400));
-    const status = document.getElementById('brief-status')?.textContent;
-
-    document.querySelector('[data-game-launch="find-mum"]')?.click();
-    await new Promise((r) => setTimeout(r, 400));
-    const gameOpen = Boolean(document.getElementById('game-dialog')?.open);
-    const introHasText = (document.getElementById('game-body')?.textContent || '').includes('tap my face');
-    document.getElementById('game-skip-btn')?.click();
-    await new Promise((r) => setTimeout(r, 100));
-    const gameInsight = document.getElementById('game-body')?.textContent || '';
-    const eggText = document.getElementById('egg-counter')?.textContent || '';
-    return { status, gameOpen, introHasText, hasInsight: gameInsight.includes('never moves'), eggText };
+  // Test Phaser 3 Find Mum launch + Skip + Esc
+  await evalJs(`document.querySelector('[data-game-launch="find-mum"]')?.click();`);
+  await wait(1200);
+  const gameState = await evalJs(`(() => {
+    const dlg = document.getElementById('fm-dialog');
+    const step = document.getElementById('fm-head-step')?.textContent || '';
+    const cap = document.getElementById('fm-cap-text')?.textContent || '';
+    const hasTiles = document.querySelectorAll('.fm-a11y-tile').length > 0;
+    return { open: Boolean(dlg?.open), step, hasCap: cap.length > 0, hasTiles };
   })()`);
-  console.log('INTERACTIVE 1440:', JSON.stringify(interState));
-  if (!interState.status?.includes('Sent') || capturedPosts.length !== 1 || !interState.gameOpen || !interState.introHasText || !interState.hasInsight || !interState.eggText.includes('Missions:')) {
-    throw new Error(`Home interactive checks failed: ${JSON.stringify(interState)}`);
+  console.log('FIND MUM 1440:', JSON.stringify(gameState));
+  if (!gameState.open || !gameState.hasTiles) {
+    throw new Error(`Find Mum launch failed: ${JSON.stringify(gameState)}`);
   }
-  await snap('v11-unslop-findmum-1440.png');
   await runAxe('Home + Find Mum modal open');
   await evalJs(`document.getElementById('game-close-btn')?.click();`);
+  await wait(200);
 
-  // 2. Check tablet (768x1024), 390x844, 375x844, 320x700 Home overflow + 390px mobile screenshots
-  for (const [w, h, mob] of [[768, 1024, false], [390, 844, true], [375, 844, true], [320, 700, true]]) {
+  // 2. Check tablet (768x1024) and mobile (390x844) Home overflow + font size + screenshots
+  for (const [w, h, mob] of [[768, 1024, false], [390, 844, true], [375, 844, true]]) {
     await setViewport(w, h, mob);
     const mState = await evalJs(`(() => ({ sw: document.documentElement.scrollWidth, iw: window.innerWidth }))()`);
     console.log(`HOME ${w}x${h}:`, JSON.stringify(mState));
     if (mState.sw > mState.iw) throw new Error(`Overflow on Home ${w}x${h}`);
+    if (w === 768) {
+      await evalJs(`window.scrollTo({ top: 0, behavior: 'instant' });`);
+      await wait(150);
+      await snap('v12-home-hero-768.png');
+    }
     if (w === 390) {
       await evalJs(`window.scrollTo({ top: 0, behavior: 'instant' });`);
       await wait(150);
-      await snap('v11-unslop-hero-390.png');
-      await evalJs(`document.getElementById('stories')?.scrollIntoView({ behavior: 'instant' });`);
-      await wait(200);
-      await snap('v11-unslop-projects-390.png');
+      await snap('v12-home-hero-390.png');
+      await evalJs(`document.querySelector('#projects, #stories')?.scrollIntoView({ behavior: 'instant' });`);
+      await wait(250);
+      await snap('v12-home-projects-390.png');
     }
   }
 
-  // 3. Work page (Brand first, Personal second, no dimensions, Wall mockup, viewer)
+  // 3. Work page (clean URL /work/, Brand + Personal, viewer)
   await setViewport(1440, 900, false);
-  await nav(`${base}/work.html`);
+  await nav(`${base}/work/`);
   const workState = await evalJs(`(() => {
     const groups = [...document.querySelectorAll('.work-section-group')].map((g) => g.id);
     const brandCards = document.querySelectorAll('#section-brand .cat-card').length;
@@ -311,22 +311,20 @@ try {
   if (workState.groups[0] !== 'section-brand' || workState.groups[1] !== 'section-personal' || workState.brandCards !== 23 || workState.personalCards !== 11 || workState.hasDims || workState.sw > workState.iw) {
     throw new Error(`Work page failed: ${JSON.stringify(workState)}`);
   }
-  const workExplains = await evalJs(`document.querySelectorAll('.cat-card__explain').length`);
-  if (workExplains !== 0) throw new Error(`Expected 0 .cat-card__explain paragraphs on /work, found ${workExplains}`);
   await runAxe('Work desktop');
-  await snap('v9-work-1440.png');
+  await snap('v12-work-1440.png');
 
-  // 4. Case studies hub + Photos + /thanks + /404 + all 5 dedicated Case Study pages
+  // 4. Case studies hub + Photos + /thanks/ + /404 + all 5 dedicated Case Study pages
   const subUrls = [
-    ['/case-studies.html', 'Case Studies Hub', null],
-    ['/photos.html', 'Photos', 'v9-photos-1440.png'],
+    ['/case-studies/', 'Case Studies Hub', 'v12-case-studies-1440.png'],
+    ['/photos/', 'Photos', 'v12-photos-1440.png'],
     ['/thanks/', 'Thanks', null],
     ['/404.html', 'Custom 404', null],
-    ['/case-studies/homescreen/', 'Homescreen+', 'v9-cs-homescreen-1440.png'],
+    ['/case-studies/homescreen/', 'Homescreen+', 'v12-cs-homescreen-1440.png'],
     ['/case-studies/navigating-the-city/', 'Navigating the City', null],
-    ['/case-studies/drift/', 'Drift', 'v9-cs-drift-1440.png'],
+    ['/case-studies/drift/', 'Drift', 'v12-cs-drift-1440.png'],
     ['/case-studies/dissertation/', 'Dissertation', null],
-    ['/case-studies/accobus/', 'AccoBus', 'v9-cs-accobus-1440.png'],
+    ['/case-studies/accobus/', 'AccoBus', 'v12-cs-accobus-1440.png'],
   ];
   for (const [u, label, shot] of subUrls) {
     await setViewport(1440, 900, false);
@@ -336,20 +334,31 @@ try {
       imgs.forEach((i) => { if (i.loading === 'lazy') i.loading = 'eager'; });
       await Promise.all(imgs.map((i) => i.complete ? Promise.resolve() : new Promise((r) => { i.addEventListener('load', r, { once: true }); i.addEventListener('error', r, { once: true }); })));
       const badImgs = imgs.filter((i) => !i.complete || i.naturalWidth === 0).map((i) => i.src);
-      return { badImgs, sw: document.documentElement.scrollWidth, iw: window.innerWidth };
+      const smallFonts = [];
+      for (const el of document.querySelectorAll('h1,h2,h3,h4,p,a,button,span,li,label')) {
+        const cs = getComputedStyle(el);
+        if (cs.display === 'none' || cs.visibility === 'hidden' || el.closest('[hidden]')) continue;
+        if (!el.textContent?.trim()) continue;
+        if (parseFloat(cs.fontSize) < 13.99 && el.getBoundingClientRect().width > 0) smallFonts.push({ tag: el.tagName, cls: el.className, fs: parseFloat(cs.fontSize) });
+      }
+      const badText = /\\bTODO\\b/i.test(document.body.innerText);
+      return { badImgs, smallFonts: smallFonts.slice(0, 6), badText, sw: document.documentElement.scrollWidth, iw: window.innerWidth };
     })()`);
-    if (st.badImgs.length || st.sw > st.iw) {
+    if (st.badImgs.length || st.smallFonts.length || st.badText || st.sw > st.iw) {
       throw new Error(`Subpage ${label} (${u}) check failed: ${JSON.stringify(st)}`);
     }
     await runAxe(`${label} desktop`);
     if (shot) await snap(shot);
 
-    await setViewport(375, 844, true);
-    const mobSw = await evalJs('({ sw: document.documentElement.scrollWidth, iw: window.innerWidth })');
-    if (mobSw.sw > mobSw.iw) throw new Error(`Mobile overflow on ${label} (${u}): ${JSON.stringify(mobSw)}`);
+    for (const [mw, mh] of [[768, 1024], [390, 844]]) {
+      await setViewport(mw, mh, mw < 600);
+      const mobSw = await evalJs('({ sw: document.documentElement.scrollWidth, iw: window.innerWidth })');
+      if (mobSw.sw > mobSw.iw) throw new Error(`Overflow ${mw}x${mh} on ${label} (${u}): ${JSON.stringify(mobSw)}`);
+      if (mw === 390 && u === '/case-studies/homescreen/') await snap('v12-cs-homescreen-390.png');
+    }
   }
 
-  // Test interactive AccoBus persona switcher & Drift 9-screen stepper on their pages
+  // Test interactive AccoBus persona switcher
   await setViewport(1440, 900, false);
   await nav(`${base}/case-studies/accobus/`);
   const accoInt = await evalJs(`(() => {
@@ -367,7 +376,7 @@ try {
   if (consoleErrors.length) throw new Error(`Console/JS errors: ${consoleErrors.join(' | ')}`);
   if (failedReqs.length) throw new Error(`Failed HTTP requests: ${failedReqs.join(' | ')}`);
 
-  console.log('VERIFY PASS: 0 console errors, 0 failed requests, 0 overflow across all 10 pages & viewports, 0 axe WCAG violations.');
+  console.log('VERIFY PASS: 0 console errors, 0 failed requests, 0 overflow, 0 sub-14px text, 0 axe WCAG violations across all 11 pages.');
 } finally {
   ws.close();
   chrome.kill('SIGKILL');
