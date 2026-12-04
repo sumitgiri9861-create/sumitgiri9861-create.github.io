@@ -2065,3 +2065,11 @@ body:has(.moon) .site-header.is-light.is-dark .brand-mark-img { filter: brightne
 /* Footer index: even gap before arrows */
 .footer-num-link { gap: 16px; }
 @media (max-width: 700px) { .moon__scroll { top: 196px; bottom: auto; left: var(--pad-x); right: auto; } }
+
+/* Deck: older cards shrink back and stay visible as a stack */
+.deck__card { top: calc(10vh + var(--i, 0) * 26px); transform-origin: 50% 0; transform: scale(var(--s, 1)); transition: transform 120ms linear; }
+.deck__card > a, .deck__inner { filter: brightness(var(--b, 1)); transition: filter 120ms linear; }
+.deck__card--game img { object-fit: contain; object-position: center; }
+html[data-motion="reduce"] .deck__card { transform: none; }
+@media (prefers-reduced-motion: reduce) { .deck__card { transform: none; } .deck__card > a, .deck__inner { filter: none; } }
+@media (max-width: 760px) { .deck__card { top: calc(8vh + var(--i, 0) * 16px); } }

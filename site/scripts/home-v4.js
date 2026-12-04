@@ -5,7 +5,31 @@
     (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   // Deck: nudge each sticky card down a little so the stack shows.
-  document.querySelectorAll('.deck__card').forEach((c, i) => c.style.setProperty('--i', i));
+  const cards = Array.from(document.querySelectorAll('.deck__card'));
+  cards.forEach((c, i) => c.style.setProperty('--i', i));
+  // As later cards stick on top, earlier ones shrink and dim so the stack stays readable.
+  if (cards.length && !reduced()) {
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const tops = cards.map((c) => parseFloat(getComputedStyle(c).top) || 0);
+      cards.forEach((card, i) => {
+        let depth = 0;
+        for (let j = i + 1; j < cards.length; j++) {
+          const r = cards[j].getBoundingClientRect();
+          const start = tops[j] + innerHeight * 0.6;
+          // 0 when card j is well below, 1 once it has stuck in place.
+          depth += Math.min(1, Math.max(0, (start - r.top) / (innerHeight * 0.6)));
+        }
+        const d = Math.min(depth, 4);
+        card.style.setProperty('--s', (1 - d * 0.05).toFixed(3));
+        card.style.setProperty('--b', (1 - d * 0.08).toFixed(3));
+      });
+    };
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    addEventListener('resize', update);
+    update();
+  }
 
   // Intro: once per session, only with motion on.
   const intro = document.querySelector('.intro');
@@ -13,7 +37,7 @@
   try { seen = sessionStorage.getItem('introSeen') === '1'; } catch (e) {}
   if (intro && !reduced() && !seen) {
     const word = intro.querySelector('.intro__word');
-    const words = ['Older adults.', 'Blind walkers.', 'Shared tablets.', 'People tech forgets.', 'Meet Sumit.'];
+    const words = ['Hi.', 'Sketch it.', 'Test it.', 'Fix it.', 'Meet Sumit.'];
     const timers = [];
     let done = false;
     const end = () => {

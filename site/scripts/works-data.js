@@ -2,7 +2,7 @@ export const STUDIO = {
   name: 'Sumit Raj Giri',
   monogram: 'S',
   markLabel: 'Things I Design',
-  role: 'UX Designer & Researcher',
+  role: 'UX Designer',
   location: 'MSc UX Design, Birmingham City University',
   availability: 'UX design, research, and visual craft.',
   email: 'sumitgiri9861@gmail.com',
