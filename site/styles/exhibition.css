@@ -2088,3 +2088,26 @@ html.has-dot-cursor .project-cursor { display: none !important; }
 .grow-in.is-in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .grow-in { opacity: 1; transform: none; transition: none; } }
 :root[data-motion="reduce"] .grow-in { opacity: 1; transform: none; transition: none; }
+
+/* Hero ghost button: keep text readable on hover/focus (the colour rule above outranks .btn:hover) */
+.moon .hero-cta-row .btn--ghost:hover, .moon .hero-cta-row .btn--ghost:focus-visible { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+
+/* Bug sweep fixes */
+/* Header nav hover/focus pill: home page rule "body:has(.moon) .site-header a" set background transparent and outranked it, leaving night text on the night header */
+body .site-header .header-nav a:hover, body .site-header .header-nav a:focus-visible { background: #fff; }
+/* Photos reels: video cards were 640px wide in a 335px column on phones and overflowed the viewport */
+.reels-grid > *, .reels-center-stack > *, .video-card, .video-card__box { min-width: 0; max-width: 100%; }
+.video-card video { max-width: 100%; }
+/* Drift stepper: the stage image pushed the column 24px past its frame */
+.stepper-stage > * { min-width: 0; }
+.stepper-stage > div:last-child { grid-template-columns: minmax(0, 1fr); }
+.stepper-stage div:has(> .pill-btn) { flex-wrap: wrap; }
+@media (max-width: 900px) {
+  .reels-grid, .stepper-stage { grid-template-columns: minmax(0, 1fr); }
+}
+/* Touch targets: 44px minimum */
+.game-launch-btn, .contact-email-link { min-height: 44px; }
+.contact-email-link { display: inline-flex; align-items: center; }
+/* Cursor hover ring is hollow so it never covers the text under it */
+.dot-cursor.is-hot .dot-cursor__dot { background: transparent; box-shadow: 0 0 0 1.5px #fff; }
+.dot-cursor.is-hot.is-on-light .dot-cursor__dot { background: transparent; box-shadow: 0 0 0 1.5px var(--ultra); }

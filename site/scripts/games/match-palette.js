@@ -16,7 +16,7 @@ export default {
     { name: 'Sumit (Desk mode)', shirt: '#FF4B1F', skin: '#DAA480', hair: '#141414' },
   ],
   intro: [
-    { who: 'Print disaster', text: 'Someone tripped over the export cable and all the lead palette colours fell out of three posters!' },
+    { who: 'Print check', text: 'Three of my posters have lost their main colour. Can you put the right one back?' },
     { who: 'Mission', text: 'Match the exact hero palette back to Tattva Farms, Nepathya Live, and Blood Bruise.' },
   ],
   missions: [
@@ -85,7 +85,7 @@ export default {
     },
   ],
   closing: {
-    headline: 'Every colour on this website was sampled straight from my real posters and packaging.',
+    headline: 'In print, the background colour decides whether a pack or poster gets noticed at all.',
     body: () => 'Tattva green, Nepathya marigold, Blood Bruise deep teal, and red phone vermilion hold both the visual work and UX case studies together.',
     cta: 'Browse all 35 works →',
   },

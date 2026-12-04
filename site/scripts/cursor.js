@@ -2,6 +2,8 @@
    Fine pointers only; no trail when motion is reduced. */
 (function () {
   if (!window.matchMedia || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  // People using high contrast or forced colours keep their own (often enlarged) system cursor.
+  if (matchMedia('(forced-colors: active), (prefers-contrast: more)').matches) return;
   const reduced = () =>
     document.documentElement.dataset.motion === 'reduce' ||
     matchMedia('(prefers-reduced-motion: reduce)').matches;
