@@ -10,9 +10,12 @@
   // As later cards stick on top, earlier ones shrink and dim so the stack stays readable.
   if (cards.length && !reduced()) {
     let ticking = false;
+    // Sticky offsets only change on resize, so read them once instead of every frame.
+    let tops = [];
+    const measure = () => { tops = cards.map((c) => parseFloat(getComputedStyle(c).top) || 0); };
+    measure();
     const update = () => {
       ticking = false;
-      const tops = cards.map((c) => parseFloat(getComputedStyle(c).top) || 0);
       cards.forEach((card, i) => {
         let depth = 0;
         for (let j = i + 1; j < cards.length; j++) {
@@ -27,7 +30,7 @@
       });
     };
     addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
-    addEventListener('resize', update);
+    addEventListener('resize', () => { measure(); update(); });
     update();
   }
 
@@ -67,5 +70,32 @@
       { rootMargin: '-45% 0px -45% 0px' }
     );
     items.forEach((li) => io.observe(li));
+  }
+  // About photo: black and white until it scrolls in, then colour fades in.
+  const photo = document.querySelector('.ask__photo');
+  if (photo && 'IntersectionObserver' in window) {
+    photo.classList.add('is-live');
+    const pio = new IntersectionObserver((es) => es.forEach((e) => {
+      if (e.isIntersecting) { photo.classList.add('is-in'); pio.disconnect(); }
+    }), { threshold: 0.45 });
+    pio.observe(photo);
+  }
+
+  // Section titles and blocks fade in and grow as they arrive.
+  // Armed on the first scroll, so nothing is hidden for people (or tools) who never scroll.
+  const armGrow = () => {
+    const grow = document.querySelectorAll('.focus__intro, .deck__head, .lens .section-head, .ask__title, .ask__list li, .contact-grid > div:first-child');
+    const gio = new IntersectionObserver((es) => es.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('is-in'); gio.unobserve(e.target); }
+    }), { rootMargin: '0px 0px -12% 0px' });
+    grow.forEach((el, i) => {
+      if (el.getBoundingClientRect().top < innerHeight * 0.88) return;
+      el.classList.add('grow-in');
+      if (el.matches('.ask__list li')) el.style.transitionDelay = `${(i % 5) * 70}ms`;
+      gio.observe(el);
+    });
+  };
+  if (!reduced() && 'IntersectionObserver' in window) {
+    addEventListener('scroll', armGrow, { once: true, passive: true });
   }
 })();

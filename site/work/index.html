@@ -17,6 +17,7 @@
 <link rel="preload" href="../assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="modulepreload" href="../scripts/works-data.js">
 <script src="../scripts/motion-init.js"></script>
+<link rel="preload" href="../assets/fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../styles/exhibition.css">
 <link rel="preload" href="../assets/fonts/zodiak-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -76,7 +77,7 @@
     <p style="margin:0 0 8px;color:var(--brick);font-weight:700;">Four years before my MSc</p>
     <h1>Brand, print, and <span class="hand-accent">poster</span> work</h1>
     <p class="section-desc" style="max-width:64ch;">
-      Paid brand and print projects come first, followed by personal posters and 3D work. Click any card to inspect full size, or play Match the Palette from the colours of these posters.
+      Client campaigns, print pieces and personal posters, plus a few 3D studies. Click any card to inspect full size, or play Match the Palette from the colours of these posters.
     </p>
   </section>
 
@@ -90,7 +91,7 @@
       </div>
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
         <button class="pill-btn pill-btn--pop game-launch-btn" type="button" data-game-launch="match-palette">Play Match the Palette</button>
-        <span id="catalog-count" aria-live="polite" style="font-size:14px;color:var(--muted);">Showing 34 of 34</span>
+        <span id="catalog-count" aria-live="polite" style="font-size:14px;color:var(--muted);">Showing 35 of 35</span>
         <div class="segmented" role="group" aria-label="Switch view">
           <button type="button" data-mode-btn="sheet" aria-pressed="true">Gallery</button>
           <button type="button" data-mode-btn="list" aria-pressed="false">List</button>
@@ -136,7 +137,7 @@
 <dialog class="media-viewer" id="media-viewer" aria-labelledby="mv-title">
   <div class="viewer-bar">
     <div>
-      <span class="mono" id="mv-folio" style="color:#d4d4d8;">01 / 34</span>
+      <span class="mono" id="mv-folio" style="color:#d4d4d8;">01 / 35</span>
       <strong id="mv-title" style="margin-left:10px;font-weight:500;">Work preview</strong>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
@@ -156,6 +157,7 @@
   </div>
 </dialog>
 
+<script defer src="../scripts/cursor.js"></script>
 <script type="module" src="../scripts/exhibition.js"></script>
 </body>
 </html>

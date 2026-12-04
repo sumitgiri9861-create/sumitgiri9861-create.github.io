@@ -947,7 +947,7 @@ function initArchiveCatalog(viewer) {
   const cardMarkup = (w) => `
     <button type="button" class="cat-card" data-cat-id="${w.id}">
       <div class="cat-card__thumb">
-        <img src="${assetUrl(w.thumb)}" srcset="${rootSrcset(w)}" sizes="(max-width: 600px) 92vw, 30vw" alt="${w.title} — ${w.medium}" width="${w.w}" height="${w.h}" loading="lazy" decoding="async">
+        <img src="${assetUrl(w.thumb)}" srcset="${rootSrcset(w)}" sizes="(max-width: 600px) 92vw, 30vw" alt="${w.alt || `${w.title}, ${w.medium}`}" width="${w.w}" height="${w.h}" loading="lazy" decoding="async">
       </div>
       <div class="cat-card__headrow">
         <span style="font-size:14px;font-weight:700;color:var(--brick);">${w.discipline}</span>
@@ -977,24 +977,14 @@ function initArchiveCatalog(viewer) {
     let totalShown = 0;
     wrap.innerHTML = '';
     if (activeCat === 'all') {
-      const brand = WORKS.filter((w) => w.group === 'brand');
-      const personal = WORKS.filter((w) => w.group === 'personal');
-      totalShown = brand.length + personal.length;
-      wrap.innerHTML =
-        renderSection(
-          'brand',
-          `Brand & client work · ${brand.length} pieces`,
-          'Brand campaigns, print & packaging',
-          'Commercial work for clients in Nepal and remotely in Singapore: Namaste Pay, Tattva Farms, Soaltee Hotels, HAMS Hospital, Naturo Earth, Daisuke, UIC, Luminous, KCM, and Enagic.',
-          brand
-        ) +
-        renderSection(
-          'personal',
-          `Personal posters & 3D · ${personal.length} pieces`,
-          'Personal posters & 3D studies',
-          'Self-initiated posters, Formula 1 studies, music tributes, and Maya 3D work.',
-          personal
-        );
+      totalShown = WORKS.length;
+      wrap.innerHTML = renderSection(
+        'all',
+        `All work · ${WORKS.length} pieces`,
+        'Posters, brand & print',
+        'Posters and campaigns first, then print and packaging, for clients in Nepal and Singapore including United Insurance, HAMS Hospital, Enagic, Daraz, Tattva Farms and Soaltee Hotels, plus personal posters and 3D studies.',
+        WORKS
+      );
     } else if (activeCat === 'brand') {
       const items = WORKS.filter((w) => w.group === 'brand');
       totalShown = items.length;
@@ -1002,7 +992,7 @@ function initArchiveCatalog(viewer) {
         'brand',
         `Brand & client work · ${items.length} pieces`,
         'Brand campaigns, print & packaging',
-        'Commercial packaging, fintech campaigns, hospital leaflets, and hotel ads, strongest work first.',
+        'Product campaigns, insurance and hospital print, packaging, hotel ads, and an event billboard.',
         items
       );
     } else if (activeCat === 'personal') {
@@ -1022,7 +1012,7 @@ function initArchiveCatalog(viewer) {
         'print',
         `Print & packaging · ${items.length} pieces`,
         'Print, packaging & spreads',
-        'Brochures, hotel print ads, carrier bags, catalogues, and grocery packaging designed for real print specs.',
+        'Brochures, a roll-up standee, a billboard, hotel print ads, carrier bags, catalogues, and grocery packaging designed for real print specs.',
         items
       );
     }
@@ -1209,9 +1199,9 @@ function initDarkChoreography() {
   let lenis = null;
   if (window.Lenis) {
     lenis = new window.Lenis({
-      duration: 1.05,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      lerp: 0.085,
       smoothWheel: true,
+      wheelMultiplier: 0.9,
     });
     if (window.ScrollTrigger) {
       lenis.on('scroll', window.ScrollTrigger.update);
@@ -1236,9 +1226,15 @@ function initDarkChoreography() {
         }
         lenis.raf(time);
       }
-      requestAnimationFrame(raf);
     };
-    requestAnimationFrame(raf);
+    // Drive Lenis from GSAP's ticker so smooth scroll and ScrollTrigger share one frame.
+    if (window.gsap) {
+      window.gsap.ticker.add((t) => raf(t * 1000));
+      window.gsap.ticker.lagSmoothing(0);
+    } else {
+      const loop = (time) => { raf(time); requestAnimationFrame(loop); };
+      requestAnimationFrame(loop);
+    }
   }
 
   // GSAP Hero lift (500ms ease-out) + ScrollTrigger work card scale 0.97 -> 1 (preserve full opacity contrast)
@@ -1266,15 +1262,21 @@ function initDarkChoreography() {
         const far = Math.hypot(Math.max(cx, innerWidth - cx), Math.max(cy, innerHeight - cy));
         return (far * 2) / r.width + 0.2;
       };
+      // The line fades in and grows from slightly small; xPercent keeps it centred while scaling.
+      window.gsap.set(reveal, { xPercent: -50, yPercent: -50, x: 0, y: 0, transformOrigin: '50% 50%' });
+      const nameEl = moon.querySelector('.moon__name');
       window.gsap.timeline({
-        scrollTrigger: { trigger: moon, start: 'top top', end: 'bottom bottom', scrub: 0.6, invalidateOnRefresh: true },
+        scrollTrigger: { trigger: moon, start: 'top top', end: 'bottom bottom', scrub: 1.1, invalidateOnRefresh: true },
+        defaults: { ease: 'none' },
       })
-        .to(fade, { autoAlpha: 0, duration: 0.15 }, 0)
-        .to(disc, { opacity: 1, duration: 0.05 }, 0.05)
-        .to(disc, { scale: () => coverScale(), ease: 'power2.in', duration: 0.6 }, 0.08)
-        .to(moon.querySelector('.moon__name'), { autoAlpha: 0, duration: 0.12 }, 0.2)
-        .to(reveal, { autoAlpha: 1, duration: 0.2 }, 0.62)
-        .to({}, { duration: 0.2 });
+        .to(fade, { autoAlpha: 0, y: -12, duration: 0.15, ease: 'power1.out' }, 0)
+        .to(disc, { opacity: 1, duration: 0.14, ease: 'power1.out' }, 0.02)
+        .to(disc, { scale: () => coverScale(), ease: 'power2.inOut', duration: 0.62 }, 0.06)
+        .to(nameEl, { autoAlpha: 0, scale: 1.12, transformOrigin: '0% 100%', duration: 0.22, ease: 'power1.in' }, 0.16)
+        .fromTo(reveal,
+          { autoAlpha: 0, scale: 0.82, filter: 'blur(10px)' },
+          { autoAlpha: 1, scale: 1, filter: 'blur(0px)', duration: 0.3, ease: 'power2.out' }, 0.52)
+        .to({}, { duration: 0.18 });
       const header = document.querySelector('.site-header');
       const darks = [document.querySelector('.deck'), document.querySelector('.site-footer')].filter(Boolean);
       const setHeader = () => {
@@ -1415,7 +1417,7 @@ function initCommandPalette() {
     { group: 'Case Studies & Work', label: 'Spoken street alerts (MSc Dissertation)', tag: 'Voice UX', run: () => { window.location.href = assetUrl('case-studies/dissertation/'); } },
     { group: 'Case Studies & Work', label: 'AccoBus: WCAG 2.2 AAA bus ticketing', tag: 'SUS 76.7', run: () => { window.location.href = assetUrl('case-studies/accobus/'); } },
     { group: 'Case Studies & Work', label: 'Navigating the City: map vs AR vs audio', tag: '18 walks', run: () => { window.location.href = assetUrl('case-studies/navigating-the-city/'); } },
-    { group: 'Case Studies & Work', label: 'Visual work archive (34 pieces)', tag: 'Brand & Print', run: () => { window.location.href = assetUrl('work/'); } },
+    { group: 'Case Studies & Work', label: 'Visual work archive (35 pieces)', tag: 'Brand & Print', run: () => { window.location.href = assetUrl('work/'); } },
     { group: 'Case Studies & Work', label: 'Clicked on my phone', tag: 'Photos', run: () => { window.location.href = assetUrl('photos/'); } },
 
     {

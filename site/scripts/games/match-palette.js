@@ -34,7 +34,7 @@ export default {
         stage.querySelectorAll('[data-p1]').forEach((b) => b.addEventListener('click', () => {
           if (b.dataset.p1 === 'hit') {
             b.classList.add('is-hit');
-            done('Spot on — Tattva teal gives natural earthy packs crisp shelf contrast.');
+            done('Spot on. Tattva teal gives natural earthy packs crisp shelf contrast.');
           } else {
             b.classList.add('is-miss');
           }
@@ -76,7 +76,7 @@ export default {
         stage.querySelectorAll('[data-p3]').forEach((b) => b.addEventListener('click', () => {
           if (b.dataset.p3 === 'hit') {
             b.classList.add('is-hit');
-            done('Deep teal restored — those exact poster tones became this site’s colour system.');
+            done('Deep teal restored. Those exact poster tones became this site’s colour system.');
           } else {
             b.classList.add('is-miss');
           }
@@ -87,6 +87,6 @@ export default {
   closing: {
     headline: 'Every colour on this website was sampled straight from my real posters and packaging.',
     body: () => 'Tattva green, Nepathya marigold, Blood Bruise deep teal, and red phone vermilion hold both the visual work and UX case studies together.',
-    cta: 'Browse all 34 works →',
+    cta: 'Browse all 35 works →',
   },
 };
