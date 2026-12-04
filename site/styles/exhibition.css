@@ -2140,7 +2140,7 @@ body .site-header .header-nav a:hover, body .site-header .header-nav a:focus-vis
 .cs-figure--sketch img { width: 100%; height: auto; display: block; }
 
 /* Motion: snappier, cheaper to paint. No blur filters on big scrolling text; springy presses. */
-.focus.is-live .focus__list li { filter: none; opacity: 0.32; transition: opacity 260ms var(--ease), color 260ms var(--ease); }
+.focus.is-live .focus__list li { filter: none; opacity: 1; color: #6B6E85; transition: color 260ms var(--ease); }
 .focus.is-live .focus__list li.is-on { opacity: 1; }
 .btn, .pill-btn, .lens-mode, .deck__actions .btn { transition: background-color 180ms var(--ease), color 180ms var(--ease), border-color 180ms var(--ease), transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1); }
 html:not([data-motion="reduce"]) .btn:active, html:not([data-motion="reduce"]) .pill-btn:active, html:not([data-motion="reduce"]) .lens-mode:active { transform: scale(0.96); transition-duration: 90ms; }
