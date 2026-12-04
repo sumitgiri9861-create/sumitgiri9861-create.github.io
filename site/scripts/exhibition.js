@@ -1272,13 +1272,18 @@ function initDarkChoreography() {
         .to(fade, { autoAlpha: 0, duration: 0.15 }, 0)
         .to(disc, { opacity: 1, duration: 0.05 }, 0.05)
         .to(disc, { scale: () => coverScale(), ease: 'power2.in', duration: 0.6 }, 0.08)
-        .to(moon.querySelector('.moon__name'), { autoAlpha: 0, duration: 0.15 }, 0.45)
+        .to(moon.querySelector('.moon__name'), { autoAlpha: 0, duration: 0.12 }, 0.2)
         .to(reveal, { autoAlpha: 1, duration: 0.2 }, 0.62)
         .to({}, { duration: 0.2 });
       const header = document.querySelector('.site-header');
-      window.ScrollTrigger.create({ trigger: moon, start: () => innerHeight * 0.9 + ' top', end: 'max', toggleClass: { targets: header, className: 'is-light' } });
+      const setHeader = () => header?.classList.toggle('is-light', scrollY > moon.offsetTop + moon.offsetHeight - innerHeight * 1.1);
+      window.addEventListener('scroll', setHeader, { passive: true });
+      setHeader();
     } else if (moon) {
-      window.addEventListener('scroll', () => document.querySelector('.site-header')?.classList.toggle('is-light', scrollY > moon.offsetHeight - 80), { passive: true });
+      const header = document.querySelector('.site-header');
+      const setHeader = () => header?.classList.toggle('is-light', scrollY > moon.offsetHeight - 80);
+      window.addEventListener('scroll', setHeader, { passive: true });
+      setHeader();
     }
     if (window.ScrollTrigger) {
       window.gsap.registerPlugin(window.ScrollTrigger);

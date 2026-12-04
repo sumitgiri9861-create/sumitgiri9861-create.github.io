@@ -1972,3 +1972,42 @@ html[data-motion="reduce"] .deck__card { position: relative; top: auto; transfor
 .focus.is-live .focus__list li { opacity: 1; color: #74778F; filter: blur(5px); }
 .focus.is-live .focus__list li.is-on { filter: none; color: var(--ultra); }
 .cs-page-wrap .cs-page-hero h1 .hand-accent { font-family: var(--font-loud); text-transform: uppercase; letter-spacing: -0.005em; color: var(--ultra); }
+
+/* ===== GSD UI audit fixes ===== */
+[hidden] { display: none !important; }
+
+/* One type system: Anton for display, Atkinson for reading, mono for labels */
+:root { --font-display: 'Atkinson Hyperlegible', system-ui, sans-serif; --mustard: #9DB0FF; }
+main h1, main h2, .fs-menu-link, .footer-num-link span:first-child { font-family: var(--font-loud); font-weight: 400; text-transform: uppercase; letter-spacing: 0; }
+main h1 { line-height: 0.95; }
+main h2 { line-height: 1; }
+.lens h2, .moon__name { text-transform: uppercase; }
+h1 .hand-accent, h2 .hand-accent, h1 .hand-note, h2 .hand-note { display: inline; font: inherit; font-family: var(--font-loud); text-transform: uppercase; letter-spacing: inherit; color: var(--ultra); }
+.cs-page-lead, .section-desc, .contact-email-link { font-family: var(--font-display); }
+.contact-email-link { font-weight: 700; color: var(--ultra); text-decoration-color: var(--ultra); }
+.contact-aside { transform: none; }
+.pill-btn--sun { background: var(--ultra); color: #fff; border-color: var(--ultra); }
+
+/* Case-study index: one featured card, full width */
+.stories-grid--featured { grid-template-columns: 1fr; }
+.stories-grid--featured:empty { min-height: 0; }
+.stories-grid .story-card, .stories-grid > * { border-radius: 0; }
+
+/* Work deck: straight cards so reading text is level */
+.deck__card { transform: none; }
+
+/* Hero: line up with the header container, shorter pin, no blend tricks */
+.moon__meta--tl, .moon__name { left: max(var(--pad-x), calc((100vw - var(--max-w)) / 2 + var(--pad-x))); }
+.moon__meta--tr, .moon__scroll { right: max(var(--pad-x), calc((100vw - var(--max-w)) / 2 + var(--pad-x))); }
+.moon__meta, .moon__scroll { mix-blend-mode: normal; color: #fff; text-shadow: 0 0 14px rgba(4, 3, 43, 0.9), 0 0 3px rgba(4, 3, 43, 0.9); }
+.moon:not(.is-live) .moon__scroll { display: none; }
+.moon.is-live { height: 190svh; }
+
+/* Intro in the site palette */
+.intro { background: var(--night); }
+.intro__word { color: #fff; }
+.intro__skip { color: var(--navy-muted); }
+
+/* Skills list: softer blur so every line stays readable */
+.focus.is-live .focus__list li { filter: blur(1.5px); color: #74778F; }
+main h1[class], main h2[class], main h1:not([class]), main h2:not([class]) { font-family: var(--font-loud); font-weight: 400; text-transform: uppercase; letter-spacing: 0; }

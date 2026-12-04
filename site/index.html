@@ -113,7 +113,7 @@
       <p class="bracket">[ 5 case studies · 1 game · 34 print pieces ]</p>
     </div>
     <ol class="deck__cards container" role="list">
-      <li class="deck__card" style="--tilt:-2deg">
+      <li class="deck__card">
         <a href="case-studies/homescreen/">
           <img src="assets/ux/homescreen-hero.webp" alt="Homescreen+ tablet screens with a large HOME button at the bottom" width="1440" height="900" loading="lazy" decoding="async">
           <span class="deck__num">01</span><span class="deck__name">Homescreen+</span>
@@ -121,7 +121,7 @@
           <span class="bracket">[ read it ]</span>
         </a>
       </li>
-      <li class="deck__card" style="--tilt:1.5deg">
+      <li class="deck__card">
         <a href="case-studies/navigating-the-city/">
           <img src="assets/ux/nav-hero.webp" alt="Map, AR and audio-only direction prototypes compared on street walks" width="1440" height="900" loading="lazy" decoding="async">
           <span class="deck__num">02</span><span class="deck__name">Navigating the City</span>
@@ -129,7 +129,7 @@
           <span class="bracket">[ read it ]</span>
         </a>
       </li>
-      <li class="deck__card" style="--tilt:-1deg">
+      <li class="deck__card">
         <a href="case-studies/dissertation/">
           <img src="assets/ux/dissertation-hero.webp" alt="Spoken street alerts dissertation research boards" width="1440" height="900" loading="lazy" decoding="async">
           <span class="deck__num">03</span><span class="deck__name">Spoken street alerts</span>
@@ -137,7 +137,7 @@
           <span class="bracket">[ read it ]</span>
         </a>
       </li>
-      <li class="deck__card" style="--tilt:2deg">
+      <li class="deck__card">
         <a href="case-studies/accobus/">
           <img src="assets/ux/accobus-tablet.webp" alt="AccoBus accessible bus boarding app screens" width="1400" height="898" loading="lazy" decoding="async">
           <span class="deck__num">04</span><span class="deck__name">AccoBus</span>
@@ -145,7 +145,7 @@
           <span class="bracket">[ read it ]</span>
         </a>
       </li>
-      <li class="deck__card" style="--tilt:-1.5deg">
+      <li class="deck__card">
         <a href="case-studies/drift/">
           <img src="assets/ux/drift-hero.webp" alt="Drift Dynamic Island late-night nudge screens" width="1440" height="900" loading="lazy" decoding="async">
           <span class="deck__num">05</span><span class="deck__name">Drift</span>
@@ -153,7 +153,7 @@
           <span class="bracket">[ read it ]</span>
         </a>
       </li>
-      <li class="deck__card deck__card--game" style="--tilt:1deg" id="games-strip">
+      <li class="deck__card deck__card--game" id="games-strip">
         <div class="deck__inner">
           <img src="assets/personal/find-mum-cover.webp" alt="Hand-painted living room scene from the Find Mum game" width="1600" height="1000" loading="lazy" decoding="async">
           <span class="deck__num">06</span><span class="deck__name">Find Mum</span>
@@ -161,7 +161,7 @@
           <button class="btn btn--primary game-launch-btn" type="button" data-game-launch="find-mum">Play Find Mum</button>
         </div>
       </li>
-      <li class="deck__card" style="--tilt:-2deg" id="print">
+      <li class="deck__card" id="print">
         <a href="work/">
           <img src="assets/work/ssd-nepathya-concert.webp" alt="Nepathya concert poster with the singer lit in yellow" width="1024" height="1280" loading="lazy" decoding="async" class="deck__poster">
           <span class="deck__num">07</span><span class="deck__name">Before UX: print</span>
@@ -304,13 +304,13 @@
 <!-- MENU OVERLAY -->
 <aside class="fullscreen-menu" id="fullscreen-menu" hidden aria-label="Site navigation overlay" role="dialog" aria-modal="true">
   <div class="fullscreen-menu__top">
-    <span style="font-size:15px;color:var(--mustard);">Menu · sumitgiri.com.np</span>
+    <span style="font-size:15px;color:var(--navy-muted);">Menu · sumitgiri.com.np</span>
     <button class="pill-btn pill-btn--sun" type="button" data-menu-close>Close (Esc)</button>
   </div>
 
   <div class="fullscreen-menu__grid">
     <nav class="fullscreen-menu__links" aria-label="Full screen menu">
-      <a class="fs-menu-link" href="/" data-menu-img="assets/personal/hero-painted.webp" data-menu-caption="Home · Paper &amp; Paint portfolio">
+      <a class="fs-menu-link" href="/" data-menu-img="assets/personal/sumit-moon-640.webp" data-menu-caption="Home · Sumit Raj Giri">
         <span class="fs-menu-dot" aria-hidden="true"></span><span>Home</span>
       </a>
       <a class="fs-menu-link" href="case-studies/" data-menu-img="assets/ux/homescreen-hero.webp" data-menu-caption="MSc UX Case Studies (5 projects)">
@@ -328,8 +328,8 @@
     </nav>
 
     <div class="fullscreen-menu__preview">
-      <img id="fs-menu-preview-img" loading="lazy" decoding="async" src="assets/personal/hero-painted.webp" alt="Preview of selected portfolio section" width="960" height="717">
-      <span id="fs-menu-preview-cap" style="font-size:15px;color:var(--mustard);">Home · Paper &amp; Paint portfolio</span>
+      <img id="fs-menu-preview-img" loading="lazy" decoding="async" src="assets/personal/sumit-moon-640.webp" alt="Preview of selected portfolio section" width="640" height="960">
+      <span id="fs-menu-preview-cap" style="font-size:15px;color:var(--navy-muted);">Home · Sumit Raj Giri</span>
     </div>
   </div>
 
@@ -345,7 +345,7 @@
     <div class="footer-top-grid">
       <div>
         <img class="brand-mark-img" src="assets/personal/mark-brush-dark-192.webp" alt="Design Things mark" width="640" height="471" style="margin-bottom:16px;">
-        <p style="margin:0 0 14px;font-size:18px;color:var(--navy-ink);">Say hello directly at <a href="mailto:sumitgiri9861@gmail.com" style="color:var(--mustard);text-decoration:underline;">sumitgiri9861@gmail.com</a></p>
+        <p style="margin:0 0 14px;font-size:18px;color:var(--navy-ink);">Say hello directly at <a href="mailto:sumitgiri9861@gmail.com" style="color:var(--navy-muted);text-decoration:underline;">sumitgiri9861@gmail.com</a></p>
         <div class="footer-socials">
           <a href="https://www.linkedin.com/in/sumitrajgiri" target="_blank" rel="noopener noreferrer">LinkedIn</a>
           <a href="https://www.behance.net/SumitGiri_" target="_blank" rel="noopener noreferrer">Behance</a>
@@ -363,6 +363,7 @@
         <a class="footer-num-link" href="case-studies/drift/"><span>06 Drift</span><span>&rarr;</span></a>
         <a class="footer-num-link" href="case-studies/dissertation/"><span>07 Dissertation</span><span>&rarr;</span></a>
         <a class="footer-num-link" href="case-studies/accobus/"><span>08 AccoBus</span><span>&rarr;</span></a>
+        <a class="footer-num-link" href="case-studies/navigating-the-city/"><span>09 Navigating the City</span><span>&rarr;</span></a>
       </div>
     </div>
 
@@ -377,7 +378,7 @@
 <dialog class="media-viewer" id="media-viewer" aria-labelledby="mv-title">
   <div class="viewer-bar">
     <div>
-      <span class="mono" id="mv-folio" style="color:var(--mustard);">01 / 34</span>
+      <span class="mono" id="mv-folio" style="color:var(--navy-muted);">01 / 34</span>
       <strong id="mv-title" style="margin-left:10px;font-weight:400;">Work preview</strong>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
