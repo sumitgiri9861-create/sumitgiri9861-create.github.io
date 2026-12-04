@@ -97,7 +97,7 @@
     <div class="cs-hero-frame vt-dissertation" data-tint="teal">
       <img src="../../assets/ux/dissertation-hero.webp" alt="Diagram showing the Python pipeline sorting street scenes into left, centre, right priority alerts" width="1440" height="900">
     </div>
-    <p class="margin-note">Data collection is still live, so I report protocol and early design trade-offs rather than final results.</p>
+    <p class="margin-note">Data collection is still live, so there are no results yet. This page covers the study setup and early design trade-offs.</p>
   </section>
 
   <section class="cs-prose-section">
@@ -123,7 +123,7 @@
   <section class="cs-prose-section">
     <h2>What I found so far</h2>
     <p>
-      Ethics approval was signed in November 2026 and participant sessions are running now ahead of my January deadline, so formal study results aren't published here yet.
+      Ethics approval came through in November 2026 and sessions are running now ahead of my January deadline, so there are no results yet.
     </p>
   </section>
 
@@ -132,24 +132,24 @@
     <ul>
       <li><strong>Detailed script:</strong> names nearby people, seating, signage, and surroundings to build a mental picture.</li>
       <li><strong>Priority-filtered script:</strong> announces only immediate obstacles and transit cues in short spatial phrases.</li>
-      <li><strong>Supporting Python filter:</strong> I built a proof-of-concept using YOLOv8n detection that splits a frame into left, centre, and right zones and drops weak background noise.</li>
+      <li><strong>Supporting Python filter:</strong> I built a working prototype with YOLOv8n that splits each camera frame into left, centre and right zones and drops weak background detections.</li>
     </ul>
   </section>
 
   <section class="cs-prose-section">
     <h2>Testing and what changed</h2>
     <p>
-      Testing the Python script against a real bus-stop photo helped tune confidence cut-offs before recording study narration. On a sample street image, it read aloud an approaching bus and three people while filtering out two noisy background boxes.
+      Testing the Python script on a real bus-stop photo helped tune the cut-offs before recording the narration. On one test street photo, it called out an approaching bus and three people while dropping two noisy background boxes.
     </p>
   </section>
 
   <section class="cs-prose-section">
     <h2>Outcome and next steps</h2>
     <p>
-      I'm collecting listening data with sighted adults now for the controlled comparison. In parallel, I'm recruiting visually impaired participants through local sight-loss charities, including WECIL in Bristol, for a dedicated follow-up study.
+      I'm running listening sessions with sighted adults now for the main comparison, and recruiting visually impaired walkers through local sight-loss charities, including WECIL in Bristol, for a follow-up study.
     </p>
     <p>
-      <strong>Limits:</strong> Controlled lab listening uses prerecorded clips rather than live headphone audio outdoors, so real-street noise remains an open follow-up test.
+      <strong>Limits:</strong> Lab listening uses recorded clips rather than live headphones outdoors, so real-street noise will need a follow-up test.
     </p>
 
     <details class="research-details">

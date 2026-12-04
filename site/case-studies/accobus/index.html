@@ -110,17 +110,17 @@
   <section class="cs-prose-section">
     <h2>What I did</h2>
     <p>
-      I grounded the redesign in published transport disability studies using four personas: Marcus (wheelchair user), Amara (partially sighted), Sophie (profoundly deaf BSL user), and Kieran (ADHD and dyslexia).
+      I based the redesign on published transport disability studies and four personas: Marcus (wheelchair user), Amara (partially sighted), Sophie (profoundly deaf BSL user), and Kieran (ADHD and dyslexia).
     </p>
     <p>
-      I annotated WCAG 2.2 Level AAA rules straight onto paper sketches, checked every colour pair programmatically in Figma, and ran remote usability tests with six students under simulated constraints.
+      I wrote WCAG 2.2 Level AAA checks straight onto paper sketches, checked every colour pair in Figma, and ran remote tests in Maze with six students simulating those needs.
     </p>
   </section>
 
   <section class="cs-prose-section">
     <h2>What I found</h2>
     <p>
-      Checking colour pairs automatically caught three Level AAA failures early, including green status text and faint card borders that washed out in sunlight. Click any passenger below to inspect what the app changed for their trip.
+      Checking colour pairs early caught three Level AAA failures, including green status text and faint card borders that washed out in sunlight. Pick a passenger below to see what changed for their trip.
     </p>
 
     <div id="bus-persona-tabs" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;" aria-label="AccoBus passenger personas"></div>
@@ -145,7 +145,7 @@
         <button class="pill-btn" type="button" data-bus-wire="assets/ux/accobus-alerts.webp" data-bus-cap="Visual disruption banner stays on screen until dismissed instead of relying on station audio.">Persistent deaf alerts</button>
         <button class="pill-btn" type="button" data-bus-wire="assets/ux/accobus-tickets.webp" data-bus-cap="Warm peach background (Rello &amp; Bigham, 2017) with clear My Tickets button.">Dyslexia peach &amp; tickets</button>
         <button class="pill-btn" type="button" data-bus-wire="assets/ux/bus-route126.webp" data-bus-cap="Early paper wireframe mapping WCAG success criteria onto every control.">Annotated paper sketch</button>
-        <button class="pill-btn" type="button" data-bus-wire="assets/ux/accobus-glasses.webp" data-bus-cap="Speculative hands-free AR glasses concept for boarding guidance (untested).">AR glasses concept</button>
+        <button class="pill-btn" type="button" data-bus-wire="assets/ux/accobus-glasses.webp" data-bus-cap="Early hands-free AR glasses concept for boarding guidance (untested).">AR glasses concept</button>
       </div>
     </div>
   </section>
@@ -153,21 +153,21 @@
   <section class="cs-prose-section">
     <h2>Testing and what changed</h2>
     <p>
-      Remote testing in Maze with six students flagged two ticket navigation snags right away:
+      Remote testing in Maze with six students caught two ticket snags right away:
     </p>
     <ul>
-      <li><strong>Before:</strong> active tickets could be reached from two different links, causing testers to hesitate at boarding. <strong>After:</strong> we renamed every ticket tab consistently to My Tickets and added helper text under View Ticket.</li>
-      <li><strong>Before:</strong> first-time riders struggled to spot where to buy a new fare. <strong>After:</strong> we added a clear Buy a Ticket button directly under the quick route card without slowing down regular riders.</li>
+      <li><strong>Before:</strong> active tickets sat behind two different links, so testers hesitated when boarding. <strong>After:</strong> every ticket link became My Tickets, with short helper text under View Ticket.</li>
+      <li><strong>Before:</strong> first-time riders struggled to spot where to buy a new fare. <strong>After:</strong> I added a clear Buy a Ticket button directly under the quick route card without slowing down regular riders.</li>
     </ul>
   </section>
 
   <section class="cs-prose-section">
     <h2>Outcome and next steps</h2>
     <p>
-      The final prototype achieved a System Usability Scale score of 76.7, with testers rating AR bus detection and haptic alerts most helpful.
+      The final prototype scored 76.7 on SUS, with testers rating AR bus detection and haptic alerts most helpful.
     </p>
     <p>
-      <strong>Limits &amp; next steps:</strong> Testers were postgraduate students simulating impairments rather than disabled bus riders. Next, I would run moderated field tests at Birmingham stops with wheelchair users, deaf passengers, and partially sighted riders.
+      <strong>Limits &amp; next steps:</strong> Testers were students simulating impairments, not disabled bus riders. Next, I'd test at Birmingham bus stops with wheelchair users, deaf passengers, and partially sighted riders.
     </p>
 
     <details class="research-details">
