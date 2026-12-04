@@ -1,7 +1,7 @@
 import { chromium } from 'playwright';
 import AxeBuilder from '@axe-core/playwright';
 const base = process.env.BASE || 'http://127.0.0.1:5321';
-const pages = ['/', '/case-studies.html', '/work.html', '/photos.html', '/thanks/', '/404.html',
+const pages = ['/', '/case-studies/', '/work/', '/photos/', '/thanks/', '/404.html',
   '/case-studies/homescreen/', '/case-studies/navigating-the-city/', '/case-studies/drift/', '/case-studies/accobus/', '/case-studies/dissertation/'];
 const browser = await chromium.launch();
 let fail = 0;

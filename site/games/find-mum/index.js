@@ -1,4 +1,17 @@
 const STORAGE_KEY = 'sumit_find_mum_missions_v2';
+const MUTE_KEY = 'sumit_find_mum_muted';
+
+const TILES = [
+  { id: 'settings', key: 'tile-settings', label: 'Settings' },
+  { id: 'clock', key: 'tile-clock', label: 'Clock' },
+  { id: 'weather', key: 'tile-weather', label: 'Weather' },
+  { id: 'maya', key: 'tile-maya', label: 'Maya' },
+  { id: 'store', key: 'tile-store', label: 'Store' },
+  { id: 'notes', key: 'tile-notes', label: 'Notes' },
+  { id: 'news', key: 'tile-news', label: 'News' },
+  { id: 'music', key: 'tile-music', label: 'Music' },
+  { id: 'calendar', key: 'tile-calendar', label: 'Calendar' },
+];
 
 export function readCompletedMissions() {
   try {
@@ -28,366 +41,738 @@ function ensureStylesheet(rootPrefix) {
   document.head.appendChild(link);
 }
 
-function charAvatar(name, accent) {
-  return `
-    <div class="fm-char-card">
-      <svg width="34" height="36" viewBox="0 0 34 36" aria-hidden="true">
-        <circle cx="17" cy="12" r="8" fill="#D9A27C"/>
-        <circle cx="14.5" cy="11.5" r="1.2" fill="#0E0F12"/>
-        <circle cx="19.5" cy="11.5" r="1.2" fill="#0E0F12"/>
-        <path d="M14.5 14.5 Q17 16.5 19.5 14.5" stroke="#0E0F12" stroke-width="1.3" fill="none" stroke-linecap="round"/>
-        <path d="M5 35 C6 24 28 24 29 35 Z" fill="${accent}"/>
-      </svg>
-      <span class="mono" style="color:#F2F1EC;">${name}</span>
-    </div>
-  `;
+let phaserLoader = null;
+function loadPhaser(rootPrefix) {
+  if (window.Phaser) return Promise.resolve(window.Phaser);
+  if (phaserLoader) return phaserLoader;
+  phaserLoader = new Promise((resolve, reject) => {
+    const sc = document.createElement('script');
+    sc.src = `${rootPrefix}games/find-mum/vendor/phaser.min.js`;
+    sc.async = true;
+    sc.onload = () => (window.Phaser ? resolve(window.Phaser) : reject(new Error('Phaser missing')));
+    sc.onerror = () => reject(new Error('Failed loading Phaser'));
+    document.head.appendChild(sc);
+  });
+  return phaserLoader;
 }
 
-function backdropSvg() {
-  return `
-    <div class="fm-layers" aria-hidden="true">
-      <svg class="fm-layer" viewBox="0 0 800 320" preserveAspectRatio="none">
-        <defs>
-          <linearGradient id="fmSky" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#131B26"/>
-            <stop offset="100%" stop-color="#223247"/>
-          </linearGradient>
-        </defs>
-        <rect width="800" height="320" fill="url(#fmSky)"/>
-        <circle cx="670" cy="70" r="32" fill="#FFD23F" opacity="0.88"/>
-        <path d="M0 225 Q210 155 430 198 T800 180 L800 320 L0 320 Z" fill="#1C293B"/>
-        <path d="M0 265 Q240 225 490 252 T800 240 L800 320 L0 320 Z" fill="#121821"/>
-      </svg>
-    </div>
-  `;
+class SoundEngine {
+  constructor() {
+    this.muted = true;
+    try {
+      const saved = localStorage.getItem(MUTE_KEY);
+      if (saved === '0') this.muted = false;
+    } catch {}
+    this.ctx = null;
+    this.humNode = null;
+  }
+
+  ensureCtx() {
+    if (this.muted) return null;
+    if (!this.ctx && (window.AudioContext || window.webkitAudioContext)) {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      this.ctx = new Ctx();
+    }
+    if (this.ctx?.state === 'suspended') this.ctx.resume().catch(() => {});
+    return this.ctx;
+  }
+
+  setMuted(val) {
+    this.muted = Boolean(val);
+    try { localStorage.setItem(MUTE_KEY, this.muted ? '1' : '0'); } catch {}
+    if (this.muted) {
+      this.stopRoomTone();
+    } else {
+      this.startRoomTone();
+    }
+  }
+
+  startRoomTone() {
+    const ctx = this.ensureCtx();
+    if (!ctx || this.humNode) return;
+    try {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = 110;
+      gain.gain.value = 0.008;
+      osc.connect(gain).connect(ctx.destination);
+      osc.start();
+      this.humNode = { osc, gain };
+    } catch {}
+  }
+
+  stopRoomTone() {
+    if (!this.humNode) return;
+    try {
+      this.humNode.osc.stop();
+      this.humNode.osc.disconnect();
+    } catch {}
+    this.humNode = null;
+  }
+
+  tap() {
+    const ctx = this.ensureCtx();
+    if (!ctx) return;
+    const t = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const g = ctx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(340, t);
+    osc.frequency.exponentialRampToValueAtTime(190, t + 0.07);
+    g.gain.setValueAtTime(0.08, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.08);
+    osc.connect(g).connect(ctx.destination);
+    osc.start(t);
+    osc.stop(t + 0.09);
+  }
+
+  whoosh() {
+    const ctx = this.ensureCtx();
+    if (!ctx) return;
+    const t = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const g = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(180, t);
+    osc.frequency.exponentialRampToValueAtTime(420, t + 0.18);
+    g.gain.setValueAtTime(0.04, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
+    osc.connect(g).connect(ctx.destination);
+    osc.start(t);
+    osc.stop(t + 0.23);
+  }
+
+  chime() {
+    const ctx = this.ensureCtx();
+    if (!ctx) return;
+    const notes = [523.25, 659.25];
+    notes.forEach((freq, idx) => {
+      const t = ctx.currentTime + idx * 0.14;
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, t);
+      g.gain.setValueAtTime(0.09, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.55);
+      osc.connect(g).connect(ctx.destination);
+      osc.start(t);
+      osc.stop(t + 0.56);
+    });
+  }
 }
 
-export function launchFindMum(triggerEl, rootPrefix = '') {
+export async function launchFindMum(triggerEl, rootPrefix = '') {
   ensureStylesheet(rootPrefix);
 
-  let dlg = document.getElementById('game-dialog');
-  if (!dlg) {
-    dlg = document.createElement('dialog');
-    dlg.id = 'game-dialog';
-    dlg.className = 'fm-dialog';
-    dlg.setAttribute('aria-labelledby', 'game-dialog-title');
-    dlg.innerHTML = `
-      <div class="fm-head">
-        <div>
-          <span class="mono" id="game-head-step" style="color:var(--sky);display:block;">Homescreen+</span>
-          <h2 class="fm-head__title" id="game-dialog-title">FIND MUM</h2>
-        </div>
-        <div class="fm-head__controls">
-          <button class="pill-btn pill-btn--ghost" type="button" id="fm-pause-btn" aria-pressed="false" hidden>Pause</button>
-          <button class="pill-btn pill-btn--ghost" type="button" id="game-skip-btn">Skip to the insight</button>
-          <button class="pill-btn pill-btn--sun" type="button" id="game-close-btn">Close (Esc)</button>
-        </div>
-      </div>
-      <div class="fm-body" id="game-body"></div>
-    `;
-    document.body.appendChild(dlg);
-  }
+  let dlg = document.getElementById('fm-dialog');
+  if (dlg) dlg.remove();
 
-  const stepEl = dlg.querySelector('#game-head-step');
-  const bodyEl = dlg.querySelector('#game-body');
+  dlg = document.createElement('dialog');
+  dlg.id = 'fm-dialog';
+  dlg.className = 'fm-dialog';
+  dlg.setAttribute('aria-labelledby', 'fm-title');
+  dlg.innerHTML = `
+    <div class="fm-head">
+      <div>
+        <span class="fm-head__step" id="fm-head-step">Homescreen+ · Loading…</span>
+        <h2 class="fm-head__title" id="fm-title">Find Mum</h2>
+      </div>
+      <div class="fm-head__controls">
+        <button class="fm-btn" type="button" id="fm-pause-btn" aria-pressed="false" hidden>Pause</button>
+        <button class="fm-btn" type="button" id="fm-mute-btn" aria-pressed="true">Sound: Off</button>
+        <button class="fm-btn" type="button" id="game-skip-btn">Skip to the insight</button>
+        <button class="fm-btn fm-btn--primary" type="button" id="game-close-btn">Close (Esc)</button>
+      </div>
+    </div>
+    <div class="fm-stage-wrap">
+      <div class="fm-canvas-host" id="fm-canvas-host" tabindex="0" aria-label="Find Mum interactive storybook canvas">
+        <p class="fm-sr-note" id="fm-loading-msg">Loading painted storybook assets…</p>
+      </div>
+      <div class="fm-caption-bar">
+        <button class="fm-caption-trigger" type="button" id="fm-caption-btn" aria-live="polite">
+          <span class="fm-caption-who" id="fm-cap-who">Story</span>
+          <span class="fm-caption-text" id="fm-cap-text">Opening tablet scene…</span>
+        </button>
+        <div class="fm-a11y-rail" id="fm-a11y-rail" role="group" aria-label="Keyboard and screen-reader tablet controls"></div>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(dlg);
+
+  const stepEl = dlg.querySelector('#fm-head-step');
   const pauseBtn = dlg.querySelector('#fm-pause-btn');
+  const muteBtn = dlg.querySelector('#fm-mute-btn');
   const skipBtn = dlg.querySelector('#game-skip-btn');
   const closeBtn = dlg.querySelector('#game-close-btn');
+  const hostEl = dlg.querySelector('#fm-canvas-host');
+  const capBtn = dlg.querySelector('#fm-caption-btn');
+  const capWho = dlg.querySelector('#fm-cap-who');
+  const capText = dlg.querySelector('#fm-cap-text');
+  const a11yRail = dlg.querySelector('#fm-a11y-rail');
 
-  let mission = -1; // -1 intro, 0 m1, 1 m2, 2 m3, 3 closing
+  const sound = new SoundEngine();
+  const updateMuteUI = () => {
+    muteBtn.setAttribute('aria-pressed', String(sound.muted));
+    muteBtn.textContent = sound.muted ? 'Sound: Off' : 'Sound: On';
+  };
+  updateMuteUI();
+
+  if (!dlg.open) dlg.showModal();
+
+  let game = null;
   let paused = false;
-  let activeTimer = null;
-  let missionStart = 0;
-  let normalTimeMs = 0;
-  let lockedTimeMs = 0;
+  let currentScene = null;
+  let typeTimer = null;
+  let fullCaption = '';
+  const missionTimes = { m1: 0, m2: 0, m3: 0 };
+  const isReduced = () =>
+    window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ||
+    document.documentElement.dataset.motion === 'reduce';
 
-  const clearTimers = () => {
-    if (activeTimer) {
-      clearInterval(activeTimer);
-      activeTimer = null;
+  const setCaption = (who, text) => {
+    if (typeTimer) clearInterval(typeTimer);
+    capWho.textContent = who;
+    fullCaption = text;
+    if (isReduced()) {
+      capText.textContent = text;
+      return;
     }
+    let idx = 0;
+    capText.textContent = '';
+    typeTimer = setInterval(() => {
+      idx += 2;
+      capText.textContent = text.slice(0, idx);
+      if (idx >= text.length) {
+        clearInterval(typeTimer);
+        typeTimer = null;
+      }
+    }, 18);
   };
 
-  const closeModal = () => {
-    clearTimers();
-    if (dlg.open) dlg.close();
-    if (triggerEl && typeof triggerEl.focus === 'function') {
-      triggerEl.focus({ preventScroll: true });
+  capBtn.addEventListener('click', () => {
+    if (typeTimer) {
+      clearInterval(typeTimer);
+      typeTimer = null;
+      capText.textContent = fullCaption;
     }
-  };
+  });
 
-  closeBtn.onclick = closeModal;
-  dlg.oncancel = (e) => { e.preventDefault(); closeModal(); };
-  skipBtn.onclick = () => { clearTimers(); mission = 3; render(); };
-
-  // Trap focus inside dialog
-  dlg.onkeydown = (e) => {
-    if (e.key !== 'Tab') return;
-    const focusables = [...dlg.querySelectorAll('button:not([hidden]):not(:disabled), a[href], [tabindex]:not([tabindex="-1"])')];
-    if (!focusables.length) return;
-    const first = focusables[0];
-    const last = focusables[focusables.length - 1];
-    if (e.shiftKey && document.activeElement === first) {
-      e.preventDefault();
-      last.focus();
-    } else if (!e.shiftKey && document.activeElement === last) {
-      e.preventDefault();
-      first.focus();
-    }
-  };
-
-  // Arrow-key navigation inside 3x3 grids
-  const attachGridKeys = (gridEl) => {
-    gridEl.addEventListener('keydown', (e) => {
-      const tiles = [...gridEl.querySelectorAll('.fm-tile')];
-      const idx = tiles.indexOf(document.activeElement);
-      if (idx === -1) return;
-      let next = idx;
-      if (e.key === 'ArrowRight') next = (idx + 1) % tiles.length;
-      else if (e.key === 'ArrowLeft') next = (idx - 1 + tiles.length) % tiles.length;
-      else if (e.key === 'ArrowDown') next = Math.min(tiles.length - 1, idx + 3);
-      else if (e.key === 'ArrowUp') next = Math.max(0, idx - 3);
-      else return;
-      e.preventDefault();
-      tiles[next]?.focus();
-    });
-  };
-
-  pauseBtn.onclick = () => {
-    paused = !paused;
+  const setPaused = (next) => {
+    paused = Boolean(next);
     pauseBtn.setAttribute('aria-pressed', String(paused));
     pauseBtn.textContent = paused ? 'Resume' : 'Pause';
-    const note = bodyEl.querySelector('#fm-live-note');
-    if (note) note.textContent = paused ? 'Paused — take your time.' : 'Resumed.';
+    currentScene?.onPauseChange?.(paused);
   };
 
-  function render() {
-    clearTimers();
-    paused = false;
-    pauseBtn.setAttribute('aria-pressed', 'false');
-    pauseBtn.textContent = 'Pause';
-    pauseBtn.hidden = mission < 0 || mission > 2;
-    skipBtn.hidden = mission === 3;
+  pauseBtn.addEventListener('click', () => setPaused(!paused));
+  muteBtn.addEventListener('click', () => {
+    sound.setMuted(!sound.muted);
+    updateMuteUI();
+  });
 
-    if (mission === -1) {
-      stepEl.textContent = 'Homescreen+ · Intro';
-      bodyEl.innerHTML = `
-        <div class="fm-scene">
-          ${backdropSvg()}
-          <div class="fm-chars">
-            ${charAvatar('Maya (Bristol)', '#6CC4FF')}
-            ${charAvatar('Aisha (75)', '#FFD23F')}
-          </div>
-          <div class="fm-bubbles" aria-live="polite">
-            <div class="fm-bubble"><span class="fm-bubble__who">Maya</span>“Mum, just tap my face on the tablet.”</div>
-            <div class="fm-bubble fm-bubble--hand"><span class="fm-bubble__who">Aisha</span>“Where did everything go?”</div>
-          </div>
-        </div>
-        <div class="game-foot">
-          <span class="mono" style="color:var(--ink-2);">Arrow keys + Enter ready · No fail screens</span>
-          <button class="pill-btn pill-btn--sun" type="button" id="fm-start-btn">Start Mission 1 &rarr;</button>
-        </div>
-      `;
-      bodyEl.querySelector('#fm-start-btn')?.addEventListener('click', () => { mission = 0; render(); });
-      return;
+  const onVisibility = () => {
+    if (document.hidden && currentScene?.allowPause) setPaused(true);
+  };
+  const onBlur = () => {
+    if (currentScene?.allowPause) setPaused(true);
+  };
+  document.addEventListener('visibilitychange', onVisibility);
+  window.addEventListener('blur', onBlur);
+
+  const destroyModal = () => {
+    if (typeTimer) clearInterval(typeTimer);
+    sound.stopRoomTone();
+    document.removeEventListener('visibilitychange', onVisibility);
+    window.removeEventListener('blur', onBlur);
+    if (game) {
+      try { game.destroy(true); } catch {}
+      game = null;
     }
+    if (dlg.open) dlg.close();
+    dlg.remove();
+    triggerEl?.focus?.({ preventScroll: true });
+  };
 
-    if (mission === 0) {
-      stepEl.textContent = 'Mission 1 of 3 · Sunday call';
-      missionStart = performance.now();
-      let items = ['Settings', 'Clock', 'Weather', 'Maya — Video', 'Store', 'Notes', 'News', 'Music', 'Calendar'];
-      const reduced = document.documentElement.dataset.motion === 'reduce';
+  closeBtn.addEventListener('click', destroyModal);
+  dlg.addEventListener('cancel', (e) => { e.preventDefault(); destroyModal(); });
 
-      bodyEl.innerHTML = `
-        <div class="fm-stage">
-          <div class="fm-banner fm-banner--notice" id="fm-notice">${reduced ? 'Updating… (static layout under Reduced Motion)' : 'Normal launcher · family update may shift icons every ~4s'}</div>
-          <div class="fm-grid-3x3" id="fm-grid" role="group" aria-label="Tablet launcher grid"></div>
-          <p class="fm-live-note" id="fm-live-note" aria-live="polite">Task: Find Maya’s photo tile to start the Sunday video call.</p>
-        </div>
-      `;
-      const grid = bodyEl.querySelector('#fm-grid');
-      const live = bodyEl.querySelector('#fm-live-note');
-      attachGridKeys(grid);
-
-      const paintGrid = () => {
-        grid.innerHTML = items.map((label) => `
-          <button class="fm-tile" type="button" data-pick="${label}">
-            <span>${label === 'Maya — Video' ? '👩🏽‍💻 Maya' : label}</span>
-          </button>
-        `).join('');
-        grid.querySelectorAll('.fm-tile').forEach((btn) => {
-          btn.onclick = () => {
-            if (btn.dataset.pick === 'Maya — Video') {
-              clearTimers();
-              btn.classList.add('is-hit');
-              normalTimeMs += performance.now() - missionStart;
-              saveMission(1);
-              live.textContent = 'Maya: “Found me! Now look what happens after the next update…”';
-              setTimeout(() => { mission = 1; render(); }, 650);
-            } else {
-              btn.classList.add('is-miss');
-              live.textContent = 'That opened another app — keep looking for Maya.';
-            }
-          };
-        });
-      };
-
-      paintGrid();
-      activeTimer = setInterval(() => {
-        if (paused) return;
-        const notice = bodyEl.querySelector('#fm-notice');
-        if (reduced) {
-          if (notice) notice.textContent = 'Updating…';
-          return;
-        }
-        items = [...items.slice(2), items[0], items[1]];
-        if (notice) notice.textContent = 'Family update applied — icons shifted positions.';
-        paintGrid();
-      }, 4000);
-      return;
+  dlg.addEventListener('keydown', (e) => {
+    if (e.key === 'Tab') {
+      const focusables = [...dlg.querySelectorAll('button:not([hidden]):not(:disabled), a[href], [tabindex="0"]')];
+      if (!focusables.length) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
     }
+  });
 
-    if (mission === 1) {
-      stepEl.textContent = 'Mission 2 of 3 · Where are the photos?';
-      missionStart = performance.now();
-      let tiredness = 25;
-      bodyEl.innerHTML = `
-        <div class="fm-stage">
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            <span class="mono">Aisha is getting tired</span>
-            <span class="mono" id="fm-tire-num" style="color:var(--sun);">${tiredness}%</span>
-          </div>
-          <div class="fm-meter-track"><div class="fm-meter-fill" id="fm-tire-bar" style="width:${tiredness}%;"></div></div>
-          <div class="fm-grid-3x3" id="fm-grid" role="group" aria-label="Updated tablet folders">
-            <button class="fm-tile" type="button" data-pick="utils">Utilities</button>
-            <button class="fm-tile" type="button" data-pick="cloud">Cloud Sync</button>
-            <button class="fm-tile" type="button" data-pick="files">Downloads</button>
-            <button class="fm-tile" type="button" data-pick="more">More Apps</button>
-            <button class="fm-tile" type="button" data-pick="recent">Recent</button>
-            <button class="fm-tile" type="button" data-pick="photos">Family Trip Photos</button>
-          </div>
-          <p class="fm-live-note" id="fm-live-note" aria-live="polite">An update hid Photos. Find the family-trip photo.</p>
-        </div>
-      `;
-      const grid = bodyEl.querySelector('#fm-grid');
-      const live = bodyEl.querySelector('#fm-live-note');
-      const photosBtn = grid.querySelector('[data-pick="photos"]');
-      attachGridKeys(grid);
+  skipBtn.addEventListener('click', () => {
+    if (game?.scene) {
+      game.scene.scenes.forEach((sc) => { if (sc.scene.isActive() && sc.scene.key !== 'InsightScene') sc.scene.start('InsightScene'); });
+    }
+  });
 
-      const bumpTiredness = (amt) => {
-        tiredness = Math.min(100, tiredness + amt);
-        bodyEl.querySelector('#fm-tire-num').textContent = `${tiredness}%`;
-        bodyEl.querySelector('#fm-tire-bar').style.width = `${tiredness}%`;
-        if (tiredness >= 100) {
-          photosBtn.classList.add('fm-tile--blue');
-          live.textContent = 'Maya: “It’s okay Mum, try the blue button.”';
-        }
-      };
+  let Phaser;
+  try {
+    Phaser = await loadPhaser(rootPrefix);
+  } catch (err) {
+    hostEl.innerHTML = `<p class="fm-sr-note">Could not load game engine (${err.message}).</p>`;
+    return;
+  }
+  hostEl.innerHTML = '';
 
-      activeTimer = setInterval(() => {
-        if (!paused && tiredness < 100) bumpTiredness(15);
-      }, 1500);
+  const assetBase = `${rootPrefix}games/find-mum/assets/`;
+  const C = {
+    paper: 0xF4EEE3,
+    paper2: 0xEAE2D3,
+    ink: 0x1A1712,
+    tomato: 0xC43B1E,
+    mustard: 0xE9B23A,
+    sage: 0x7C9A7E,
+    navy: 0x1F2A44,
+  };
 
-      grid.querySelectorAll('.fm-tile').forEach((btn) => {
-        btn.onclick = () => {
-          if (btn.dataset.pick === 'photos') {
-            clearTimers();
-            btn.classList.add('is-hit');
-            normalTimeMs += performance.now() - missionStart;
-            saveMission(2);
-            live.textContent = 'Found Family Trip! Next: try the Homescreen+ layout.';
-            setTimeout(() => { mission = 2; render(); }, 650);
-          } else {
-            btn.classList.add('is-miss');
-            bumpTiredness(25);
-            if (tiredness < 100) live.textContent = 'Hidden inside updates — Maya is ready to help.';
-          }
-        };
+  const renderA11yActions = (items, activeIdx = 0, onFocusIdx, onActivateIdx) => {
+    a11yRail.innerHTML = '';
+    items.forEach((it, idx) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = `fm-a11y-tile${it.id === 'maya' || it.primary ? ' fm-a11y-tile--maya' : ''}`;
+      b.textContent = it.label;
+      b.dataset.tileId = it.id || String(idx);
+      b.dataset.focused = String(idx === activeIdx);
+      b.addEventListener('focus', () => {
+        [...a11yRail.children].forEach((ch, ci) => { ch.dataset.focused = String(ci === idx); });
+        onFocusIdx?.(idx);
       });
-      return;
-    }
-
-    if (mission === 2) {
-      stepEl.textContent = 'Mission 3 of 3 · Home again';
-      missionStart = performance.now();
-      let step = 0; // 0: call Maya, 1: find photos
-      bodyEl.innerHTML = `
-        <div class="fm-stage">
-          <div class="fm-banner">Sunday 2:10pm · You are at HOME</div>
-          <div class="fm-grid-3x3" id="fm-grid" role="group" aria-label="Homescreen+ locked grid">
-            <button class="fm-tile fm-tile--blue" type="button" data-home="maya">👩🏽‍💻 Call Maya</button>
-            <button class="fm-tile" type="button" data-home="photos">🖼 Family Trip</button>
-            <button class="fm-tile" type="button" data-home="other">🎵 Radio</button>
-            <button class="fm-tile" type="button" data-home="other">☀️ Weather</button>
-            <button class="fm-tile" type="button" data-home="other">💊 Reminders</button>
-            <button class="fm-tile" type="button" data-home="other">📖 Notes</button>
-            <button class="fm-tile" type="button" data-home="other">📞 Family</button>
-            <button class="fm-tile" type="button" data-home="other">📷 Camera</button>
-            <button class="fm-tile" type="button" data-home="other">⚙️ Help</button>
-            <button class="fm-tile is-home" type="button" data-home="home">🏠 HOME</button>
-          </div>
-          <p class="fm-live-note" id="fm-live-note" aria-live="polite">Step 1: Call Maya on the fixed grid.</p>
-        </div>
-      `;
-      const grid = bodyEl.querySelector('#fm-grid');
-      const live = bodyEl.querySelector('#fm-live-note');
-      attachGridKeys(grid);
-
-      grid.querySelectorAll('.fm-tile').forEach((btn) => {
-        btn.onclick = () => {
-          const kind = btn.dataset.home;
-          if (step === 0 && kind === 'maya') {
-            btn.classList.add('is-hit');
-            step = 1;
-            live.textContent = 'Called Maya! Step 2: Now tap Family Trip.';
-          } else if (step === 1 && kind === 'photos') {
-            btn.classList.add('is-hit');
-            lockedTimeMs = performance.now() - missionStart;
-            saveMission(3);
-            setTimeout(() => { mission = 3; render(); }, 550);
-          } else if (kind === 'home') {
-            live.textContent = 'HOME keeps Aisha anchored so she never gets stranded.';
-          }
-        };
+      b.addEventListener('click', () => onActivateIdx?.(idx));
+      b.addEventListener('keydown', (e) => {
+        if (!items.length) return;
+        let next = -1;
+        if (e.key === 'ArrowRight') next = (idx + 1) % items.length;
+        else if (e.key === 'ArrowLeft') next = (idx - 1 + items.length) % items.length;
+        else if (e.key === 'ArrowDown' && items.length >= 4) next = Math.min(items.length - 1, idx + 3);
+        else if (e.key === 'ArrowUp' && items.length >= 4) next = Math.max(0, idx - 3);
+        if (next >= 0) {
+          e.preventDefault();
+          a11yRail.children[next]?.focus();
+        }
       });
-      return;
-    }
-
-    // Closing Card
-    stepEl.textContent = 'Homescreen+ · Design insight';
-    const nSec = normalTimeMs ? `${(normalTimeMs / 1000).toFixed(1)}s` : 'slower + tiring';
-    const lSec = lockedTimeMs ? `${(lockedTimeMs / 1000).toFixed(1)}s` : 'instant';
-    bodyEl.innerHTML = `
-      <div class="fm-stage">
-        <span class="availability-pill">2nd place, BCU Dementia Design Challenge</span>
-        <h3 style="margin:4px 0 0;font-family:var(--font-display);font-size:clamp(26px,3vw,36px);text-transform:uppercase;color:var(--sky);">
-          Screens that keep changing confused the people we designed for. Homescreen+ never moves.
-        </h3>
-        <div class="fm-stats-row">
-          <div class="fm-stat-card">
-            <span class="mono" style="color:var(--ink-2);">Missions 1–2 (Standard launcher)</span>
-            <strong style="display:block;font-size:22px;color:var(--ink);margin-top:4px;">${nSec}</strong>
-          </div>
-          <div class="fm-stat-card" style="border-color:var(--sun);">
-            <span class="mono" style="color:var(--sun);">Mission 3 (Homescreen+ locked grid)</span>
-            <strong style="display:block;font-size:22px;color:var(--sun);margin-top:4px;">${lSec}</strong>
-          </div>
-        </div>
-        <div class="game-foot">
-          <a class="pill-btn pill-btn--sky" href="${rootPrefix}case-studies/homescreen/">Read the case study &rarr;</a>
-          <button class="pill-btn" type="button" id="fm-replay-btn">Play again</button>
-        </div>
-      </div>
-    `;
-    bodyEl.querySelector('#fm-replay-btn')?.addEventListener('click', () => {
-      normalTimeMs = 0;
-      lockedTimeMs = 0;
-      mission = 0;
-      render();
+      a11yRail.appendChild(b);
     });
+  };
+
+  class BootScene extends Phaser.Scene {
+    constructor() { super({ key: 'BootScene' }); }
+    preload() {
+      const w = 1280;
+      const h = 800;
+      this.cameras.main.setBackgroundColor('#F4EEE3');
+      const box = this.add.rectangle(w / 2, h / 2, 460, 28, C.paper2).setStrokeStyle(2, C.navy);
+      const fill = this.add.rectangle(w / 2 - 226, h / 2, 4, 20, C.tomato).setOrigin(0, 0.5);
+      this.add.text(w / 2, h / 2 - 44, 'Preparing living room & tablet…', {
+        fontFamily: 'Atkinson Hyperlegible, sans-serif', fontSize: '22px', color: '#1A1712',
+      }).setOrigin(0.5);
+      this.load.on('progress', (p) => { fill.width = Math.max(4, 452 * p); });
+
+      this.load.image('bg-livingroom', `${assetBase}bg-livingroom.webp`);
+      this.load.image('tablet', `${assetBase}tablet.webp`);
+      this.load.image('aisha-calm', `${assetBase}aisha-calm.webp`);
+      this.load.image('aisha-confused', `${assetBase}aisha-confused.webp`);
+      this.load.image('aisha-happy', `${assetBase}aisha-happy.webp`);
+      this.load.image('maya-call-1', `${assetBase}maya-call-1.webp`);
+      this.load.image('maya-call-2', `${assetBase}maya-call-2.webp`);
+      TILES.forEach((t) => this.load.image(t.key, `${assetBase}${t.key}.webp`));
+    }
+    create() {
+      this.scene.start('IntroScene');
+    }
   }
 
-  render();
-  if (!dlg.open) dlg.showModal();
-  bodyEl.querySelector('button, a')?.focus();
+  class IntroScene extends Phaser.Scene {
+    constructor() { super({ key: 'IntroScene' }); }
+    create() {
+      currentScene = this;
+      this.allowPause = false;
+      pauseBtn.hidden = true;
+      skipBtn.hidden = false;
+      stepEl.textContent = 'Homescreen+ · Intro';
+
+      this.add.image(640, 400, 'bg-livingroom').setDisplaySize(1280, 800);
+      this.add.image(250, 470, 'aisha-calm').setDisplaySize(430, 575);
+
+      const panel = this.add.rectangle(860, 390, 620, 420, C.paper, 0.96).setStrokeStyle(2, C.navy);
+      this.add.text(860, 245, 'Sunday evening in the living room', {
+        fontFamily: 'Zodiak, Georgia, serif', fontSize: '30px', color: '#1A1712', wordWrap: { width: 540 }, align: 'center',
+      }).setOrigin(0.5);
+      this.add.text(860, 355, 'Aisha (75) wants to call her daughter Maya on the shared family tablet.\n\nNo timers on screen. No fail states. Use mouse, touch, or Arrow keys + Enter.', {
+        fontFamily: 'Atkinson Hyperlegible, sans-serif', fontSize: '20px', color: '#5E574C', wordWrap: { width: 530 }, align: 'center', lineSpacing: 6,
+      }).setOrigin(0.5);
+
+      const startBtn = this.add.rectangle(860, 505, 250, 58, C.tomato).setInteractive({ useHandCursor: true });
+      this.add.text(860, 505, 'Start Mission 1  →', {
+        fontFamily: 'Atkinson Hyperlegible, sans-serif', fontSize: '20px', fontStyle: 'bold', color: '#F4EEE3',
+      }).setOrigin(0.5);
+
+      const begin = () => {
+        sound.tap();
+        this.scene.start('Mission1Scene');
+      };
+      startBtn.on('pointerdown', () => {
+        this.tweens.add({ targets: startBtn, scaleX: 0.96, scaleY: 0.96, duration: 75, yoyo: true, onComplete: begin });
+      });
+
+      setCaption('Maya', '“Mum, just tap my face on the tablet to call me.”');
+      renderA11yActions([{ id: 'start', label: 'Start Mission 1', primary: true }], 0, () => {}, begin);
+      a11yRail.children[0]?.focus();
+    }
+  }
+
+  function buildTabletMission(scene, opts) {
+    currentScene = scene;
+    scene.allowPause = true;
+    paused = false;
+    pauseBtn.hidden = false;
+    pauseBtn.setAttribute('aria-pressed', 'false');
+    pauseBtn.textContent = 'Pause';
+    skipBtn.hidden = false;
+    stepEl.textContent = opts.stepLabel;
+
+    scene.add.image(640, 400, 'bg-livingroom').setDisplaySize(1280, 800);
+    const aisha = scene.add.image(225, 480, 'aisha-calm').setDisplaySize(410, 548);
+    scene.add.image(855, 400, 'tablet').setDisplaySize(760, 532);
+
+    // Header inside tablet cream screen
+    scene.add.text(596, 200, opts.tabletHeader, {
+      fontFamily: 'Atkinson Hyperlegible, sans-serif', fontSize: '16px', fontStyle: 'bold', color: opts.headerColor || '#5E574C',
+    });
+
+    const slots = [];
+    const cols = 3;
+    const startX = 656;
+    const startY = 294;
+    const dx = 200;
+    const dy = 114;
+    for (let r = 0; r < 3; r++) {
+      for (let c = 0; c < cols; c++) {
+        slots.push({ x: startX + c * dx, y: startY + r * dy });
+      }
+    }
+
+    const focusRing = scene.add.rectangle(slots[0].x, slots[0].y, 122, 106).setStrokeStyle(4, C.tomato).setFillStyle(0x000000, 0);
+    let focusIndex = 0;
+    let locked = false;
+    const startTime = performance.now();
+    let activeOrder = [...opts.order];
+
+    const tileNodes = [];
+    activeOrder.forEach((tile, slotIdx) => {
+      const pos = slots[slotIdx];
+      const box = scene.add.container(pos.x, pos.y);
+      const isHeroMaya = opts.locked && tile.id === 'maya';
+      const img = scene.add.image(0, -10, tile.key).setDisplaySize(isHeroMaya ? 90 : 80, isHeroMaya ? 90 : 80);
+      const lbl = scene.add.text(0, 40, isHeroMaya ? 'Call Maya' : tile.label, {
+        fontFamily: 'Atkinson Hyperlegible, sans-serif',
+        fontSize: isHeroMaya ? '18px' : '15px',
+        fontStyle: tile.id === 'maya' ? 'bold' : 'normal',
+        color: isHeroMaya ? '#C43B1E' : '#1A1712',
+      }).setOrigin(0.5);
+      box.add([img, lbl]);
+      box.setSize(124, 112);
+      box.setInteractive({ useHandCursor: true });
+      box.tileData = tile;
+      box.slotIdx = slotIdx;
+      tileNodes.push(box);
+    });
+
+    const moveRing = (idx) => {
+      focusIndex = idx;
+      const node = tileNodes[idx];
+      if (node) focusRing.setPosition(node.x, node.y);
+    };
+
+    const syncA11y = () => {
+      renderA11yActions(
+        tileNodes.map((n) => ({ id: n.tileData.id, label: opts.locked && n.tileData.id === 'maya' ? 'Call Maya' : n.tileData.label })),
+        focusIndex,
+        (idx) => moveRing(idx),
+        (idx) => activateTile(tileNodes[idx])
+      );
+    };
+
+    const wrongOverlay = scene.add.container(855, 420).setVisible(false);
+    wrongOverlay.add([
+      scene.add.rectangle(0, 0, 560, 360, C.paper2).setStrokeStyle(2, C.navy),
+      scene.add.text(0, -24, '', { fontFamily: 'Zodiak, Georgia, serif', fontSize: '26px', color: '#1A1712', align: 'center' }).setOrigin(0.5),
+      scene.add.text(0, 26, 'Returning to home screen…', { fontFamily: 'Atkinson Hyperlegible, sans-serif', fontSize: '18px', color: '#5E574C' }).setOrigin(0.5),
+    ]);
+
+    const activateTile = (node) => {
+      if (locked || !node) return;
+      sound.tap();
+      scene.tweens.add({
+        targets: node,
+        scaleX: 0.95,
+        scaleY: 0.95,
+        duration: 80,
+        yoyo: true,
+        onComplete: () => {
+          if (node.tileData.id === 'maya') {
+            locked = true;
+            const elapsedSec = Math.max(1, Math.round((performance.now() - startTime) / 1000));
+            opts.onWin(elapsedSec, aisha, tileNodes, focusRing);
+          } else {
+            locked = true;
+            aisha.setTexture('aisha-confused');
+            wrongOverlay.list[1].setText(`Opened ${node.tileData.label} — not Maya`);
+            wrongOverlay.setVisible(true);
+            setCaption('Aisha', `“Oh, that opened ${node.tileData.label}. Where did Maya go?”`);
+            scene.time.delayedCall(1000, () => {
+              wrongOverlay.setVisible(false);
+              aisha.setTexture('aisha-calm');
+              locked = false;
+            });
+          }
+        },
+      });
+    };
+
+    tileNodes.forEach((node, idx) => {
+      node.on('pointerover', () => moveRing(idx));
+      node.on('pointerdown', () => activateTile(node));
+    });
+
+    const reshuffle = (reasonCaption) => {
+      if (locked || paused) return;
+      sound.whoosh();
+      const shifted = [...tileNodes.slice(2), tileNodes[0], tileNodes[1]];
+      tileNodes.length = 0;
+      tileNodes.push(...shifted);
+      tileNodes.forEach((node, newSlot) => {
+        const dest = slots[newSlot];
+        if (isReduced()) {
+          node.setAlpha(0.2);
+          node.setPosition(dest.x, dest.y);
+          scene.tweens.add({ targets: node, alpha: 1, duration: 220 });
+        } else {
+          scene.tweens.add({ targets: node, x: dest.x, y: dest.y, duration: 250, ease: 'Power2' });
+        }
+      });
+      moveRing(0);
+      syncA11y();
+      if (reasonCaption) setCaption('System', reasonCaption);
+    };
+
+    syncA11y();
+    setCaption(opts.introWho, opts.introLine);
+    return { aisha, reshuffle, getLocked: () => locked, setLocked: (v) => { locked = v; }, slots, tileNodes, focusRing };
+  }
+
+  function showMayaCallAndAdvance(scene, aisha, elapsedKey, elapsedSec, missionNum, nextSceneKey, winCaption) {
+    sound.chime();
+    missionTimes[elapsedKey] = elapsedSec;
+    saveMission(missionNum);
+    aisha.setTexture('aisha-happy');
+    setCaption('Maya', winCaption);
+
+    // Warm sunlit bloom + Maya video call inside tablet
+    scene.add.rectangle(855, 420, 566, 396, C.mustard, 0.25);
+    const callImg = scene.add.image(855, 405, 'maya-call-1').setDisplaySize(540, 360);
+    scene.add.text(855, 600, 'Connected with Maya', {
+      fontFamily: 'Atkinson Hyperlegible, sans-serif', fontSize: '20px', fontStyle: 'bold', color: '#1F2A44',
+    }).setOrigin(0.5);
+    scene.time.delayedCall(650, () => callImg.setTexture('maya-call-2'));
+    scene.time.delayedCall(1500, () => scene.scene.start(nextSceneKey));
+  }
+
+  class Mission1Scene extends Phaser.Scene {
+    constructor() { super({ key: 'Mission1Scene' }); }
+    create() {
+      const ctx = buildTabletMission(this, {
+        stepLabel: 'Mission 1 of 3 · Sunday call',
+        tabletHeader: 'Family tablet · auto-updating home grid',
+        order: TILES,
+        locked: false,
+        introWho: 'Aisha',
+        introLine: '“Maya’s face was right here yesterday… let me tap it before it moves.”',
+        onWin: (sec, aisha) => showMayaCallAndAdvance(
+          this, aisha, 'm1', sec, 1, 'Mission2Scene', '“Hi Mum! Wait — an update just arrived on the tablet…”'
+        ),
+      });
+      const ev = this.time.addEvent({
+        delay: 4000,
+        loop: true,
+        callback: () => ctx.reshuffle('Family update applied — icons slid into new positions.'),
+      });
+      this.onPauseChange = (p) => { ev.paused = p; };
+    }
+  }
+
+  class Mission2Scene extends Phaser.Scene {
+    constructor() { super({ key: 'Mission2Scene' }); }
+    create() {
+      const order2 = [TILES[4], TILES[1], TILES[3], TILES[0], TILES[6], TILES[2], TILES[5], TILES[8], TILES[7]];
+      const ctx = buildTabletMission(this, {
+        stepLabel: 'Mission 2 of 3 · Photo from Maya',
+        tabletHeader: 'Recent update · notifications can move icons',
+        order: order2,
+        locked: false,
+        introWho: 'Story',
+        introLine: 'A new photo alert arrives! Watch what happens to Maya’s tile on the screen.',
+        onWin: (sec, aisha) => showMayaCallAndAdvance(
+          this, aisha, 'm2', sec, 2, 'Mission3Scene', '“Got me again! Now let’s switch to the Homescreen+ layout.”'
+        ),
+      });
+      const t1 = this.time.delayedCall(1400, () => {
+        if (ctx.getLocked() || paused) return;
+        const badge = this.add.rectangle(855, 226, 420, 34, C.mustard).setStrokeStyle(1.5, C.navy);
+        const bTxt = this.add.text(855, 226, 'New photo album synced · shifting layout', {
+          fontFamily: 'Atkinson Hyperlegible, sans-serif', fontSize: '15px', fontStyle: 'bold', color: '#1A1712',
+        }).setOrigin(0.5);
+        ctx.reshuffle('A photo notification arrived — tiles glided across the screen.');
+        this.time.delayedCall(1800, () => { badge.destroy(); bTxt.destroy(); });
+      });
+      this.onPauseChange = (p) => { t1.paused = p; };
+    }
+  }
+
+  class Mission3Scene extends Phaser.Scene {
+    constructor() { super({ key: 'Mission3Scene' }); }
+    create() {
+      // Maya stays anchored top-left in predictable coordinate (slot 0)
+      const lockedOrder = [
+        TILES.find((t) => t.id === 'maya'),
+        TILES.find((t) => t.id === 'notes'),
+        TILES.find((t) => t.id === 'weather'),
+        TILES.find((t) => t.id === 'music'),
+        TILES.find((t) => t.id === 'calendar'),
+        TILES.find((t) => t.id === 'clock'),
+        TILES.find((t) => t.id === 'news'),
+        TILES.find((t) => t.id === 'store'),
+        TILES.find((t) => t.id === 'settings'),
+      ];
+      buildTabletMission(this, {
+        stepLabel: 'Mission 3 of 3 · Homescreen+',
+        tabletHeader: 'Homescreen+ · Locked coordinates · Sunday 2:10pm',
+        headerColor: '#2D4630',
+        order: lockedOrder,
+        locked: true,
+        introWho: 'Aisha',
+        introLine: '“Nothing moved! Call Maya stays in the top-left corner every single day.”',
+        onWin: (sec, aisha) => showMayaCallAndAdvance(
+          this, aisha, 'm3', sec, 3, 'InsightScene', '“That took seconds — because the screen stayed where I left it.”'
+        ),
+      });
+      this.onPauseChange = () => {};
+    }
+  }
+
+  class InsightScene extends Phaser.Scene {
+    constructor() { super({ key: 'InsightScene' }); }
+    create() {
+      currentScene = this;
+      this.allowPause = false;
+      pauseBtn.hidden = true;
+      skipBtn.hidden = true;
+      stepEl.textContent = 'Homescreen+ · Research insight';
+
+      this.add.image(640, 400, 'bg-livingroom').setDisplaySize(1280, 800);
+      this.add.image(230, 480, 'aisha-happy').setDisplaySize(410, 548);
+
+      this.add.rectangle(860, 400, 650, 500, C.paper, 0.97).setStrokeStyle(2, C.navy);
+      this.add.text(860, 210, 'What the three missions show', {
+        fontFamily: 'Atkinson Hyperlegible, sans-serif', fontSize: '16px', fontStyle: 'bold', color: '#C43B1E',
+      }).setOrigin(0.5);
+      this.add.text(860, 295, 'Predictable coordinates beat automatic updates — when icons stopped moving, people living with dementia found family in seconds.', {
+        fontFamily: 'Zodiak, Georgia, serif', fontSize: '28px', color: '#1A1712', wordWrap: { width: 570 }, align: 'center', lineSpacing: 4,
+      }).setOrigin(0.5);
+
+      const m1s = missionTimes.m1 ? `${missionTimes.m1}s` : 'slower (shifted)';
+      const m2s = missionTimes.m2 ? `${missionTimes.m2}s` : 'shifted';
+      const m3s = missionTimes.m3 ? `${missionTimes.m3}s` : 'instant';
+      this.add.rectangle(860, 425, 560, 84, C.paper2).setStrokeStyle(1, C.navy);
+      this.add.text(860, 425, `Mission 1: ${m1s}   ·   Mission 2: ${m2s}   ·   Mission 3 (locked): ${m3s}`, {
+        fontFamily: 'Atkinson Hyperlegible, sans-serif', fontSize: '18px', fontStyle: 'bold', color: '#1F2A44',
+      }).setOrigin(0.5);
+
+      const nextBtn = this.add.rectangle(860, 550, 220, 54, C.tomato).setInteractive({ useHandCursor: true });
+      this.add.text(860, 550, 'Next →', {
+        fontFamily: 'Atkinson Hyperlegible, sans-serif', fontSize: '19px', fontStyle: 'bold', color: '#F4EEE3',
+      }).setOrigin(0.5);
+      const goEnd = () => { sound.tap(); this.scene.start('EndScene'); };
+      nextBtn.on('pointerdown', goEnd);
+
+      setCaption('Sumit', '“Compare your Mission 1 time against Mission 3 when icons stayed put.”');
+      renderA11yActions([{ id: 'end', label: 'Continue to case study links', primary: true }], 0, () => {}, goEnd);
+      a11yRail.children[0]?.focus();
+    }
+  }
+
+  class EndScene extends Phaser.Scene {
+    constructor() { super({ key: 'EndScene' }); }
+    create() {
+      currentScene = this;
+      this.allowPause = false;
+      pauseBtn.hidden = true;
+      skipBtn.hidden = true;
+      stepEl.textContent = 'Homescreen+ · Complete';
+
+      this.add.image(640, 400, 'bg-livingroom').setDisplaySize(1280, 800);
+      this.add.image(230, 480, 'aisha-happy').setDisplaySize(410, 548);
+
+      this.add.rectangle(860, 400, 620, 400, C.paper, 0.97).setStrokeStyle(2, C.navy);
+      this.add.text(860, 275, 'Homescreen+ · 2nd place, BCU', {
+        fontFamily: 'Zodiak, Georgia, serif', fontSize: '30px', color: '#1A1712',
+      }).setOrigin(0.5);
+      this.add.text(860, 355, 'Read how co-designing with carers turned frustration into locked coordinates.', {
+        fontFamily: 'Atkinson Hyperlegible, sans-serif', fontSize: '19px', color: '#5E574C', wordWrap: { width: 520 }, align: 'center',
+      }).setOrigin(0.5);
+
+      const csBtn = this.add.rectangle(755, 485, 290, 56, C.tomato).setInteractive({ useHandCursor: true });
+      this.add.text(755, 485, 'Read the Homescreen+ case study →', {
+        fontFamily: 'Atkinson Hyperlegible, sans-serif', fontSize: '17px', fontStyle: 'bold', color: '#F4EEE3',
+      }).setOrigin(0.5);
+
+      const repBtn = this.add.rectangle(1020, 485, 160, 56, C.paper2).setStrokeStyle(1.5, C.navy).setInteractive({ useHandCursor: true });
+      this.add.text(1020, 485, 'Play again', {
+        fontFamily: 'Atkinson Hyperlegible, sans-serif', fontSize: '17px', fontStyle: 'bold', color: '#1A1712',
+      }).setOrigin(0.5);
+
+      const goStudy = () => { sound.tap(); window.location.href = `${rootPrefix}case-studies/homescreen/`; };
+      const replay = () => {
+        sound.tap();
+        missionTimes.m1 = 0; missionTimes.m2 = 0; missionTimes.m3 = 0;
+        this.scene.start('Mission1Scene');
+      };
+      csBtn.on('pointerdown', goStudy);
+      repBtn.on('pointerdown', replay);
+
+      setCaption('Homescreen+', 'Read the full case study or replay the three missions.');
+      renderA11yActions([
+        { id: 'study', label: 'Read the Homescreen+ case study →', primary: true },
+        { id: 'replay', label: 'Play again' },
+      ], 0, () => {}, (idx) => (idx === 0 ? goStudy() : replay()));
+      a11yRail.children[0]?.focus();
+    }
+  }
+
+  game = new Phaser.Game({
+    type: Phaser.CANVAS,
+    width: 1280,
+    height: 800,
+    parent: hostEl,
+    backgroundColor: '#F4EEE3',
+    scale: {
+      mode: Phaser.Scale.FIT,
+      autoCenter: Phaser.Scale.CENTER_BOTH,
+    },
+    scene: [BootScene, IntroScene, Mission1Scene, Mission2Scene, Mission3Scene, InsightScene, EndScene],
+  });
 }

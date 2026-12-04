@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en-GB" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MSc UX Case Studies — Sumit Raj Giri</title>
+<meta name="description" content="Five UX research and design case studies from Birmingham City University: Homescreen+, Navigating the City, Drift, MSc Dissertation, and AccoBus.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MSc UX Case Studies — Sumit Raj Giri">
+<meta property="og:url" content="https://sumitgiri.com.np/case-studies.html">
+<meta property="og:image" content="https://sumitgiri.com.np/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/personal/mark-dsgn.png">
+<meta name="theme-color" content="#F4EEE3">
+<link rel="canonical" href="https://sumitgiri.com.np/case-studies/">
+<link rel="preload" href="../assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="../scripts/works-data.js">
+<script src="../scripts/motion-init.js"></script>
+<link rel="stylesheet" href="../styles/exhibition.css">
+<link rel="preload" href="../assets/fonts/zodiak-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script defer src="../scripts/vendor/gsap.min.js"></script>
+<script defer src="../scripts/vendor/ScrollTrigger.min.js"></script>
+<script defer src="../scripts/vendor/lenis.min.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to case studies</a>
+
+<header class="site-header" aria-label="Site header">
+  <div class="container site-header__inner">
+    <a class="brand-mark-link" href="../" aria-label="Sumit Raj Giri home">
+      <img class="brand-mark-img" src="../assets/personal/mark-brush.png" alt="Design Things hand-drawn mark" width="640" height="471">
+    </a>
+    <nav class="header-nav" aria-label="Primary navigation">
+      <a href="../#projects">Projects</a>
+      <a href="../case-studies/" aria-current="page">Case studies</a>
+      <a href="../work/">Visual work</a>
+      <a href="../#about">About</a>
+      <a href="../#contact">Contact</a>
+    </nav>
+    <div class="header-controls">
+      <button class="pill-btn menu-open-btn" type="button" data-menu-open aria-expanded="false" aria-controls="fullscreen-menu">Menu</button>
+    </div>
+  </div>
+</header>
+
+<aside class="fullscreen-menu" id="fullscreen-menu" hidden aria-label="Site navigation overlay" role="dialog" aria-modal="true">
+  <div class="fullscreen-menu__top">
+    <span style="font-size:15px;color:var(--mustard);">Menu · sumitgiri.com.np</span>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <button class="pill-btn pill-btn--sun" type="button" data-menu-close>Close (Esc)</button>
+    </div>
+  </div>
+  <div class="fullscreen-menu__grid">
+    <nav class="fullscreen-menu__links" aria-label="Full screen menu">
+      <a class="fs-menu-link" href="../" data-menu-img="../assets/personal/hero-painted.webp" data-menu-caption="Home · Sumit Raj Giri"><span>Home</span></a>
+      <a class="fs-menu-link" href="../case-studies/" data-menu-img="../assets/ux/homescreen-hero.webp" data-menu-caption="MSc UX Case Studies"><span class="fs-menu-dot" aria-hidden="true"></span><span>Case studies</span></a>
+      <a class="fs-menu-link" href="../work/" data-menu-img="../assets/work/s/tattva-jaggery-packaging-560.webp" data-menu-caption="Visual Work Archive"><span>Visual work</span></a>
+      <a class="fs-menu-link" href="../#about" data-menu-img="../assets/personal/phone-harbour-dusk.webp" data-menu-caption="About Sumit &amp; Photography"><span>About</span></a>
+      <a class="fs-menu-link" href="../#contact" data-menu-img="../assets/ux/drift-hero.webp" data-menu-caption="Available Jan 2027 · Placement"><span>Contact</span></a>
+    </nav>
+    <div class="fullscreen-menu__preview">
+      <img id="fs-menu-preview-img" src="../assets/ux/homescreen-hero.webp" alt="Preview of selected portfolio section" width="1440" height="900">
+      <span class="mono" id="fs-menu-preview-cap" style="color:var(--mustard);">MSc UX Case Studies</span>
+    </div>
+  </div>
+  <div class="footer-bottom-bar" style="padding-block:0;">
+    <span>sumit.giri9861@gmail.com</span>
+    <span>Bristol, UK</span>
+  </div>
+</aside>
+
+<main id="main-content">
+  <section class="subpage-hero container">
+    <p style="margin:0 0 8px;color:var(--sky);font-weight:700;">Birmingham City University</p>
+    <h1>MSc UX <span class="hand-accent">case studies</span></h1>
+    <p class="section-desc" style="max-width:62ch;">
+      Five projects from my MSc. Four of them ask the same question: what happens when a screen, a map or a menu stops helping someone find their way?
+    </p>
+  </section>
+
+  <section class="container" style="padding-bottom:72px;" aria-label="Case study index">
+    <h2 class="sr-only">All case studies</h2>
+    <div class="stories-grid stories-grid--featured" id="stories-featured"></div>
+    <div class="stories-grid stories-grid--secondary" id="stories-secondary"></div>
+  </section>
+</main>
+
+
+<footer class="site-footer"><div class="container">
+  <div class="footer-top-grid">
+    <div>
+      <img class="brand-mark-img" src="../assets/personal/mark-brush-dark.png" alt="Design Things mark" width="640" height="471" style="margin-bottom:14px;">
+      <p style="margin:0 0 14px;font-size:18px;color:var(--navy-ink);">I'm even better in conversation. Say hi at <a href="mailto:sumit.giri9861@gmail.com" style="color:var(--mustard);text-decoration:underline;">sumit.giri9861@gmail.com</a>.</p>
+      <div class="footer-socials">
+        <a href="https://www.linkedin.com/in/sumitrajgiri" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://www.behance.net/SumitGiri_" target="_blank" rel="noopener noreferrer">Behance</a>
+        <a href="https://instagram.com/thingsidesign.np" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="../assets/cv/Sumit-Raj-Giri-CV.pdf" target="_blank" rel="noopener noreferrer">Download CV (PDF)</a>
+      </div>
+    </div>
+    <div class="footer-nav-cols" aria-label="Numbered site index">
+      <a class="footer-num-link" href="../"><span>01 Home</span><span>&rarr;</span></a>
+      <a class="footer-num-link" href="../case-studies/homescreen/"><span>05 Homescreen+</span><span>&rarr;</span></a>
+      <a class="footer-num-link" href="../case-studies/"><span>02 Case studies</span><span>&rarr;</span></a>
+      <a class="footer-num-link" href="../case-studies/drift/"><span>06 Drift</span><span>&rarr;</span></a>
+      <a class="footer-num-link" href="../work/"><span>03 Visual work</span><span>&rarr;</span></a>
+      <a class="footer-num-link" href="../case-studies/dissertation/"><span>07 Dissertation</span><span>&rarr;</span></a>
+      <a class="footer-num-link" href="../photos/"><span>04 Phone photos</span><span>&rarr;</span></a>
+      <a class="footer-num-link" href="../case-studies/accobus/"><span>08 AccoBus</span><span>&rarr;</span></a>
+    </div>
+  </div>
+  <div class="footer-bottom-bar">
+    <span>&copy; 2026 Sumit Raj Giri · Built in Bristol</span>
+    <button class="pill-btn pill-btn--ghost" type="button" id="back-to-top-btn">Back to top</button>
+  </div>
+</div></footer>
+
+<script type="module" src="../scripts/exhibition.js"></script>
+</body>
+</html>

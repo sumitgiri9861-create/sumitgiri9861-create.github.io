@@ -2,7 +2,7 @@ export default {
   id: 'match-palette',
   project: 'Visual Craft',
   title: 'Match the Palette',
-  caseUrl: 'work.html',
+  caseUrl: 'work/',
   sceneAlt: 'Warm designer studio desk with poster mockups, colour swatches, and ink brushes',
   palette: {
     skyTop: '#33221C',

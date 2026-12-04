@@ -366,23 +366,24 @@ function initStories() {
   const secondaryEl = document.getElementById('stories-secondary');
   const visualEl = document.getElementById('visual-work-strip');
 
-  const THEMES = ['navy', 'plum', 'forest', 'oxblood', 'slate'];
   const cardHtml = (s, idx = 0, eager = false) => `
-    <article class="collage-card reveal" data-theme="${THEMES[idx % THEMES.length]}">
-      <div class="collage-card__top">
-        <span class="collage-card__num">${String(idx + 1).padStart(2, '0')} · ${s.kicker}</span>
-        ${s.award ? `<span class="collage-accent-tag collage-accent-tag--sun">${s.award}</span>` : `<span class="collage-accent-tag collage-accent-tag--sky">${s.year || '2026'}</span>`}
-      </div>
-      <a class="collage-card__media ${s.vtName || ''}" data-fit="${s.fit || 'cover'}" href="${assetUrl(s.deepLink)}">
+    <article class="project-card">
+      <a class="project-card__media ${s.vtName || ''}" data-fit="${s.fit || 'cover'}" href="${assetUrl(s.deepLink)}">
         <img src="${assetUrl(s.cover)}" alt="${s.title}" width="${s.coverW}" height="${s.coverH}" loading="${eager ? 'eager' : 'lazy'}" ${eager ? 'fetchpriority="high"' : 'decoding="async"'}>
       </a>
-      <h3 class="collage-card__title"><a href="${assetUrl(s.deepLink)}">${s.title}</a></h3>
-      <p class="collage-card__joke" style="color:var(--ink-2);">${s.tagline}</p>
-      <div class="collage-card__foot">
-        <span class="mono" style="color:var(--ink-2);">${s.discipline}</span>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          ${s.gameId ? `<button class="pill-btn pill-btn--sun game-launch-btn" type="button" data-game-launch="${s.gameId}">${s.gameLabel || 'Play demo'} &#9656;</button>` : ''}
-          <a class="pill-btn pill-btn--sky" href="${assetUrl(s.deepLink)}" aria-label="Read case study: ${s.title}">Read case study &rarr;</a>
+      <div class="project-card__body">
+        <div class="project-card__top">
+          <span class="project-num">${String(idx + 1).padStart(2, '0')} · ${s.kicker}</span>
+          ${s.award ? `<span class="tag-chip">${s.award}</span>` : `<span class="tag-chip">${s.year || '2026'}</span>`}
+        </div>
+        <h3 class="project-card__title"><a href="${assetUrl(s.deepLink)}">${s.title}</a></h3>
+        <p class="project-card__outcome">${s.tagline}</p>
+        <div class="project-card__foot">
+          <span class="project-num">${s.discipline}</span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            ${s.gameId ? `<button class="btn btn--primary game-launch-btn" type="button" data-game-launch="${s.gameId}">${s.gameLabel || 'Play demo'}</button>` : ''}
+            <a class="btn btn--ghost" href="${assetUrl(s.deepLink)}" aria-label="Read case study: ${s.title}">Read case study &rarr;</a>
+          </div>
         </div>
       </div>
     </article>
@@ -396,13 +397,13 @@ function initStories() {
   }
   if (visualEl) {
     visualEl.innerHTML = VISUAL_HIGHLIGHTS.map((v) => `
-      <a class="visual-strip-card" href="${assetUrl('work.html')}#${v.id}">
-        <div class="visual-strip-card__frame">
+      <a class="project-card" href="${assetUrl('work/')}#${v.id}">
+        <span class="project-card__media">
           <img src="${assetUrl(v.img)}" alt="${v.title}" width="${v.w}" height="${v.h}" loading="lazy">
-        </div>
-        <div>
-          <h3 class="visual-strip-card__title">${v.title}</h3>
-          <p class="visual-strip-card__client">${v.client}</p>
+        </span>
+        <div class="project-card__body">
+          <h3 class="project-card__title">${v.title}</h3>
+          <p class="project-card__outcome">${v.client}</p>
           <div class="topic-pills" style="margin-top:8px;"><span class="topic-pill">${v.topic || 'Visual craft'}</span></div>
         </div>
       </a>
@@ -941,7 +942,7 @@ function initArchiveCatalog(viewer) {
         <img src="${assetUrl(w.thumb)}" srcset="${rootSrcset(w)}" sizes="(max-width: 600px) 92vw, 30vw" alt="${w.title} — ${w.medium}" width="${w.w}" height="${w.h}" loading="lazy" decoding="async">
       </div>
       <div class="cat-card__headrow">
-        <span style="font-size:13px;font-weight:700;color:var(--brick);">${w.discipline}</span>
+        <span style="font-size:14px;font-weight:700;color:var(--brick);">${w.discipline}</span>
       </div>
       <strong style="font-size:17px;font-weight:700;">${w.title}</strong>
       <span class="cat-card__client" style="font-size:14px;color:var(--muted);">${w.client}</span>
@@ -1193,6 +1194,93 @@ function initDarkChoreography() {
   document.getElementById('back-to-top-btn')?.addEventListener('click', () => {
     window.scrollTo({ top: 0, behavior: getMotionReduced() ? 'instant' : 'smooth' });
   });
+
+  if (getMotionReduced()) return;
+
+  // Lenis smooth scroll (disabled under prefers-reduced-motion)
+  let lenis = null;
+  if (window.Lenis) {
+    lenis = new window.Lenis({
+      duration: 1.05,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+    });
+    if (window.ScrollTrigger) {
+      lenis.on('scroll', window.ScrollTrigger.update);
+    }
+    const raf = (time) => {
+      lenis.raf(time);
+      requestAnimationFrame(raf);
+    };
+    requestAnimationFrame(raf);
+  }
+
+  // GSAP Hero lift (500ms ease-out) + ScrollTrigger work card scale 0.97 -> 1 (preserve full opacity contrast)
+  if (window.gsap) {
+    const heroItems = document.querySelectorAll('.hero-stagger');
+    if (heroItems.length) {
+      window.gsap.fromTo(
+        heroItems,
+        { y: 14 },
+        { y: 0, duration: 0.5, stagger: 0.05, ease: 'power3.out', clearProps: 'transform' }
+      );
+    }
+    const heroArt = document.querySelector('.hero-illustration');
+    if (heroArt) {
+      window.gsap.fromTo(
+        heroArt,
+        { scale: 0.985 },
+        { scale: 1, duration: 0.45, delay: 0.12, ease: 'power2.out', clearProps: 'transform' }
+      );
+    }
+    if (window.ScrollTrigger) {
+      window.gsap.registerPlugin(window.ScrollTrigger);
+      document.querySelectorAll('.project-card').forEach((card) => {
+        window.gsap.fromTo(
+          card,
+          { scale: 0.97, y: 14 },
+          {
+            scale: 1,
+            y: 0,
+            duration: 0.45,
+            ease: 'power2.out',
+            clearProps: 'transform',
+            scrollTrigger: { trigger: card, start: 'top 90%', once: true },
+          }
+        );
+      });
+    }
+  }
+
+  // Custom painted "view" disc cursor strictly on .project-card hover (desktop fine pointer only)
+  const cursorEl = document.getElementById('project-cursor');
+  const finePointer = window.matchMedia?.('(hover: hover) and (pointer: fine)')?.matches;
+  if (cursorEl && finePointer) {
+    document.documentElement.classList.add('has-view-cursor');
+    let cx = -120;
+    let cy = -120;
+    let showing = false;
+    const moveCursor = () => {
+      cursorEl.style.transform = `translate3d(${cx - 34}px, ${cy - 34}px, 0) scale(${showing ? 1 : 0.7})`;
+    };
+    document.addEventListener('pointermove', (e) => {
+      cx = e.clientX;
+      cy = e.clientY;
+      if (showing) requestAnimationFrame(moveCursor);
+    }, { passive: true });
+    document.querySelectorAll('.project-card').forEach((card) => {
+      card.addEventListener('pointerenter', () => {
+        showing = true;
+        cursorEl.classList.add('is-visible');
+        moveCursor();
+      });
+      card.addEventListener('pointerleave', () => {
+        showing = false;
+        cursorEl.classList.remove('is-visible');
+        moveCursor();
+      });
+    });
+  }
 }
 
 function initFoilToy() {
@@ -1270,8 +1358,8 @@ function initCommandPalette() {
     { group: 'Case Studies & Work', label: 'Spoken street alerts (MSc Dissertation)', tag: 'Voice UX', run: () => { window.location.href = assetUrl('case-studies/dissertation/'); } },
     { group: 'Case Studies & Work', label: 'AccoBus: WCAG 2.2 AAA bus ticketing', tag: 'SUS 76.7', run: () => { window.location.href = assetUrl('case-studies/accobus/'); } },
     { group: 'Case Studies & Work', label: 'Navigating the City: map vs AR vs audio', tag: '18 walks', run: () => { window.location.href = assetUrl('case-studies/navigating-the-city/'); } },
-    { group: 'Case Studies & Work', label: 'Visual work archive (34 pieces)', tag: 'Brand & Print', run: () => { window.location.href = assetUrl('work.html'); } },
-    { group: 'Case Studies & Work', label: 'Clicked on my phone', tag: 'Photos', run: () => { window.location.href = assetUrl('photos.html'); } },
+    { group: 'Case Studies & Work', label: 'Visual work archive (34 pieces)', tag: 'Brand & Print', run: () => { window.location.href = assetUrl('work/'); } },
+    { group: 'Case Studies & Work', label: 'Clicked on my phone', tag: 'Photos', run: () => { window.location.href = assetUrl('photos/'); } },
 
     { group: 'Quick Actions', label: 'Toggle Motion (On / Reduced)', tag: 'Accessibility', run: () => document.getElementById('motion-toggle')?.click() },
     { group: 'Quick Actions', label: 'Copy email (sumit.giri9861@gmail.com)', tag: 'Contact', run: () => navigator.clipboard?.writeText('sumit.giri9861@gmail.com') },
