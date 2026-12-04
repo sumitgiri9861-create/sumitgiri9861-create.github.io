@@ -126,6 +126,58 @@
     <p class="story-proof__origin">I'm from Bhaktapur, Nepal. I learned design from YouTube tutorials and my BSc (Hons) Multimedia Technologies, then from clients. <a href="#human-story">More about me</a></p>
   </section>
 
+  <!-- 1c. LENS -->
+  <section class="section-band container lens" id="lens" aria-labelledby="lens-h" data-lens-stage>
+    <div class="section-head">
+      <div>
+        <p class="section-kicker">Try it</p>
+        <h2 class="section-title" id="lens-h">See it their way</h2>
+        <p class="section-desc lens-intro">Pick a view to see a problem one of my projects deals with, then press Fix it to see what I changed. These are rough simulations to explain the design, not research data. Press Esc to go back to Normal.</p>
+      </div>
+    </div>
+
+    <div class="lens-modes" role="group" aria-label="Choose a view">
+      <button class="lens-mode" type="button" data-lens="normal" aria-pressed="true">Normal</button>
+      <button class="lens-mode" type="button" data-lens="tablet" aria-pressed="false">Aisha's tablet</button>
+      <button class="lens-mode" type="button" data-lens="vision" aria-pressed="false">Low vision</button>
+      <button class="lens-mode" type="button" data-lens="street" aria-pressed="false">Street noise</button>
+    </div>
+
+    <div class="lens-body">
+      <div class="lens-screen" data-view="normal" data-fixed="false" aria-hidden="true">
+        <div class="lens-device">
+          <div class="lens-status lens-status--home"><strong>Good morning, Aisha</strong><span>Friday 1:30pm · You are at home</span></div>
+          <div class="lens-status lens-status--street"><strong>Walking to the bus stop</strong><span>Your phone is describing the street</span></div>
+          <div class="lens-home lens-home--top">HOME</div>
+          <ol class="lens-tiles">
+            <li data-tile="call">Call Maya</li>
+            <li data-tile="photos">Photos</li>
+            <li data-tile="music">Music</li>
+            <li data-tile="radio">Radio</li>
+            <li data-tile="help">Help</li>
+            <li data-tile="settings">Settings</li>
+          </ol>
+          <div class="lens-home lens-home--bottom">HOME</div>
+          <ol class="lens-captions">
+            <li data-priority="low">Shop on your left: bakery, door open</li>
+            <li data-priority="low">Bus shelter advert, 4 metres</li>
+            <li data-priority="high">Kerb drop ahead, 2 metres</li>
+            <li data-priority="low">Person passing on your right</li>
+            <li data-priority="low">Café chairs on the pavement, 6 metres</li>
+            <li data-priority="high">Bin bags blocking the path, step left</li>
+            <li data-priority="low">Traffic light 20 metres away is red</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="lens-explain">
+        <p class="lens-note" aria-live="polite" data-lens-note>Normal view. Pick one of the other views to see the problem it simulates.</p>
+        <button class="btn btn--primary lens-fix" type="button" data-lens-fix hidden>Fix it</button>
+        <a class="lens-link" data-lens-link href="case-studies/homescreen/" hidden>Read the case study</a>
+      </div>
+    </div>
+  </section>
+
   <!-- 2. PROJECTS -->
   <section class="section-band container" id="projects" aria-labelledby="projects-h">
     <div class="section-head">
@@ -459,5 +511,6 @@
 </dialog>
 
 <script type="module" src="scripts/exhibition.js"></script>
+<script defer src="scripts/lens.js"></script>
 </body>
 </html>

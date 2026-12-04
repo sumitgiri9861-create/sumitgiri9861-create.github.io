@@ -10,7 +10,8 @@
     "check:verify": "node scripts/verify-exhibition.mjs",
     "test:qa": "node tests/qa.mjs",
     "test:games": "node tests/games.mjs",
-    "test:lh": "node tests/lh.mjs"
+    "test:lh": "node tests/lh.mjs",
+    "test:lens": "node tests/lens.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

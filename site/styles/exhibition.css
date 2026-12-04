@@ -1599,3 +1599,111 @@ dialog.game-dialog::backdrop { background: rgba(31, 42, 68, 0.72); }
   .hero-proof__sheet { padding: 16px; }
 }
 @media (max-width: 900px) { .hero-visual.hero-proof { order: 0; } }
+
+/* ---------------- See it their way (scoped lens demo) ---------------- */
+.lens-intro { max-width: 62ch; margin-top: 10px; }
+.lens-modes { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+.lens-mode {
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+  cursor: pointer;
+}
+.lens-mode[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+@media (hover: hover) and (pointer: fine) {
+  .lens-mode:hover { box-shadow: 3px 3px 0 var(--tomato); }
+}
+html:not([data-motion="reduce"]) .lens-mode:active { transform: scale(0.97); }
+
+.lens-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: center;
+}
+.lens-screen { display: flex; justify-content: center; }
+.lens-device {
+  width: min(100%, 420px);
+  padding: 18px;
+  border-radius: 28px;
+  background: #fff;
+  border: 10px solid var(--ink);
+  display: grid;
+  gap: 12px;
+  color: #1A1712;
+  transition: filter 300ms ease, color 300ms ease;
+}
+.lens-status { display: grid; gap: 2px; padding: 12px 14px; border-radius: 12px; background: #F3F0C8; font-size: 15px; }
+.lens-status strong { font-size: 18px; }
+.lens-tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.lens-tiles li {
+  display: grid;
+  place-items: center;
+  min-height: 72px;
+  padding: 8px;
+  border-radius: 12px;
+  background: #F2EFEA;
+  font-size: 15px;
+  font-weight: 700;
+  text-align: center;
+}
+.lens-tiles li[data-tile="call"] { background: #DDEBDD; }
+.lens-home {
+  padding: 12px;
+  border-radius: 10px;
+  background: #5B3CC4;
+  color: #fff;
+  text-align: center;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.lens-home--top { display: none; }
+.lens-captions { display: none; list-style: none; margin: 0; padding: 0; gap: 6px; font-size: 15px; }
+.lens-captions li { padding: 8px 10px; border-radius: 8px; background: #F2EFEA; }
+.lens-captions li[data-priority="high"] { background: #FBE3DC; font-weight: 700; }
+
+/* Aisha's tablet: HOME jumps to the top until fixed */
+.lens-screen[data-view="tablet"][data-fixed="false"] .lens-home--top { display: block; }
+.lens-screen[data-view="tablet"][data-fixed="false"] .lens-home--bottom { display: none; }
+
+/* Low vision: rough blur + faded text, then AAA fix */
+.lens-screen[data-view="vision"][data-fixed="false"] .lens-device { filter: blur(1.6px) contrast(0.35) brightness(1.15); }
+.lens-screen[data-view="vision"][data-fixed="false"] .lens-tiles li { font-size: 12px; font-weight: 400; }
+.lens-screen[data-view="vision"][data-fixed="true"] .lens-device { color: #000; }
+.lens-screen[data-view="vision"][data-fixed="true"] .lens-tiles li { font-size: 19px; background: #fff; border: 2px solid #000; }
+.lens-screen[data-view="vision"][data-fixed="true"] .lens-status strong { font-size: 22px; }
+
+/* Street noise: device becomes a caption feed */
+.lens-screen[data-view="street"] .lens-tiles,
+.lens-screen[data-view="street"] .lens-home { display: none; }
+.lens-screen[data-view="street"] .lens-captions { display: grid; }
+.lens-screen[data-view="street"][data-fixed="true"] .lens-captions li[data-priority="low"] { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="reduce"]) .lens-screen[data-view="street"][data-fixed="false"] .lens-captions li {
+    opacity: 0;
+    animation: lens-caption-in 260ms var(--ease) forwards;
+  }
+  html:not([data-motion="reduce"]) .lens-captions li:nth-child(2) { animation-delay: 350ms; }
+  html:not([data-motion="reduce"]) .lens-captions li:nth-child(3) { animation-delay: 700ms; }
+  html:not([data-motion="reduce"]) .lens-captions li:nth-child(4) { animation-delay: 1050ms; }
+  html:not([data-motion="reduce"]) .lens-captions li:nth-child(5) { animation-delay: 1400ms; }
+  html:not([data-motion="reduce"]) .lens-captions li:nth-child(6) { animation-delay: 1750ms; }
+  html:not([data-motion="reduce"]) .lens-captions li:nth-child(7) { animation-delay: 2100ms; }
+}
+@keyframes lens-caption-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+.lens-explain { display: grid; gap: 16px; justify-items: start; }
+.lens-note { margin: 0; font-size: 18px; line-height: 1.6; max-width: 46ch; }
+.lens-link { color: var(--tomato); text-decoration: underline; text-underline-offset: 3px; font-size: 16px; }
+
+@media (max-width: 900px) {
+  .lens-body { grid-template-columns: 1fr; }
+}
+.lens-status--street { display: none; }
+.lens-screen[data-view="street"] .lens-status--home { display: none; }
+.lens-screen[data-view="street"] .lens-status--street { display: grid; }
