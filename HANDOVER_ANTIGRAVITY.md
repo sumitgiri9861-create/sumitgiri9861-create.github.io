@@ -22,7 +22,7 @@ Last updated: 2026-12-04. It replaces `CLAUDE_HANDOVER.md`, which describes the 
   1. Run `test:qa`, `test:lens` and `test:games` until all three pass, and check that `grep -rn 'sumit\.giri' site` prints nothing.
   2. Commit only your own files. Run `git pull --rebase` before pushing, then `git push backup main && git push origin main`. Never force-push.
   3. Do a draft deploy first. It's free. Run Lighthouse on it, and every score must be 95 or higher.
-  4. Do one production deploy per batch of work, not one per small fix. Each production deploy costs 15 of the 300 monthly Netlify credits. If the credits run out, the site pauses until next month.
+  4. Do one production deploy per batch of work, not one per small fix. The account is on Netlify's legacy Free plan (checked 4 Dec 2026), so CLI deploys don't use credits. The monthly limits are 100 GB bandwidth, 300 build minutes and 100 form submissions.
   5. Only one agent deploys at a time. Say in the shared notes when you start and when you finish.
 
 Read these before any design or copy change:
@@ -82,9 +82,9 @@ npm run -s test:games   # every mini-game opens, errors []
 BASE=https://<draft-url> npm run -s test:lh   # Lighthouse, keep every score >= 95
 ```
 
-## 5. Ship (Netlify free plan: 300 credits a month, and each production deploy costs 15)
+## 5. Ship (Netlify legacy Free plan: 100 GB bandwidth, 300 build minutes and 100 form submissions a month)
 
-Draft deploys are free, so test on a draft first and only do one production deploy per batch of changes. If the credits run out, the whole site pauses until next month.
+Test on a free draft deploy first, then do one production deploy per batch of changes. Check usage with `npx netlify-cli api listAccountsForUser` (look at `capabilities`).
 
 ```bash
 grep -rn 'sumit\.giri' site    # must print nothing

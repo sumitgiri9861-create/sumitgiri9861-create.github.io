@@ -93,7 +93,7 @@
   <section class="focus container" id="story" aria-labelledby="focus-h">
     <div class="focus__intro">
       <h2 class="bracket" id="focus-h">[ what I do ]</h2>
-      <p>Before UX, I was a graphic designer in Nepal for four years, working with agencies and my own freelance clients. Now I&rsquo;m doing an MSc in UX at Birmingham City University and living in Bristol. I still work the way print taught me: make a rough version, show it to people, and fix what they trip over.</p>
+      <p>Before UX, I was a graphic designer in Nepal for four years, working with agencies and my own freelance clients. Now I&rsquo;m doing an MSc in UX at Birmingham City University and living in Bristol. Print taught me to make a rough version early, show it to people and fix whatever they trip over. I still work that way.</p>
     </div>
     <ul class="focus__list" role="list">
       <li>Accessibility</li>
@@ -113,13 +113,13 @@
       <p class="bracket">[ 5 case studies · 1 game · 35 print pieces ]</p>
     </div>
     <ol class="deck__cards container" role="list">
-      <li class="deck__card">
-        <a href="case-studies/homescreen/">
+      <li class="deck__card" id="games-strip">
+        <div class="deck__inner">
           <img src="assets/ux/homescreen-hero.webp" alt="Homescreen+ tablet screens with a large HOME button at the bottom" width="1440" height="900" loading="lazy" decoding="async">
-          <span class="deck__num">01</span><span class="deck__name">Homescreen+</span>
-          <span class="deck__line">A tablet home screen that never shuffles your apps around. Our team of four came 2nd in the BCU Dementia Design Challenge.</span>
-          <span class="bracket">[ read about Homescreen+ ]</span>
-        </a>
+          <span class="deck__num">01</span><span class="deck__name"><a href="case-studies/homescreen/">Homescreen+</a></span>
+          <span class="deck__line">A tablet home screen for people living with dementia that never shuffles your apps around. Our team of four came 2nd in the BCU Dementia Design Challenge. The game takes a minute: help Aisha find her daughter on a tablet that keeps shuffling.</span>
+          <span class="deck__actions"><a class="btn btn--primary" href="case-studies/homescreen/">Read the case study</a><button class="btn btn--ghost game-launch-btn" type="button" data-game-launch="find-mum">Play Find Mum</button></span>
+        </div>
       </li>
       <li class="deck__card">
         <a href="case-studies/navigating-the-city/">
@@ -153,18 +153,10 @@
           <span class="bracket">[ read about Drift ]</span>
         </a>
       </li>
-      <li class="deck__card deck__card--game" id="games-strip">
-        <div class="deck__inner">
-          <img src="assets/personal/find-mum-cover.webp" alt="Cartoon scene from the Find Mum game: Aisha in her armchair next to a tablet showing the Homescreen+ photo grid and purple HOME bar" width="869" height="484" loading="lazy" decoding="async">
-          <span class="deck__num">06</span><span class="deck__name">Find Mum</span>
-          <span class="deck__line">A tiny game. Play as Aisha and find her daughter Maya on a tablet where the apps keep moving, then try the Homescreen+ layout that stays put. Takes under a minute.</span>
-          <button class="btn btn--primary game-launch-btn" type="button" data-game-launch="find-mum">Play Find Mum</button>
-        </div>
-      </li>
       <li class="deck__card" id="print">
         <a href="work/">
           <img src="assets/work/ssd-nepathya-concert.webp" alt="Nepathya concert poster with the singer lit in yellow" width="1024" height="1280" loading="lazy" decoding="async" class="deck__poster">
-          <span class="deck__num">07</span><span class="deck__name">Posters &amp; packaging</span>
+          <span class="deck__num">06</span><span class="deck__name">Posters &amp; packaging</span>
           <span class="deck__line">Posters, packaging and brochures from my four years as a graphic designer in Nepal, for Tattva Farms, HAMS Hospital, Soaltee and others. 35 pieces.</span>
           <span class="bracket">[ see all 35 ]</span>
         </a>
@@ -232,11 +224,11 @@
       <figcaption class="bracket">[ hi, that&rsquo;s me ]</figcaption>
     </figure>
     <ol class="ask__list" role="list">
-      <li><span class="ask__n">01</span><h3>When can you start?</h3><p>January 2027, for a 20-week UK placement.</p></li>
-      <li><span class="ask__n">02</span><h3>Designer or developer?</h3><p>Designer and researcher. I build prototypes, and this site, in HTML, CSS and JavaScript with Claude Code, so I can tinker and test with real people. Production code I happily leave to developers.</p></li>
-      <li><span class="ask__n">03</span><h3>Why accessibility?</h3><p>If something is hard for one person, it&rsquo;s usually annoying for everyone. In Homescreen+, 3 of 5 testers missed HOME when it sat at the top of the screen. I&rsquo;d never have guessed.</p></li>
-      <li><span class="ask__n">04</span><h3>Where are you from?</h3><p>Bhaktapur, Nepal. Learned design from YouTube and a BSc in Multimedia Technologies, then from clients. Now in Bristol.</p></li>
-      <li><span class="ask__n">05</span><h3>What are you still bad at?</h3><p>Stopping. There's always one more round of testing I want to run.</p></li>
+      <li><span class="ask__n">01</span><h3>When can you start?</h3><p>January 2027. I&rsquo;m looking for a 20-week UX placement in the UK.</p></li>
+      <li><span class="ask__n">02</span><h3>Designer or developer?</h3><p>Designer and researcher. I code my own prototypes, and this site, in HTML, CSS and JavaScript with Claude Code, so I can put something real in front of people quickly. Production code I happily leave to the developers.</p></li>
+      <li><span class="ask__n">03</span><h3>Why accessibility?</h3><p>Three of my five case studies are for people most apps forget: people living with dementia, wheelchair users and blind walkers. I enjoy that work, and designing for them usually makes the screen clearer for everyone else too.</p></li>
+      <li><span class="ask__n">04</span><h3>Where are you from?</h3><p>Bhaktapur, Nepal. I learned design from YouTube and a BSc in Multimedia Technologies, then mostly from clients. Now I live in Bristol.</p></li>
+      <li><span class="ask__n">05</span><h3>What are you still bad at?</h3><p>Knowing when to stop. I always want one more round of testing.</p></li>
     </ol>
   </section>
 

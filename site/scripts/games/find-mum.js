@@ -27,7 +27,7 @@ const APPS = [
   { id: 'maya', label: 'Maya', c: '#fde2d4', face: true },
 ];
 const PUR = '#5b3f8c';
-const LOST = ['This isn’t Maya. Where am I now?', 'Oh dear. How do I get back?', 'It was in the corner yesterday…', 'Everything keeps moving.'];
+const LOST = ['That’s not Maya. What’s this now?', 'Oh dear. How do I get back?', 'She was in the corner yesterday…', 'Why does it keep moving?'];
 const DEEP = ['Settings', 'Display', 'Text and layout', 'Advanced', 'Developer options'];
 
 const shuffle = (a) => { const r = a.slice(); for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; };
@@ -63,7 +63,7 @@ export default {
   caseUrl: 'case-studies/homescreen/',
   sceneAlt: 'A cosy living room at dusk. Aisha, 75, sits in her armchair next to a shared family tablet on a stand.',
   kicker: '3 short missions · about a minute · keyboard friendly',
-  blurb: 'Aisha is 75 and lives at home with moderate dementia. Every Sunday her daughter Maya video calls on the family tablet. Help Aisha find Maya, first on an ordinary tablet, then on Homescreen+.',
+  blurb: 'Aisha is 75 and has moderate dementia. Every Sunday her daughter Maya video calls her on the family tablet. Help Aisha find Maya, first on an ordinary tablet, then on Homescreen+.',
   speakers: {
     aisha: { name: 'Aisha', x: '3%', y: '4%', w: '36%', nx: '3%', ny: '3%', nw: '62%', tail: '22%' },
     maya: { name: 'Maya', side: 'right', x: '3%', y: '3%', w: '40%', nx: '3%', ny: '3%', nw: '62%', tail: '30%' },
@@ -106,7 +106,7 @@ export default {
   missions: [
     {
       title: 'The shuffling tablet',
-      prompt: 'This is an ordinary shared tablet. Find Maya’s photo and tap it. Watch out: updates move things.',
+      prompt: 'An ordinary family tablet. Find Maya’s photo and tap it. Careful, updates move things around.',
       helper: 'Use the mouse, touch or Tab and Enter.',
       mount(_c, state, done, ctx) {
         const d = (state.data.m1 = { wrong: 0, t0: performance.now() });
@@ -129,7 +129,7 @@ export default {
         };
         paint();
         ctx.face('aisha', 'calm');
-        ctx.say('aisha', 'Maya is always top left. I remember that.');
+        ctx.say('aisha', 'Maya’s always top left. I know that one.');
         ctx.after(1700, () => { reshuffle('Update installed. 12 apps rearranged.'); ctx.face('aisha', 'worried'); });
         const openApp = (app, from) => {
           d.wrong += 1;
@@ -142,7 +142,7 @@ export default {
           scr.querySelector('.fm-grid').inert = true;
           scr.appendChild(pane);
           ctx.anim(pane, [{ transform: 'scale(.4)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 280, easing: 'ease-out' });
-          ctx.status(`Wrong app (${d.wrong}). Find the tiny back arrow in the corner.`);
+          ctx.status(`Wrong app, ${d.wrong} so far. The way back is the tiny arrow in the corner.`);
           pane.querySelector('.fm-back').addEventListener('click', () => {
             pane.remove();
             scr.querySelector('.fm-grid').inert = false;
@@ -163,7 +163,7 @@ export default {
     },
     {
       title: 'Stuck in a menu',
-      prompt: 'Aisha tapped something by accident and is now deep inside Settings. Get her back to the home screen.',
+      prompt: 'Aisha pressed something by mistake and ended up deep in Settings. Help her get back home.',
       helper: 'There is no home button here. Look closely.',
       mount(_c, state, done, ctx) {
         const scr = tablet(ctx);
@@ -196,14 +196,14 @@ export default {
             state.errors += 1;
             if (depth < DEEP.length - 1) depth += 1;
             max = Math.max(max, depth);
-            ctx.say('aisha', depth === DEEP.length - 1 ? 'Developer? I’m not a developer.' : 'Deeper and deeper.');
+            ctx.say('aisha', depth === DEEP.length - 1 ? 'Developer options? I’m not a developer.' : 'This is getting worse.');
             draw();
             scr.querySelector('.fm-row').focus({ preventScroll: true });
           }));
           scr.querySelector('.fm-gesture').addEventListener('click', () => {
             taps += 1;
             ctx.say('aisha', 'Swipe up from the edge? Nobody told me that.');
-            ctx.status('That thin line needs a swipe gesture Aisha doesn’t know. Try the tiny arrow.');
+            ctx.status('That thin line wants a swipe Aisha doesn’t know about. Try the tiny arrow.');
           });
         };
         draw();
@@ -211,7 +211,7 @@ export default {
     },
     {
       title: 'Homescreen+',
-      prompt: 'Now the same tablet with Homescreen+: a locked nine-tile photo grid and a purple HOME bar. Call Maya, then press HOME.',
+      prompt: 'Same tablet, now with Homescreen+. The nine photo tiles never move and the purple HOME bar is always there. Call Maya, then press HOME.',
       helper: 'An update is about to land. Watch what happens.',
       mount(_c, state, done, ctx) {
         const d = { t0: performance.now(), wrong: 0, called: false };
@@ -234,7 +234,7 @@ export default {
           bind(onHome);
           clearTimeout(idle);
           idle = ctx.after(10000, () => {
-            ctx.status('Paused for 10 seconds, so Homescreen+ went home by itself.');
+            ctx.status('Nothing happened for 10 seconds, so Homescreen+ went back home on its own.');
             (onHome || home)();
           });
         };
@@ -280,7 +280,7 @@ export default {
     },
   ],
   closing: {
-    headline: 'Familiar faces still worked when menus broke down. So Homescreen+ never moves.',
+    headline: 'Faces worked when menus didn’t, so Homescreen+ is a grid of faces that never moves.',
     body: (s) => {
       const m1 = s.data.m1;
       const you = m1 && m1.t ? `You needed ${m1.wrong} wrong tap${m1.wrong === 1 ? '' : 's'} on the ordinary tablet. ` : '';

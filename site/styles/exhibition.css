@@ -2111,3 +2111,26 @@ body .site-header .header-nav a:hover, body .site-header .header-nav a:focus-vis
 /* Cursor hover ring is hollow so it never covers the text under it */
 .dot-cursor.is-hot .dot-cursor__dot { background: transparent; box-shadow: 0 0 0 1.5px #fff; }
 .dot-cursor.is-hot.is-on-light .dot-cursor__dot { background: transparent; box-shadow: 0 0 0 1.5px var(--ultra); }
+
+/* Homescreen+ card holds Find Mum: two actions */
+.deck__name a { color: inherit; text-decoration: none; }
+.deck__name a:hover, .deck__name a:focus-visible { color: var(--ultra); }
+.deck__actions { align-self: end; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.deck__card .deck__actions .btn { margin-top: 0; }
+.deck__actions .btn--ghost { border-color: var(--ink); color: var(--ink); }
+.deck__actions .btn--ghost:hover, .deck__actions .btn--ghost:focus-visible { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+
+/* "See it their way": tablet mock in the site's own look (flat, ink, ultramarine, mono labels) */
+.lens-mode { border-radius: 0; font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; }
+@media (hover: hover) and (pointer: fine) { .lens-mode:hover { box-shadow: none; background: var(--ink); color: var(--paper); } }
+.lens-device { border-radius: 0; border-width: 8px; background: #fff; color: var(--ink); gap: 10px; }
+.lens-status { border-radius: 0; background: var(--ink); color: #fff; padding: 14px 16px; }
+.lens-status strong { font-family: var(--font-loud); font-weight: 400; text-transform: uppercase; font-size: 24px; letter-spacing: 0.01em; line-height: 1; }
+.lens-status span { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #C9D1FF; }
+.lens-tiles { gap: 8px; }
+.lens-tiles li { border-radius: 0; background: #F3F4F8; border: 1px solid rgba(10, 13, 36, 0.14); }
+.lens-tiles li[data-tile="call"] { background: #E4E8FF; border-color: var(--ultra); color: var(--ultra); }
+.lens-home { border-radius: 0; background: var(--ultra); font-family: var(--font-mono); letter-spacing: 0.14em; }
+.lens-captions li { border-radius: 0; background: #F3F4F8; border-left: 3px solid rgba(10, 13, 36, 0.2); }
+.lens-captions li[data-priority="high"] { background: #FFE9E4; border-left-color: #B42318; color: #7A1A10; }
+.lens-screen[data-view="vision"][data-fixed="true"] .lens-tiles li { border-radius: 0; }
