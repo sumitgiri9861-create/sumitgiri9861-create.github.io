@@ -2011,3 +2011,57 @@ h1 .hand-accent, h2 .hand-accent, h1 .hand-note, h2 .hand-note { display: inline
 /* Skills list: softer blur so every line stays readable */
 .focus.is-live .focus__list li { filter: blur(1.5px); color: #74778F; }
 main h1[class], main h2[class], main h1:not([class]), main h2:not([class]) { font-family: var(--font-loud); font-weight: 400; text-transform: uppercase; letter-spacing: 0; }
+
+/* ===== GSD round 2 fixes ===== */
+main h2.bracket { font-family: var(--font-hand); font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ultra); line-height: 1.4; }
+
+/* Flat component layer: no rounded pills or boxes anywhere in the new system */
+.btn, .pill-btn, .field-btn, .viewer-btn, .tag-chip, .project-card__media, .brief-form, .brief-field input, .brief-field select, .brief-field textarea, .video-card__box, .video-card__status, .stories-grid > *, .project-card, .game-feature-card, .availability-pill, details.research-details, .cs-figure, .cs-hero-frame { border-radius: 0 !important; }
+.btn, .pill-btn, .field-btn, .viewer-btn { font-family: var(--font-hand); text-transform: uppercase; letter-spacing: 0.06em; font-size: 13px; background: transparent; border: 1px solid var(--ink); color: var(--ink); }
+.btn--primary, .pill-btn--primary, .pill-btn--sun, .pill-btn--dark, .pill-btn--pop, .pill-btn--sky { background: var(--ultra); border-color: var(--ultra); color: #fff; }
+.btn:hover, .pill-btn:hover, .field-btn:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.btn--primary:hover { background: var(--night); border-color: var(--night); }
+.site-footer .pill-btn, .fullscreen-menu .pill-btn, .viewer-btn { border-color: var(--navy-muted); color: var(--paper); }
+.site-footer .pill-btn:hover, .fullscreen-menu .pill-btn:hover { background: var(--paper); color: var(--night); }
+.brief-form { background: transparent; border: 0; border-top: 2px solid var(--ink); padding-inline: 0; box-shadow: none; }
+.brief-field input, .brief-field select, .brief-field textarea { background: #fff; border: 1px solid var(--line-strong); }
+.video-card__status { font-family: var(--font-hand); font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; background: var(--night); }
+.video-card__box { border: 0; box-shadow: none; }
+
+/* One label style */
+.section-kicker, .tag-chip { font-family: var(--font-hand); font-size: 13px; font-weight: 400; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ultra); background: none; border: 0; padding: 0; }
+
+/* Case-study index: flat editorial cards in a 2-up grid, lead card split */
+.stories-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.stories-grid--featured { grid-template-columns: 1fr; }
+.stories-grid--featured .project-card { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 32px; align-items: start; }
+.project-card__body { height: auto; }
+.project-card__media { border: 0; background: var(--paper-2); }
+.project-card__title { font-family: var(--font-loud); text-transform: uppercase; font-weight: 400 !important; letter-spacing: 0 !important; font-size: clamp(30px, 3vw, 44px); line-height: 0.95; }
+.project-card__cta { font-family: var(--font-hand); font-size: 13px; font-weight: 400; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ultra); }
+@media (max-width: 800px) { .stories-grid, .stories-grid--featured .project-card { grid-template-columns: 1fr; } }
+
+/* Case-study titles: shorter so the work shows above the fold */
+.cs-page-wrap .cs-page-hero h1 { font-size: clamp(40px, 5.6vw, 84px); max-width: 18ch; }
+
+/* Hero first frame: value line + link, placement info on mobile too */
+a.moon__scroll { color: #fff; text-decoration: none; pointer-events: auto; }
+a.moon__scroll:hover, a.moon__scroll:focus-visible { text-decoration: underline; }
+@media (max-width: 700px) {
+  .moon__meta--tr { display: block; top: 136px; right: auto; left: var(--pad-x); text-align: left; }
+  .moon__scroll { display: block; }
+  .moon:not(.is-live) .moon__scroll { display: none; }
+}
+
+/* Header goes dark over dark sections */
+body:has(.moon) .site-header.is-light.is-dark { background: var(--night); border-bottom-color: transparent; }
+body:has(.moon) .site-header.is-light.is-dark a, body:has(.moon) .site-header.is-light.is-dark .pill-btn { color: #fff; border-color: #fff; }
+body:has(.moon) .site-header.is-light.is-dark .brand-mark-img { filter: brightness(0) invert(1); }
+
+/* Deck images: show the whole board */
+.deck__card img { object-fit: contain; background: var(--paper-2); }
+.deck__card--game img { object-fit: cover; object-position: 30% 60%; }
+
+/* Footer index: even gap before arrows */
+.footer-num-link { gap: 16px; }
+@media (max-width: 700px) { .moon__scroll { top: 196px; bottom: auto; left: var(--pad-x); right: auto; } }

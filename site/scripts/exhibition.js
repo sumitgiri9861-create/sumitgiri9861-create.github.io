@@ -1276,7 +1276,12 @@ function initDarkChoreography() {
         .to(reveal, { autoAlpha: 1, duration: 0.2 }, 0.62)
         .to({}, { duration: 0.2 });
       const header = document.querySelector('.site-header');
-      const setHeader = () => header?.classList.toggle('is-light', scrollY > moon.offsetTop + moon.offsetHeight - innerHeight * 1.1);
+      const darks = [document.querySelector('.deck'), document.querySelector('.site-footer')].filter(Boolean);
+      const setHeader = () => {
+        header?.classList.toggle('is-light', scrollY > moon.offsetTop + moon.offsetHeight - innerHeight * 1.1);
+        const hb = header ? header.getBoundingClientRect().bottom : 0;
+        header?.classList.toggle('is-dark', darks.some((d) => { const r = d.getBoundingClientRect(); return r.top <= hb && r.bottom >= hb; }));
+      };
       window.addEventListener('scroll', setHeader, { passive: true });
       setHeader();
     } else if (moon) {
