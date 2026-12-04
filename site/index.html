@@ -17,7 +17,7 @@
 <link rel="canonical" href="https://sumitgiri.com.np/">
 <link rel="preload" href="assets/fonts/zodiak-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="assets/personal/hero-painted.webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/ux/homescreen-hero.webp" imagesrcset="assets/ux/homescreen-hero-720.webp 720w, assets/ux/homescreen-hero.webp 1440w" imagesizes="(max-width: 900px) 92vw, 46vw" fetchpriority="high">
 <link rel="modulepreload" href="scripts/works-data.js">
 <script src="scripts/motion-init.js"></script>
 <script type="application/ld+json">
@@ -45,7 +45,7 @@
 <header class="site-header" aria-label="Site header">
   <div class="container site-header__inner">
     <a class="brand-mark-link" href="/" aria-label="Sumit Raj Giri home">
-      <img class="brand-mark-img" src="assets/personal/mark-brush.png" alt="Design Things mark" width="640" height="471">
+      <img class="brand-mark-img" src="assets/personal/mark-brush-192.webp" alt="Design Things mark" width="640" height="471">
     </a>
 
     <nav class="header-nav" aria-label="Primary navigation">
@@ -68,26 +68,62 @@
   <section class="hero container" aria-label="Introduction">
     <div class="hero-split">
       <div class="hero-copy">
-        <p class="hero-eyebrow hero-stagger">Sumit Raj Giri · Bristol, UK</p>
+        <p class="hero-eyebrow hero-stagger">Sumit Raj Giri · UX designer &amp; researcher · Bristol</p>
         <h1 class="hero-headline hero-stagger" id="manifesto-headline">
-          Accessible interfaces for older adults, blind walkers, and shared family tablets
+          I design and test interfaces for older adults, blind walkers and shared family tablets
         </h1>
         <p class="hero-subhead hero-stagger">
-          I test prototypes in real streets and living rooms, backed by four years of commercial print and packaging design.
+          Four years of print and packaging design in Nepal, now an MSc UX student at Birmingham City University. I code my own prototypes and test them in real streets and living rooms.
         </p>
-        <p class="hero-availability hero-stagger">Open to a 20-week UX placement from Jan 2027 · Bristol / remote</p>
+        <p class="hero-availability hero-stagger">Looking for a 20-week UK UX placement from January 2027 · no visa sponsorship needed</p>
         <div class="hero-cta-row hero-stagger">
           <a class="btn btn--primary" href="#projects">View work</a>
           <a class="btn btn--ghost" href="assets/cv/Sumit-Raj-Giri-CV.pdf" target="_blank" rel="noopener noreferrer">Download CV (PDF)</a>
         </div>
       </div>
 
-      <div class="hero-visual">
-        <div class="hero-illustration">
-          <img src="assets/personal/hero-painted.webp" alt="Hand-painted gouache desk corner with sketchbook, tea mug, and tablet showing simple picture tiles" width="960" height="717" fetchpriority="high" decoding="async">
+      <figure class="hero-visual hero-proof">
+        <div class="hero-proof__sheet">
+          <span class="crop crop--tl" aria-hidden="true"></span><span class="crop crop--tr" aria-hidden="true"></span>
+          <span class="crop crop--bl" aria-hidden="true"></span><span class="crop crop--br" aria-hidden="true"></span>
+          <div class="hero-proof__stage">
+            <img src="assets/ux/homescreen-hero.webp" srcset="assets/ux/homescreen-hero-720.webp 720w, assets/ux/homescreen-hero.webp 1440w" sizes="(max-width: 900px) 92vw, 46vw" alt="Three Homescreen+ tablet screens for Aisha: a fixed home grid, a who-to-call screen with family photos, and a photos screen, each with a large HOME button at the bottom" width="1440" height="900" fetchpriority="high" decoding="async">
+            <svg class="proof-mark" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+              <path class="proof-mark__ink" pathLength="1" d="M88 772 C 96 718, 300 712, 470 722 C 545 728, 548 790, 480 806 C 330 830, 120 822, 92 796 C 80 784, 90 760, 140 744"/>
+            </svg>
+          </div>
         </div>
+        <figcaption class="hero-proof__note"><span class="hand-note">3 of 5 testers missed HOME at the top, so I moved it to the bottom.</span> Homescreen+, 2nd place in the BCU Dementia Design Challenge.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 1b. STORY -->
+  <section class="section-band container story-proof" id="story" aria-labelledby="story-proof-h">
+    <div class="section-head">
+      <div>
+        <p class="section-kicker">How I work</p>
+        <h2 class="section-title" id="story-proof-h">Proofs before pixels</h2>
       </div>
     </div>
+    <ol class="story-proof__steps">
+      <li class="story-proof__step">
+        <span class="story-proof__num" aria-hidden="true">01</span>
+        <h3 class="story-proof__title">What I do</h3>
+        <p>I design for people products often leave out: older adults living with dementia, blind and partially sighted walkers, and wheelchair users. I build the prototypes in HTML, CSS and JavaScript myself, so testers use real focus, contrast and timing instead of a static mockup.</p>
+      </li>
+      <li class="story-proof__step">
+        <span class="story-proof__num" aria-hidden="true">02</span>
+        <h3 class="story-proof__title">Why I'm different</h3>
+        <p>Before UX I spent four years on posters, packaging and brand systems for clients like Tattva Farms, HAMS Hospital and Soaltee. In print, a mistake is expensive once the run is printed, so every job goes through proofs first. I treat interfaces the same way: put a working proof in front of people, mark up what breaks, then revise.</p>
+      </li>
+      <li class="story-proof__step">
+        <span class="story-proof__num" aria-hidden="true">03</span>
+        <h3 class="story-proof__title">How the ideas start</h3>
+        <p>From what people actually do. Homescreen+ started when our co-designers stopped trusting launchers that rearranged themselves after updates. My dissertation started when audio-only directions came last across 18 walks in Navigating the City.</p>
+      </li>
+    </ol>
+    <p class="story-proof__origin">I'm from Bhaktapur, Nepal. I learned design from YouTube tutorials and my BSc (Hons) Multimedia Technologies, then from clients. <a href="#human-story">More about me</a></p>
   </section>
 
   <!-- 2. PROJECTS -->
@@ -115,7 +151,7 @@
             <span class="tag-chip">2nd place, BCU</span>
           </div>
           <h3 class="project-card__title">Homescreen+</h3>
-          <p class="project-card__outcome">Locked family photo and video-call tiles to fixed coordinates after co-designers stopped trusting updating launchers.</p>
+          <p class="project-card__outcome">A tablet home screen that never rearranges itself. 3 of 5 testers missed HOME at the top, so it moved to the bottom.</p>
           <div class="project-card__foot">
             <span class="project-num">Co-design · Playable demo</span>
             <span class="project-card__cta">Read study &rarr;</span>
@@ -151,7 +187,7 @@
             <span class="tag-chip">18 walks · NASA-TLX</span>
           </div>
           <h3 class="project-card__title">Navigating the City</h3>
-          <p class="project-card__outcome">Measured workload across 18 live Birmingham walks comparing 2D map, AR arrows, and spoken cues.</p>
+          <p class="project-card__outcome">I compared map, AR and audio-only directions on 18 Birmingham walks. Audio-only came last, and that became my dissertation.</p>
           <div class="project-card__foot">
             <span class="project-num">Moderated field walks</span>
             <span class="project-card__cta">Read study &rarr;</span>
@@ -203,7 +239,7 @@
       <div>
         <p class="section-kicker">Interactive UX demo</p>
         <h2 class="section-title" id="games-h">Play the research</h2>
-        <p class="margin-note">Why reshuffling a tablet layout by two pixels breaks trust for someone living with dementia.</p>
+        <p class="section-desc games-why">Reading that a moving layout confuses people is one thing. Feeling it for 45 seconds is another, so I turned the Homescreen+ findings into a short game.</p>
       </div>
     </div>
 
@@ -228,24 +264,8 @@
         </div>
       </article>
 
-      <article class="game-placeholder-card" aria-labelledby="ph-which-way">
-        <span class="project-num">02 / In production</span>
-        <div>
-          <h3 class="project-card__title" id="ph-which-way" style="font-size:24px;">Which way?</h3>
-          <p class="project-card__outcome" style="margin-top:8px;">Walk simulation built from telemetry across 18 Birmingham street trials comparing maps and audio directions.</p>
-        </div>
-        <span class="project-num">Coming soon</span>
-      </article>
-
-      <article class="game-placeholder-card" aria-labelledby="ph-catch-126">
-        <span class="project-num">03 / In production</span>
-        <div>
-          <h3 class="project-card__title" id="ph-catch-126" style="font-size:24px;">Catch the 126</h3>
-          <p class="project-card__outcome" style="margin-top:8px;">Accessible bus boarding scenario built around WCAG 2.2 AAA bay confirmation cues.</p>
-        </div>
-        <span class="project-num">Coming soon</span>
-      </article>
     </div>
+    <p class="games-next">Next up: <em>Which way?</em> from Navigating the City and <em>Catch the 126</em> from AccoBus.</p>
   </section>
 
   <!-- 4. ABOUT -->
@@ -289,7 +309,7 @@
       <div>
         <p class="section-kicker">Contact</p>
         <h2 class="section-title" id="contact-h">Get in touch</h2>
-        <a class="contact-email-link" href="mailto:sumit.giri9861@gmail.com">sumit.giri9861@gmail.com</a>
+        <a class="contact-email-link" href="mailto:sumitgiri9861@gmail.com">sumitgiri9861@gmail.com</a>
         <p class="section-desc" style="margin-bottom:22px;">
           Available from late January 2027 for a 20-week UK UX placement with no visa sponsorship required. Send a note if your team ships accessible, research-led products.
         </p>
@@ -369,13 +389,13 @@
     </nav>
 
     <div class="fullscreen-menu__preview">
-      <img id="fs-menu-preview-img" src="assets/personal/hero-painted.webp" alt="Preview of selected portfolio section" width="960" height="717">
+      <img id="fs-menu-preview-img" loading="lazy" decoding="async" src="assets/personal/hero-painted.webp" alt="Preview of selected portfolio section" width="960" height="717">
       <span id="fs-menu-preview-cap" style="font-size:15px;color:var(--mustard);">Home · Paper &amp; Paint portfolio</span>
     </div>
   </div>
 
   <div class="footer-bottom-bar" style="padding-top:0;">
-    <span>sumit.giri9861@gmail.com</span>
+    <span>sumitgiri9861@gmail.com</span>
     <span>Bristol, UK</span>
   </div>
 </aside>
@@ -385,8 +405,8 @@
   <div class="container">
     <div class="footer-top-grid">
       <div>
-        <img class="brand-mark-img" src="assets/personal/mark-brush-dark.png" alt="Design Things mark" width="640" height="471" style="margin-bottom:16px;">
-        <p style="margin:0 0 14px;font-size:18px;color:var(--navy-ink);">Say hello directly at <a href="mailto:sumit.giri9861@gmail.com" style="color:var(--mustard);text-decoration:underline;">sumit.giri9861@gmail.com</a></p>
+        <img class="brand-mark-img" src="assets/personal/mark-brush-dark-192.webp" alt="Design Things mark" width="640" height="471" style="margin-bottom:16px;">
+        <p style="margin:0 0 14px;font-size:18px;color:var(--navy-ink);">Say hello directly at <a href="mailto:sumitgiri9861@gmail.com" style="color:var(--mustard);text-decoration:underline;">sumitgiri9861@gmail.com</a></p>
         <div class="footer-socials">
           <a href="https://www.linkedin.com/in/sumitrajgiri" target="_blank" rel="noopener noreferrer">LinkedIn</a>
           <a href="https://www.behance.net/SumitGiri_" target="_blank" rel="noopener noreferrer">Behance</a>
@@ -430,7 +450,7 @@
     </div>
   </div>
   <div class="viewer-stage" id="mv-stage">
-    <img id="mv-img" src="assets/personal/mark-brush-dark.png" alt="Full-size preview">
+    <img id="mv-img" loading="lazy" decoding="async" src="assets/personal/mark-brush-dark.png" alt="Full-size preview">
   </div>
   <div class="viewer-foot">
     <span id="mv-note"></span>

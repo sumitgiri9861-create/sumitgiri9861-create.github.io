@@ -1095,10 +1095,10 @@ function initContactForm() {
         form.reset();
         if (statusEl) statusEl.textContent = `Sent — thank you, ${name}. Sumit will reply to ${email || 'your email'}.`;
       } else if (statusEl) {
-        statusEl.textContent = `Couldn't send. Email me directly at sumit.giri9861@gmail.com.`;
+        statusEl.textContent = `Couldn't send. Email me directly at sumitgiri9861@gmail.com.`;
       }
     } catch {
-      if (statusEl) statusEl.textContent = `Couldn't send. Email me directly at sumit.giri9861@gmail.com.`;
+      if (statusEl) statusEl.textContent = `Couldn't send. Email me directly at sumitgiri9861@gmail.com.`;
     } finally {
       if (submitBtn) submitBtn.disabled = false;
     }
@@ -1251,7 +1251,7 @@ function initDarkChoreography() {
         { y: 0, duration: 0.5, stagger: 0.05, ease: 'power3.out', clearProps: 'transform' }
       );
     }
-    const heroArt = document.querySelector('.hero-illustration');
+    const heroArt = document.querySelector('.hero-proof__sheet');
     if (heroArt) {
       window.gsap.fromTo(
         heroArt,
@@ -1398,7 +1398,7 @@ function initCommandPalette() {
         if (next === 'reduce') document.documentElement.classList.remove('has-view-cursor');
       },
     },
-    { group: 'Quick Actions', label: 'Copy email (sumit.giri9861@gmail.com)', tag: 'Contact', run: () => navigator.clipboard?.writeText('sumit.giri9861@gmail.com') },
+    { group: 'Quick Actions', label: 'Copy email (sumitgiri9861@gmail.com)', tag: 'Contact', run: () => navigator.clipboard?.writeText('sumitgiri9861@gmail.com') },
     { group: 'Quick Actions', label: 'Open CV (PDF)', tag: 'Resume', run: () => window.open(assetUrl('assets/cv/Sumit-Raj-Giri-CV.pdf'), '_blank', 'noopener,noreferrer') },
   ];
 
