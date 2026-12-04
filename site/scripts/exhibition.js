@@ -1199,9 +1199,9 @@ function initDarkChoreography() {
   let lenis = null;
   if (window.Lenis) {
     lenis = new window.Lenis({
-      lerp: 0.085,
+      lerp: 0.14,
       smoothWheel: true,
-      wheelMultiplier: 0.9,
+      wheelMultiplier: 1,
     });
     if (window.ScrollTrigger) {
       lenis.on('scroll', window.ScrollTrigger.update);
@@ -1266,7 +1266,7 @@ function initDarkChoreography() {
       window.gsap.set(reveal, { xPercent: -50, yPercent: -50, x: 0, y: 0, transformOrigin: '50% 50%' });
       const nameEl = moon.querySelector('.moon__name');
       window.gsap.timeline({
-        scrollTrigger: { trigger: moon, start: 'top top', end: 'bottom bottom', scrub: 1.1, invalidateOnRefresh: true },
+        scrollTrigger: { trigger: moon, start: 'top top', end: 'bottom bottom', scrub: 0.45, invalidateOnRefresh: true },
         defaults: { ease: 'none' },
       })
         .to(fade, { autoAlpha: 0, y: -12, duration: 0.15, ease: 'power1.out' }, 0)
@@ -1274,8 +1274,8 @@ function initDarkChoreography() {
         .to(disc, { scale: () => coverScale(), ease: 'power2.inOut', duration: 0.62 }, 0.06)
         .to(nameEl, { autoAlpha: 0, scale: 1.12, transformOrigin: '0% 100%', duration: 0.22, ease: 'power1.in' }, 0.16)
         .fromTo(reveal,
-          { autoAlpha: 0, scale: 0.82, filter: 'blur(10px)' },
-          { autoAlpha: 1, scale: 1, filter: 'blur(0px)', duration: 0.3, ease: 'power2.out' }, 0.52)
+          { autoAlpha: 0, scale: 0.82 },
+          { autoAlpha: 1, scale: 1, duration: 0.3, ease: 'power3.out' }, 0.52)
         .to({}, { duration: 0.18 });
       const header = document.querySelector('.site-header');
       const darks = [document.querySelector('.deck'), document.querySelector('.site-footer')].filter(Boolean);

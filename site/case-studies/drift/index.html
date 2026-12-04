@@ -110,7 +110,7 @@
   <section class="cs-prose-section">
     <h2>What I did</h2>
     <p>
-      In a team of three, we surveyed 20 young adults and interviewed four regular late-night scrollers. I led the research synthesis, sketched the four-step escalation flow, and designed the dark-mode onboarding, Controls, and Dynamic Island screens in Figma.
+      In a team of three, we surveyed 20 young adults and interviewed four regular late-night scrollers. Before drawing a single screen, we checked nine hypotheses against what they told us, and used the Habit Loop (cue, routine, reward) rather than COM-B to frame why people keep scrolling. I led the research synthesis, sketched the four-step escalation flow, and designed the dark-mode onboarding, Controls, and Dynamic Island screens in Figma.
     </p>
   </section>
 
@@ -131,9 +131,9 @@
     </p>
     <ul>
       <li><strong>Notice:</strong> a brief Dynamic Island banner mentions your active minutes, then shrinks away without stopping the video.</li>
-      <li><strong>Pause:</strong> offers a quick breathing reset so you can either put the phone down or keep watching deliberately.</li>
-      <li><strong>Wrap-up:</strong> gives a short three-minute finish timer so ending feels tidy rather than abrupt.</li>
-      <li><strong>Bedtime hold:</strong> late at night, dismiss isn't a quick tap. You hold down a button for a moment if you want to stay on.</li>
+      <li><strong>Pause:</strong> a 10-second reset, so you either put the phone down or carry on because you chose to.</li>
+      <li><strong>Wrap-up:</strong> a three-minute finish, and the feed stops scrolling while it runs, so ending feels tidy rather than abrupt.</li>
+      <li><strong>Bedtime hold:</strong> late at night you can&rsquo;t tap it away. You either close the app or press and hold to keep going.</li>
     </ul>
 
     <div id="drift-step-tabs" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;margin-bottom:18px;" aria-label="Drift screens"></div>
@@ -158,13 +158,17 @@
   <section class="cs-prose-section">
     <h2>Testing and what changed</h2>
     <p>
-      In round one of testing, a participant noticed our fourth step simply extended the timer from three minutes to five minutes and called it repetitive. Scaling by minutes alone felt meaningless.
+      We ran four short think-aloud sessions with two people, watching what they did as well as what they said. In round one, our fourth step simply stretched the timer from three minutes to five. One tester put it plainly: &ldquo;The only difference is it&rsquo;s 5 minutes vs 3, it feels a bit repetitive.&rdquo;
     </p>
     <ul>
       <li><strong>Timers became physical effort:</strong> instead of adding more minutes, the final bedtime check now asks you to press and hold to continue.</li>
       <li><strong>Five tabs became two views:</strong> we simplified navigation down to Overview and Controls so settings felt light and native.</li>
-      <li><strong>Jargon became everyday English:</strong> we cut internal project labels like "peak window" after testers stumbled over what they meant.</li>
+      <li><strong>Jargon became everyday English:</strong> one tester read &ldquo;Peak window&rdquo; as the longest time in one go, and &ldquo;containment&rdquo; meant nothing to the other. Labels like &ldquo;Intervention system&rdquo; became plain groups that look like Apple&rsquo;s own Settings.</li>
     </ul>
+    <figure class="cs-figure cs-figure--sketch">
+      <img src="../../assets/ux/drift-lofi-sketches.webp" alt="Paper sketch of the Controls and Summary screens, with labels like Intervention System and Level 3 Extension Limit" width="392" height="657" loading="lazy" decoding="async">
+      <figcaption>Our lo-fi Controls screen, still full of the internal labels testers later tripped over.</figcaption>
+    </figure>
   </section>
 
   <section class="cs-prose-section">

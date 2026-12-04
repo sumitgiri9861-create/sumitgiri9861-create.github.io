@@ -12,7 +12,7 @@
   const wrap = document.createElement('div');
   wrap.className = 'dot-cursor';
   wrap.setAttribute('aria-hidden', 'true');
-  const TRAIL = reduced() ? 0 : 8;
+  const TRAIL = reduced() ? 0 : 5;
   const trail = [];
   for (let i = 0; i < TRAIL; i++) {
     const t = document.createElement('span');
@@ -54,18 +54,18 @@
 
   const frame = (t) => {
     raf = 0;
-    dx += (mx - dx) * 0.35;
-    dy += (my - dy) * 0.35;
+    dx += (mx - dx) * 0.55;
+    dy += (my - dy) * 0.55;
     dot.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
     let px = dx, py = dy, moving = Math.abs(mx - dx) + Math.abs(my - dy) > 0.3;
     trail.forEach((p) => {
-      p.x += (px - p.x) * 0.42;
-      p.y += (py - p.y) * 0.42;
+      p.x += (px - p.x) * 0.5;
+      p.y += (py - p.y) * 0.5;
       p.el.style.transform = `translate3d(${p.x}px, ${p.y}px, 0)`;
       if (Math.abs(px - p.x) + Math.abs(py - p.y) > 0.3) moving = true;
       px = p.x; py = p.y;
     });
-    if (t - last > 90) { last = t; sample(); }
+    if (t - last > 140) { last = t; sample(); }
     if (moving) raf = requestAnimationFrame(frame);
   };
   const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };

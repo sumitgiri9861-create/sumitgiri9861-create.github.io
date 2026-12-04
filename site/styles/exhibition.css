@@ -2134,3 +2134,14 @@ body .site-header .header-nav a:hover, body .site-header .header-nav a:focus-vis
 .lens-captions li { border-radius: 0; background: #F3F4F8; border-left: 3px solid rgba(10, 13, 36, 0.2); }
 .lens-captions li[data-priority="high"] { background: #FFE9E4; border-left-color: #B42318; color: #7A1A10; }
 .lens-screen[data-view="vision"][data-fixed="true"] .lens-tiles li { border-radius: 0; }
+
+/* Case studies: single paper sketch from the presentation */
+.cs-figure--sketch { max-width: 420px; margin: 24px 0 0; }
+.cs-figure--sketch img { width: 100%; height: auto; display: block; }
+
+/* Motion: snappier, cheaper to paint. No blur filters on big scrolling text; springy presses. */
+.focus.is-live .focus__list li { filter: none; opacity: 0.32; transition: opacity 260ms var(--ease), color 260ms var(--ease); }
+.focus.is-live .focus__list li.is-on { opacity: 1; }
+.btn, .pill-btn, .lens-mode, .deck__actions .btn { transition: background-color 180ms var(--ease), color 180ms var(--ease), border-color 180ms var(--ease), transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+html:not([data-motion="reduce"]) .btn:active, html:not([data-motion="reduce"]) .pill-btn:active, html:not([data-motion="reduce"]) .lens-mode:active { transform: scale(0.96); transition-duration: 90ms; }
+@media (prefers-reduced-motion: reduce) { .btn, .pill-btn, .lens-mode { transition: none; } }
