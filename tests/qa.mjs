@@ -2,7 +2,7 @@ import { chromium } from 'playwright';
 import AxeBuilder from '@axe-core/playwright';
 const base = process.env.BASE || 'http://127.0.0.1:5321';
 const pages = ['/', '/case-studies/', '/work/', '/photos/', '/thanks/', '/404.html',
-  '/case-studies/homescreen/', '/case-studies/navigating-the-city/', '/case-studies/drift/', '/case-studies/accobus/', '/case-studies/dissertation/'];
+  '/case-studies/homescreen/', '/case-studies/navigating-the-city/', '/case-studies/drift/', '/case-studies/accobus/', '/case-studies/dissertation/', '/case-studies/vessel/'];
 const browser = await chromium.launch();
 let fail = 0;
 for (const [label, vp] of [['mobile', { width: 390, height: 844 }], ['desktop', { width: 1440, height: 900 }]]) {

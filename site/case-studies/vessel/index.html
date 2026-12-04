@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en-GB" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VESSEL: calm VR sandbox on Meta Quest 2 — Sumit Raj Giri</title>
+<meta name="description" content="MSc AR/VR case study at Birmingham City University: a low-pressure Unity VR sandbox inspired by Sandplay Therapy, tested on Meta Quest 2 (SUS 80.2, n = 4).">
+<meta property="og:type" content="article">
+<meta property="og:title" content="VESSEL: calm VR sandbox on Meta Quest 2 — Sumit Raj Giri">
+<meta property="og:image" content="https://sumitgiri.com.np/share.jpg">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/personal/mark-dsgn.png">
+<meta name="theme-color" content="#F4EEE3">
+<link rel="canonical" href="https://sumitgiri.com.np/case-studies/vessel/">
+<link rel="modulepreload" href="../../scripts/works-data.js">
+<script src="../../scripts/motion-init.js"></script>
+<link rel="preload" href="../../assets/fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../styles/exhibition.css">
+<link rel="preload" href="../../assets/fonts/zodiak-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script defer src="../../scripts/vendor/gsap.min.js"></script>
+<script defer src="../../scripts/vendor/ScrollTrigger.min.js"></script>
+<script defer src="../../scripts/vendor/lenis.min.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to case study</a>
+
+<header class="site-header" aria-label="Site header">
+  <div class="container site-header__inner">
+    <a class="brand-mark-link" href="../../" aria-label="Sumit Raj Giri home">
+      <img class="brand-mark-img" src="../../assets/personal/mark-brush-192.webp" alt="Design Things hand-drawn mark" width="640" height="471">
+    </a>
+    <nav class="header-nav" aria-label="Primary navigation">
+      <a href="../../#projects">Projects</a>
+      <a href="../../case-studies/" aria-current="page">Case studies</a>
+      <a href="../../work/">Visual work</a>
+      <a href="../../#about">About</a>
+      <a href="../../#contact">Contact</a>
+    </nav>
+    <div class="header-controls">
+      <button class="pill-btn menu-open-btn" type="button" data-menu-open aria-expanded="false" aria-controls="fullscreen-menu">Menu</button>
+    </div>
+  </div>
+</header>
+
+<aside class="fullscreen-menu" id="fullscreen-menu" hidden aria-label="Site navigation overlay" role="dialog" aria-modal="true">
+  <div class="fullscreen-menu__top">
+    <span style="font-size:15px;color:var(--navy-muted);">Menu · sumitgiri.com.np</span>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <button class="pill-btn pill-btn--sun" type="button" data-menu-close>Close (Esc)</button>
+    </div>
+  </div>
+  <div class="fullscreen-menu__grid">
+    <nav class="fullscreen-menu__links" aria-label="Full screen menu">
+      <a class="fs-menu-link" href="../../" data-menu-img="../../assets/personal/sumit-moon-640.webp" data-menu-caption="Home · Sumit Raj Giri"><span>Home</span></a>
+      <a class="fs-menu-link" href="../../case-studies/" data-menu-img="../../assets/ux/homescreen-hero.webp" data-menu-caption="MSc UX Case Studies"><span class="fs-menu-dot" aria-hidden="true"></span><span>Case studies</span></a>
+      <a class="fs-menu-link" href="../../work/" data-menu-img="../../assets/work/s/tattva-jaggery-packaging-560.webp" data-menu-caption="Visual Work Archive"><span>Visual work</span></a>
+      <a class="fs-menu-link" href="../../#about" data-menu-img="../../assets/personal/phone-harbour-dusk.webp" data-menu-caption="About Sumit &amp; Photography"><span>About</span></a>
+      <a class="fs-menu-link" href="../../#contact" data-menu-img="../../assets/ux/drift-hero.webp" data-menu-caption="Available Jan 2027 · Placement"><span>Contact</span></a>
+    </nav>
+    <div class="fullscreen-menu__preview">
+      <img id="fs-menu-preview-img" loading="lazy" decoding="async" src="../../assets/ux/homescreen-hero.webp" alt="Preview of selected portfolio section" width="1440" height="900">
+      <span class="mono" id="fs-menu-preview-cap" style="color:var(--navy-muted);">MSc UX Case Studies</span>
+    </div>
+  </div>
+  <div class="footer-bottom-bar" style="padding-block:0;">
+    <span>sumitgiri9861@gmail.com</span>
+    <span>Bristol, UK</span>
+  </div>
+</aside>
+
+<main id="main-content" class="container cs-page-wrap">
+  <a class="cs-breadcrumb" href="../../case-studies/">&larr; All case studies</a>
+
+  <section class="cs-page-hero" data-tint="teal">
+    <p class="availability-pill" style="margin:0 0 14px;">VR sandbox · Meta Quest 2</p>
+    <h1>VESSEL: a calm VR sandbox where you build <span class="hand-accent">at your own pace</span></h1>
+    <p class="cs-page-lead">
+      A Meta Quest VR world inspired by Sandplay Therapy, built in Unity with no scores, timers or failure states so people can unwind through gentle creation.
+    </p>
+
+    <div class="cs-tldr-strip">
+      <div class="cs-tldr-cell"><span>My role</span><strong>VR world design &amp; Unity prototype</strong></div>
+      <div class="cs-tldr-cell"><span>Team</span><strong>Team of 2 (with M. Sahas Manikanta)</strong></div>
+      <div class="cs-tldr-cell"><span>Module</span><strong>CMP7220 AR/VR, BCU</strong></div>
+      <div class="cs-tldr-cell"><span>Tools</span><strong>Unity, Meta Quest 2, Figma</strong></div>
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;">
+      <div class="topic-pills">
+        <span class="topic-pill">VR / Spatial UX</span>
+        <span class="topic-pill topic-pill--cool">Unity Prototype</span>
+      </div>
+    </div>
+
+    <div class="cs-hero-frame vt-vessel" data-tint="teal">
+      <img src="../../assets/ux/vessel-hero.webp" alt="Low-poly mountain and pine tree terrain inside the VESSEL Unity VR world" width="1226" height="558">
+    </div>
+    <p class="margin-note">A small pilot with 4 participants on Meta Quest 2 scored 80.2 on SUS.</p>
+  </section>
+
+  <section class="cs-prose-section">
+    <h2>The problem</h2>
+    <p>
+      Mindfulness can support wellbeing, yet sitting still and holding sustained focus is hard for beginners. Purely passive relaxation often lets the mind wander, while goal-heavy apps turn unwinding into another task to complete.
+    </p>
+  </section>
+
+  <section class="cs-prose-section">
+    <h2>What I did</h2>
+    <p>
+      Working with M. Sahas Manikanta on our Birmingham City University AR/VR module, we surveyed 20 people and interviewed 4 to understand why people disengage when trying to relax.
+    </p>
+    <p>
+      I led the design and Unity build of the VESSEL VR world and its core interactions (movement, in-world object library, spawning and placement) on Meta Quest 2.
+    </p>
+  </section>
+
+  <section class="cs-prose-section">
+    <h2>What I found</h2>
+    <p>
+      Most survey respondents experienced attention drift when trying to relax, 85% preferred an interactive way to unwind over passive viewing, and only 1 of 20 found existing tools very helpful. All 4 interviewees wanted low-pressure engagement with freedom to choose, free from scores or right and wrong outcomes.
+    </p>
+  </section>
+
+  <section class="cs-prose-section">
+    <h2>Design decisions</h2>
+    <ul>
+      <li><strong>Calm low-poly world:</strong> terrain, mountains, trees, stones, houses, ponds, sun and snow with open space and no scores, timers or failure states.</li>
+      <li><strong>Direct entry, no long tutorial:</strong> users step straight into the world and explore at their own pace with simple walk, jump and look controls.</li>
+      <li><strong>In-world object library:</strong> a floating menu with large Trees, Stones and Houses buttons and ray-based selection from the Meta Quest controller.</li>
+      <li><strong>Simpler visible placement:</strong> we replaced complex drag-and-drop with an easier select, spawn and visible placement flow inside the world.</li>
+    </ul>
+
+    <div class="cs-evidence-grid">
+      <figure class="cs-figure">
+        <img src="../../assets/ux/vessel-library.webp" alt="Floating in-world object library showing Trees, Stones, and House buttons above the snowy terrain" width="1226" height="558" loading="lazy" decoding="async">
+        <figcaption>The floating object library keeps spawning inside the 3D world instead of pulling users into nested menus.</figcaption>
+      </figure>
+      <figure class="cs-figure">
+        <img src="../../assets/ux/vessel-interaction.webp" alt="Four-step VR controller interaction sequence: Open Library, Select, Place, and Rearrange" width="1226" height="577" loading="lazy" decoding="async">
+        <figcaption>The four-step controller flow: open the library, select an object, place it in the world, and rearrange it freely.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="cs-prose-section">
+    <h2>Testing and what changed</h2>
+    <p>
+      We ran individual ~25-minute guerrilla usability sessions with 4 participants on Meta Quest 2, combining orientation, structured tasks, free exploration, SUS and a short feedback interview.
+    </p>
+    <p>
+      Participants liked entering straight into the environment without a compulsory tutorial and valued having no fixed objective. One participant hesitated because it wasn't clear whether an object had been selected or placed, so we added visible selection highlighting, short audio cues for selecting and placing objects, and gentle ambient music that can be paused in-world.
+    </p>
+
+    <figure class="cs-figure">
+      <img src="../../assets/ux/vessel-feedback.webp" alt="Snowy VESSEL VR scene with a selected pine tree highlighted in blue and controller ray" width="1226" height="558" loading="lazy" decoding="async">
+      <figcaption>After testing, selected trees highlight visibly and play a soft audio confirmation when picked or placed.</figcaption>
+    </figure>
+  </section>
+
+  <section class="cs-prose-section">
+    <h2>Outcome and next steps</h2>
+    <p>
+      The prototype scored 80.2 on the System Usability Scale (n = 4), with participants finding the core controls easy to learn and progressing quickly to independent exploration.
+    </p>
+    <p>
+      <strong>Limits &amp; next steps:</strong> This was a small four-person pilot focused on usability and interaction clarity rather than clinical or therapeutic outcomes, and precise object placement sometimes took more than one attempt. Next, I'd test with a larger and more varied group, refine placement precision, and gradually expand the object library while keeping the world uncluttered.
+    </p>
+
+    <details class="research-details">
+      <summary>Research details</summary>
+      <div class="research-details__body">
+        <p><strong>Primary research:</strong> Survey (n = 20) and semi-structured interviews (n = 4); 85% preferred interactive unwinding, 50% cited distraction, boredom or repetition, and 1 of 20 found existing tools very helpful.</p>
+        <p><strong>Pilot evaluation:</strong> Guerrilla usability testing on Meta Quest 2 (n = 4, ~25 min each), SUS mean 80.2.</p>
+        <p><strong>Key references:</strong> <em>Inner Garden</em> (Roo et al., 2017); <em>Embodied VR Mindfulness</em> (Yin et al., 2026); <em>Sandplay therapy</em> (Roesler, 2019).</p>
+      </div>
+    </details>
+  </section>
+
+  <nav class="cs-next-grid" aria-label="Case study navigation">
+    <a class="cs-next-card" href="../accobus/">
+      <span>Previous case study</span>
+      <strong>&larr; AccoBus</strong>
+    </a>
+    <a class="cs-next-card" href="../../work/">
+      <span>Also explore</span>
+      <strong>Posters &amp; brand work &rarr;</strong>
+    </a>
+  </nav>
+</main>
+
+
+<footer class="site-footer"><div class="container">
+  <div class="footer-top-grid">
+    <div>
+      <img class="brand-mark-img" src="../../assets/personal/mark-brush-dark-192.webp" alt="Design Things mark" width="640" height="471" style="margin-bottom:14px;">
+      <p style="margin:0 0 14px;font-size:18px;color:var(--navy-ink);">I'm even better in conversation. Say hi at <a href="mailto:sumitgiri9861@gmail.com" style="color:var(--navy-muted);text-decoration:underline;">sumitgiri9861@gmail.com</a>.</p>
+      <div class="footer-socials">
+        <a href="https://www.linkedin.com/in/sumitrajgiri" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://www.behance.net/SumitGiri_" target="_blank" rel="noopener noreferrer">Behance</a>
+        <a href="https://instagram.com/thingsidesign.np" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="../../assets/cv/Sumit-Raj-Giri-CV.pdf" target="_blank" rel="noopener noreferrer">Download CV (PDF)</a>
+      </div>
+    </div>
+    <div class="footer-nav-cols" aria-label="Numbered site index">
+        <a class="footer-num-link" href="../../"><span>01 Home</span><span>&rarr;</span></a>
+        <a class="footer-num-link" href="../../case-studies/"><span>02 Case studies</span><span>&rarr;</span></a>
+        <a class="footer-num-link" href="../../work/"><span>03 Visual work</span><span>&rarr;</span></a>
+        <a class="footer-num-link" href="../../photos/"><span>04 Phone photos</span><span>&rarr;</span></a>
+        <a class="footer-num-link" href="../../case-studies/homescreen/"><span>05 Homescreen+</span><span>&rarr;</span></a>
+        <a class="footer-num-link" href="../../case-studies/drift/"><span>06 Drift</span><span>&rarr;</span></a>
+        <a class="footer-num-link" href="../../case-studies/dissertation/"><span>07 Spoken street alerts</span><span>&rarr;</span></a>
+        <a class="footer-num-link" href="../../case-studies/accobus/"><span>08 AccoBus</span><span>&rarr;</span></a>
+        <a class="footer-num-link" href="../../case-studies/navigating-the-city/"><span>09 Navigating the City</span><span>&rarr;</span></a>
+        <a class="footer-num-link" href="../../case-studies/vessel/"><span>10 VESSEL (VR)</span><span>&rarr;</span></a>
+      </div>
+  </div>
+  <div class="footer-bottom-bar">
+    <span>&copy; 2026 Sumit Raj Giri · Built in Bristol</span>
+    <button class="pill-btn pill-btn--ghost" type="button" id="back-to-top-btn">Back to top</button>
+  </div>
+</div></footer>
+
+<script defer src="../../scripts/cursor.js"></script>
+<script type="module" src="../../scripts/exhibition.js"></script>
+</body>
+</html>

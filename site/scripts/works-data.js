@@ -1500,6 +1500,24 @@ export const STORIES = [
     title: 'Drift: helping young adults stop late-night scrolling without blocking them',
     tagline: 'Most screen-time blockers get deleted. We added gentle stopping cues to the iPhone Dynamic Island instead.',
   },
+  {
+    id: 'vessel-story',
+    slug: 'vessel',
+    vtName: 'vt-vessel',
+    fit: 'cover',
+    tier: 'secondary',
+    tint: 'teal',
+    kicker: 'VR sandbox · Meta Quest 2',
+    discipline: 'Team of 2 · Unity & SUS 80.2',
+    topics: ['VR / Spatial UX', 'Unity Prototype'],
+    year: '2026',
+    cover: 'assets/ux/vessel-hero.webp',
+    coverW: 1226,
+    coverH: 558,
+    deepLink: 'case-studies/vessel/',
+    title: 'VESSEL: a calm VR sandbox where you build at your own pace',
+    tagline: 'A low-pressure Unity VR world inspired by Sandplay Therapy, with no scores, timers or failure states.',
+  },
 ];
 
 export const VISUAL_HIGHLIGHTS = [
