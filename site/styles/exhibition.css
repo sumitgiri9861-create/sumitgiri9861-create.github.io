@@ -1822,3 +1822,76 @@ html[data-motion="reduce"] .cs-page-wrap .cs-next-card strong { transition: none
   mask-image: linear-gradient(to bottom, #000 70%, transparent 98%), linear-gradient(to right, transparent 0, #000 14%, #000 88%, transparent 100%);
   mask-composite: intersect;
 }
+
+/* ===== Blue moon art direction (from Sumit's silhouette photo) ===== */
+:root {
+  --paper: #F3F4F8; --paper-2: #E6E8F2; --surface-2: #DADDEB;
+  --ink: #0A0D24; --ink-2: #4A4F6A;
+  --tomato: #1630C9; --tomato-dark: #0F2290; --tomato-tint: #E4E8FB;
+  --brick-tint: rgba(22, 48, 201, 0.10);
+  --navy: #04032B; --navy-ink: #F3F4F8; --navy-muted: #B9BFE0; --dark-stage: #04032B;
+  --line: rgba(10, 13, 36, 0.14); --line-strong: rgba(10, 13, 36, 0.3);
+  --font-hand: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --night: #04032B; --ultra: #1630C9;
+}
+.hand-note, .hand-accent { font-family: var(--font-hand); text-transform: uppercase; letter-spacing: 0.06em; font-size: 13px; transform: none !important; color: var(--ink-2); }
+.cs-page-wrap .cs-page-hero h1 .hand-accent { text-transform: none; letter-spacing: -0.04em; font-family: var(--font-display); color: var(--ultra); font-size: inherit; }
+.site-header { background: rgba(243, 244, 248, 0.92); }
+
+/* Header floats over the moon on the home page */
+body:has(.moon) .site-header { position: fixed; left: 0; right: 0; background: transparent; backdrop-filter: none; border-bottom: 0; mix-blend-mode: difference; }
+body:has(.moon) .site-header a, body:has(.moon) .site-header .pill-btn { color: #fff; border-color: #fff; background: transparent; }
+body:has(.moon) .brand-mark-img { filter: brightness(0) invert(1); }
+
+.moon { position: relative; background: var(--night); color: #fff; }
+.moon__pin { position: relative; height: 100svh; min-height: 560px; overflow: hidden; background: linear-gradient(#04032B 0%, #00066F 55%, #406EE6 100%); }
+.moon__stage { position: absolute; left: 50%; bottom: 0; height: 100%; aspect-ratio: 1024 / 1536; transform: translateX(-50%); }
+.moon__img { display: block; width: 100%; height: 100%; -webkit-mask-image: linear-gradient(to right, transparent 0, #000 14%, #000 86%, transparent 100%); mask-image: linear-gradient(to right, transparent 0, #000 14%, #000 86%, transparent 100%); }
+.moon__disc { position: absolute; left: 50%; top: 36.5%; width: 80%; aspect-ratio: 1; border-radius: 50%; background: var(--paper); transform: translate(-50%, -50%) scale(1); opacity: 0; will-change: transform; }
+.moon__meta { position: absolute; top: 96px; z-index: 3; margin: 0; font-family: var(--font-hand); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.6; color: #fff; }
+.moon__meta--tl { left: var(--pad-x); }
+.moon__meta--tr { right: var(--pad-x); text-align: right; }
+.moon__name { position: absolute; left: var(--pad-x); bottom: clamp(16px, 4vh, 48px); z-index: 3; margin: 0; font-family: var(--font-display); font-weight: 700; text-transform: uppercase; font-size: clamp(64px, 14.5vw, 232px); line-height: 0.82; letter-spacing: -0.05em; color: #fff; mix-blend-mode: difference; }
+.moon__scroll { position: absolute; right: var(--pad-x); bottom: clamp(20px, 4vh, 52px); z-index: 3; margin: 0; font-family: var(--font-hand); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: #fff; }
+/* Static (no JS / reduced motion): the line sits on a paper card */
+.moon__reveal { position: absolute; z-index: 4; right: var(--pad-x); bottom: clamp(70px, 12vh, 120px); max-width: 420px; padding: 22px 24px; background: var(--paper); color: var(--ink); }
+.moon__line { margin: 0 0 18px; font-family: var(--font-display); font-size: clamp(22px, 2.2vw, 30px); line-height: 1.12; letter-spacing: -0.02em; }
+.moon__line em { font-style: normal; color: var(--ultra); }
+.moon .hero-cta-row .btn--ghost { color: var(--ink); }
+
+/* Live scroll scene (set by JS when motion is allowed) */
+.moon.is-live { height: 260svh; }
+.moon.is-live .moon__pin { position: sticky; top: 0; }
+.moon.is-live .moon__reveal { left: 50%; right: auto; top: 50%; bottom: auto; width: min(90vw, 880px); max-width: none; padding: 0; background: none; text-align: center; transform: translate(-50%, -50%); visibility: hidden; opacity: 0; }
+.moon.is-live .moon__line { font-size: clamp(34px, 5.4vw, 84px); line-height: 1.02; margin-bottom: 32px; }
+.moon.is-live .hero-cta-row { justify-content: center; }
+
+@media (max-width: 700px) {
+  .moon__meta { top: 84px; font-size: 11px; }
+  .moon__meta--tr { display: none; }
+  .moon__reveal { left: var(--pad-x); right: var(--pad-x); bottom: auto; top: 140px; max-width: none; }
+  .moon.is-live .moon__reveal { top: 50%; }
+  .moon__scroll { display: none; }
+}
+
+/* Calmer, straighter collage and figures: no scrapbook tilt */
+.pc-item[class*="pc-item--"], .cs-page-wrap .cs-hero-frame, .cs-page-wrap .cs-evidence-grid .cs-figure, .about-photo-frame--me { transform: none; }
+.pc-item a, .about-photo-frame--me, .cs-page-wrap .cs-figure, .cs-page-wrap .cs-hero-frame { box-shadow: none; padding: 0; background: none; }
+.pc-item a:hover, .pc-item a:focus-visible { transform: none; outline-offset: 4px; }
+.pc-item img { transition: filter var(--dur-hover) var(--ease); }
+.pc-item a:hover img { filter: saturate(1.15); }
+.pc-note { transform: none; }
+.contact-loud { color: var(--ultra); }
+.nv-num { color: var(--ultra); }
+.moon__name { mix-blend-mode: normal; text-shadow: 0 2px 30px rgba(4, 3, 43, 0.35); }
+.moon__meta, .moon__scroll { mix-blend-mode: difference; }
+/* Flat, editorial cards: no boxes, just a rule and the work */
+.project-card, .game-feature-card { background: none !important; border: 0 !important; border-top: 2px solid var(--ink) !important; border-radius: 0 !important; box-shadow: none !important; padding-top: 18px; }
+.project-card img, .game-feature-card__art img { border-radius: 0; }
+.project-card h3, .project-card .project-card__title { font-weight: 700; letter-spacing: -0.02em; }
+body:has(.moon) .site-header { mix-blend-mode: normal; background: var(--night); transition: background-color var(--dur-hover) var(--ease); }
+body:has(.moon) .site-header.is-light { background: rgba(243, 244, 248, 0.94); }
+body:has(.moon) .site-header.is-light a, body:has(.moon) .site-header.is-light .pill-btn { color: var(--ink); border-color: var(--line-strong); }
+body:has(.moon) .site-header.is-light .brand-mark-img { filter: none; }
+.moon__meta { top: 92px; }
+body:has(.moon) .site-header.is-light { background: rgba(243, 244, 248, 0.97); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }

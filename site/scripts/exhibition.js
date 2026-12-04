@@ -1251,13 +1251,34 @@ function initDarkChoreography() {
         { y: 0, duration: 0.5, stagger: 0.05, ease: 'power3.out', clearProps: 'transform' }
       );
     }
-    const heroArt = document.querySelector('.nh-photo img');
-    if (heroArt) {
-      window.gsap.fromTo(
-        heroArt,
-        { y: 40, rotate: -2 },
-        { y: 0, rotate: 0, duration: 0.7, delay: 0.1, ease: 'power3.out', clearProps: 'transform' }
-      );
+    const moon = document.querySelector('[data-moon]');
+    if (moon && window.ScrollTrigger && !getMotionReduced()) {
+      window.gsap.registerPlugin(window.ScrollTrigger);
+      moon.classList.add('is-live');
+      const disc = moon.querySelector('.moon__disc');
+      const reveal = moon.querySelector('.moon__reveal');
+      const fade = moon.querySelectorAll('.moon__meta, .moon__scroll');
+      // Scale needed for the disc to cover the whole viewport from its centre.
+      const coverScale = () => {
+        const r = disc.getBoundingClientRect();
+        const cx = r.left + r.width / 2;
+        const cy = r.top + r.height / 2;
+        const far = Math.hypot(Math.max(cx, innerWidth - cx), Math.max(cy, innerHeight - cy));
+        return (far * 2) / r.width + 0.2;
+      };
+      window.gsap.timeline({
+        scrollTrigger: { trigger: moon, start: 'top top', end: 'bottom bottom', scrub: 0.6, invalidateOnRefresh: true },
+      })
+        .to(fade, { autoAlpha: 0, duration: 0.15 }, 0)
+        .to(disc, { opacity: 1, duration: 0.05 }, 0.05)
+        .to(disc, { scale: () => coverScale(), ease: 'power2.in', duration: 0.6 }, 0.08)
+        .to(moon.querySelector('.moon__name'), { autoAlpha: 0, duration: 0.15 }, 0.45)
+        .to(reveal, { autoAlpha: 1, duration: 0.2 }, 0.62)
+        .to({}, { duration: 0.2 });
+      const header = document.querySelector('.site-header');
+      window.ScrollTrigger.create({ trigger: moon, start: () => innerHeight * 0.9 + ' top', end: 'max', toggleClass: { targets: header, className: 'is-light' } });
+    } else if (moon) {
+      window.addEventListener('scroll', () => document.querySelector('.site-header')?.classList.toggle('is-light', scrollY > moon.offsetHeight - 80), { passive: true });
     }
     if (window.ScrollTrigger) {
       window.gsap.registerPlugin(window.ScrollTrigger);
