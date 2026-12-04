@@ -21,12 +21,14 @@
   --ink: #1A1712;
   --ink-2: #5E574C;
   --tomato: #B33217;
+  --tomato-dark: #8F2610;
+  --tomato-tint: #F8E8E4;
   --mustard: #E9B23A;
   --sage: #7C9A7E;
   --navy: #1F2A44;
   --font-hand: 'Shantell Sans', cursive, sans-serif;
 
-  width: min(980px, calc(100vw - 24px));
+  width: min(896px, calc(100vw - 24px));
   max-height: 94dvh;
   margin: auto;
   padding: 0;
@@ -42,6 +44,18 @@
 
 .fm-dialog:not([open]) {
   display: none;
+}
+
+.fm-dialog .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .fm-dialog::backdrop {
@@ -95,6 +109,36 @@
   font-size: 14px;
   font-weight: 400;
   cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease, transform 120ms ease;
+}
+
+@media (hover: hover) {
+  .fm-btn:hover:not(:disabled) {
+    border-color: var(--ink);
+    background: var(--paper-2);
+  }
+  .fm-btn--primary:hover:not(:disabled) {
+    background: var(--tomato-dark);
+    border-color: var(--tomato-dark);
+  }
+  .fm-caption-trigger:hover {
+    border-color: var(--ink-2);
+  }
+  .fm-a11y-tile:hover:not(:disabled) {
+    border-color: var(--ink);
+    background: var(--paper-2);
+  }
+}
+
+.fm-btn:active:not(:disabled),
+.fm-a11y-tile:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.fm-btn:disabled,
+.fm-a11y-tile:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 
 .fm-btn--primary {
@@ -147,6 +191,8 @@
   border-top: 1px solid rgba(26, 23, 18, 0.14);
   display: grid;
   gap: 8px;
+  max-height: 36dvh;
+  overflow-y: auto;
 }
 
 .fm-caption-trigger {
@@ -174,6 +220,7 @@
   font-family: var(--font-hand);
   font-size: 16px;
   line-height: 1.45;
+  min-height: calc(1.45em * 2);
   color: var(--ink);
 }
 
@@ -200,12 +247,7 @@
   outline: 2px solid var(--tomato);
   outline-offset: 2px;
   border-color: var(--tomato);
-  background: #FFF2EF;
-  font-weight: 700;
-}
-
-.fm-a11y-tile--maya {
-  border-color: var(--navy);
+  background: var(--tomato-tint);
   font-weight: 700;
 }
 
@@ -244,5 +286,10 @@
     padding: 10px 12px;
     max-height: 44dvh;
     overflow-y: auto;
+  }
+
+  .fm-a11y-rail {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
   }
 }

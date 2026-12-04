@@ -75,13 +75,15 @@ function initFullscreenMenu() {
   const prevImg = document.getElementById('fs-menu-preview-img');
   const prevCap = document.getElementById('fs-menu-preview-cap');
 
-  const setOpen = (state) => {
+  const bgRegions = [...document.querySelectorAll('header, main, footer')];
+  const setOpen = (state, { restoreFocus = true } = {}) => {
     menu.hidden = !state;
     openBtn.setAttribute('aria-expanded', String(state));
     document.body.style.overflow = state ? 'hidden' : '';
+    bgRegions.forEach((el) => { el.inert = state; });
     if (state) {
       closeBtn?.focus();
-    } else {
+    } else if (restoreFocus) {
       openBtn.focus({ preventScroll: true });
     }
   };
@@ -89,7 +91,10 @@ function initFullscreenMenu() {
   openBtn.addEventListener('click', () => setOpen(true));
   closeBtn?.addEventListener('click', () => setOpen(false));
   menu.querySelectorAll('a').forEach((a) => {
-    a.addEventListener('click', () => setOpen(false));
+    a.addEventListener('click', () => {
+      const isHash = a.getAttribute('href')?.startsWith('#');
+      setOpen(false, { restoreFocus: !isHash });
+    });
     const swapPreview = () => {
       if (prevImg && a.dataset.menuImg) prevImg.src = a.dataset.menuImg;
       if (prevCap && a.dataset.menuCaption) prevCap.textContent = a.dataset.menuCaption;
@@ -114,7 +119,9 @@ function initFullscreenMenu() {
   });
 
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !menu.hidden) setOpen(false);
+    if (e.key === 'Escape' && !menu.hidden && !document.querySelector('dialog[open]')) {
+      setOpen(false);
+    }
   });
 }
 
@@ -481,12 +488,13 @@ function initDriftToy(markEgg) {
         start = 0;
       };
 
-      holdBtn.addEventListener('pointerdown', () => {
+      holdBtn.addEventListener('pointerdown', (e) => {
         start = 0;
-        holdBtn.setPointerCapture?.(1);
+        try { holdBtn.setPointerCapture?.(e.pointerId); } catch {}
         timer = requestAnimationFrame(step);
       });
       holdBtn.addEventListener('pointerup', cancelHold);
+      holdBtn.addEventListener('pointercancel', cancelHold);
       holdBtn.addEventListener('pointerleave', cancelHold);
       holdBtn.addEventListener('keydown', (e) => {
         if ((e.key === 'Enter' || e.key === ' ') && !e.repeat) {
@@ -1197,7 +1205,7 @@ function initDarkChoreography() {
 
   if (getMotionReduced()) return;
 
-  // Lenis smooth scroll (disabled under prefers-reduced-motion)
+  // Lenis smooth scroll (disabled under prefers-reduced-motion & paused while modals/menu open)
   let lenis = null;
   if (window.Lenis) {
     lenis = new window.Lenis({
@@ -1208,8 +1216,26 @@ function initDarkChoreography() {
     if (window.ScrollTrigger) {
       lenis.on('scroll', window.ScrollTrigger.update);
     }
+    let wasBlocked = false;
     const raf = (time) => {
-      lenis.raf(time);
+      if (getMotionReduced()) {
+        lenis.stop();
+        return;
+      }
+      const menuEl = document.getElementById('fullscreen-menu');
+      const blocked = Boolean(document.querySelector('dialog[open]') || (menuEl && !menuEl.hidden));
+      if (blocked) {
+        if (!wasBlocked) {
+          lenis.stop();
+          wasBlocked = true;
+        }
+      } else {
+        if (wasBlocked) {
+          lenis.start();
+          wasBlocked = false;
+        }
+        lenis.raf(time);
+      }
       requestAnimationFrame(raf);
     };
     requestAnimationFrame(raf);
@@ -1345,11 +1371,11 @@ function initCommandPalette() {
   };
 
   const COMMANDS = [
-    { group: 'Page Sections', label: 'Hero & availability', tag: 'Section 02', run: () => window.scrollTo({ top: 0, behavior: getMotionReduced() ? 'instant' : 'smooth' }) },
-    { group: 'Page Sections', label: 'Skills & manifesto', tag: 'Section 04', run: () => jumpSection('skills-split') },
-    { group: 'Page Sections', label: 'Work I’m proud of (collage)', tag: 'Section 05', run: () => jumpSection('stories') },
-    { group: 'Page Sections', label: 'Who’s behind the screen (About)', tag: 'Section 07', run: () => jumpSection('human-story') },
-    { group: 'Page Sections', label: 'Get in touch & form', tag: 'Section 09', run: () => jumpSection('contact') },
+    { group: 'Page Sections', label: 'Hero & availability', tag: 'Top', run: () => window.scrollTo({ top: 0, behavior: getMotionReduced() ? 'instant' : 'smooth' }) },
+    { group: 'Page Sections', label: 'Selected UX projects (5 studies)', tag: 'Projects', run: () => jumpSection('projects') },
+    { group: 'Page Sections', label: 'Play the research (Find Mum)', tag: 'Interactive', run: () => jumpSection('games-strip') },
+    { group: 'Page Sections', label: 'Background & education (About)', tag: 'About', run: () => jumpSection('about') },
+    { group: 'Page Sections', label: 'Get in touch & form', tag: 'Contact', run: () => jumpSection('contact') },
 
     { group: 'Playable UX Demo', label: 'Play Find Mum (Homescreen+)', tag: 'Mini-game', run: (trig) => launchPortfolioGame('find-mum', trig) },
 
@@ -1361,7 +1387,17 @@ function initCommandPalette() {
     { group: 'Case Studies & Work', label: 'Visual work archive (34 pieces)', tag: 'Brand & Print', run: () => { window.location.href = assetUrl('work/'); } },
     { group: 'Case Studies & Work', label: 'Clicked on my phone', tag: 'Photos', run: () => { window.location.href = assetUrl('photos/'); } },
 
-    { group: 'Quick Actions', label: 'Toggle Motion (On / Reduced)', tag: 'Accessibility', run: () => document.getElementById('motion-toggle')?.click() },
+    {
+      group: 'Quick Actions',
+      label: 'Toggle Motion (On / Reduced)',
+      tag: 'Accessibility',
+      run: () => {
+        const next = getMotionReduced() ? '' : 'reduce';
+        document.documentElement.dataset.motion = next;
+        try { localStorage.setItem('sumit_motion_pref', next); } catch {}
+        if (next === 'reduce') document.documentElement.classList.remove('has-view-cursor');
+      },
+    },
     { group: 'Quick Actions', label: 'Copy email (sumit.giri9861@gmail.com)', tag: 'Contact', run: () => navigator.clipboard?.writeText('sumit.giri9861@gmail.com') },
     { group: 'Quick Actions', label: 'Open CV (PDF)', tag: 'Resume', run: () => window.open(assetUrl('assets/cv/Sumit-Raj-Giri-CV.pdf'), '_blank', 'noopener,noreferrer') },
   ];
@@ -1375,7 +1411,7 @@ function initCommandPalette() {
     dlg.innerHTML = `
       <div class="cmd-head">
         <label class="sr-only" for="cmd-input">Search prototypes, case studies, and actions</label>
-        <input class="cmd-input" id="cmd-input" type="search" placeholder="Jump to a prototype, mini-game, case study, or action..." autocomplete="off">
+        <input class="cmd-input" id="cmd-input" type="search" role="combobox" aria-autocomplete="list" aria-controls="cmd-list" aria-expanded="true" placeholder="Jump to case study, demo, or action..." autocomplete="off">
         <button class="cmd-close" type="button" id="cmd-close-btn">Esc</button>
       </div>
       <div class="cmd-list" id="cmd-list" role="listbox" aria-label="Command results"></div>
@@ -1432,6 +1468,7 @@ function initCommandPalette() {
 
     if (!filtered.length) {
       listEl.innerHTML = '<div class="cmd-group-label">No matching commands</div>';
+      inputEl?.removeAttribute('aria-activedescendant');
       return;
     }
 
@@ -1440,8 +1477,9 @@ function initCommandPalette() {
       const heading = c.group !== lastGroup ? `<div class="cmd-group-label" role="presentation">${c.group}</div>` : '';
       lastGroup = c.group;
       const isAct = i === activeIdx;
-      return `${heading}<button class="cmd-item${isAct ? ' is-active' : ''}" type="button" role="option" aria-selected="${isAct}" data-cmd-idx="${i}"><span>${c.label}</span><span class="cmd-item__tag">${c.tag}</span></button>`;
+      return `${heading}<button class="cmd-item${isAct ? ' is-active' : ''}" id="cmd-opt-${i}" type="button" role="option" aria-selected="${isAct}" data-cmd-idx="${i}"><span>${c.label}</span><span class="cmd-item__tag">${c.tag}</span></button>`;
     }).join('');
+    inputEl?.setAttribute('aria-activedescendant', filtered[activeIdx] ? `cmd-opt-${activeIdx}` : '');
     const activeEl = listEl.querySelector('.cmd-item.is-active');
     if (activeEl) {
       const top = activeEl.offsetTop;

@@ -42,6 +42,7 @@ function ensureStylesheet(rootPrefix) {
 }
 
 let phaserLoader = null;
+let activeDestroy = null;
 function loadPhaser(rootPrefix) {
   if (window.Phaser) return Promise.resolve(window.Phaser);
   if (phaserLoader) return phaserLoader;
@@ -49,8 +50,17 @@ function loadPhaser(rootPrefix) {
     const sc = document.createElement('script');
     sc.src = `${rootPrefix}games/find-mum/vendor/phaser.min.js`;
     sc.async = true;
-    sc.onload = () => (window.Phaser ? resolve(window.Phaser) : reject(new Error('Phaser missing')));
-    sc.onerror = () => reject(new Error('Failed loading Phaser'));
+    sc.onload = () => {
+      if (window.Phaser) resolve(window.Phaser);
+      else {
+        phaserLoader = null;
+        reject(new Error('Phaser missing'));
+      }
+    };
+    sc.onerror = () => {
+      phaserLoader = null;
+      reject(new Error('Failed loading Phaser'));
+    };
     document.head.appendChild(sc);
   });
   return phaserLoader;
@@ -164,6 +174,7 @@ class SoundEngine {
 
 export async function launchFindMum(triggerEl, rootPrefix = '') {
   ensureStylesheet(rootPrefix);
+  activeDestroy?.({ skipRefocus: true });
 
   let dlg = document.getElementById('fm-dialog');
   if (dlg) dlg.remove();
@@ -190,9 +201,10 @@ export async function launchFindMum(triggerEl, rootPrefix = '') {
         <p class="fm-sr-note" id="fm-loading-msg">Loading painted storybook assets…</p>
       </div>
       <div class="fm-caption-bar">
-        <button class="fm-caption-trigger" type="button" id="fm-caption-btn" aria-live="polite">
+        <button class="fm-caption-trigger" type="button" id="fm-caption-btn">
           <span class="fm-caption-who" id="fm-cap-who">Story</span>
-          <span class="fm-caption-text" id="fm-cap-text">Opening tablet scene…</span>
+          <span class="fm-caption-text" id="fm-cap-text" aria-hidden="true">Opening tablet scene…</span>
+          <span class="sr-only" id="fm-cap-live" aria-live="polite"></span>
         </button>
         <div class="fm-a11y-rail" id="fm-a11y-rail" role="group" aria-label="Keyboard and screen-reader tablet controls"></div>
       </div>
@@ -209,6 +221,7 @@ export async function launchFindMum(triggerEl, rootPrefix = '') {
   const capBtn = dlg.querySelector('#fm-caption-btn');
   const capWho = dlg.querySelector('#fm-cap-who');
   const capText = dlg.querySelector('#fm-cap-text');
+  const capLive = dlg.querySelector('#fm-cap-live');
   const a11yRail = dlg.querySelector('#fm-a11y-rail');
 
   const sound = new SoundEngine();
@@ -221,6 +234,7 @@ export async function launchFindMum(triggerEl, rootPrefix = '') {
   if (!dlg.open) dlg.showModal();
 
   let game = null;
+  let closed = false;
   let paused = false;
   let currentScene = null;
   let typeTimer = null;
@@ -234,6 +248,7 @@ export async function launchFindMum(triggerEl, rootPrefix = '') {
     if (typeTimer) clearInterval(typeTimer);
     capWho.textContent = who;
     fullCaption = text;
+    if (capLive) capLive.textContent = `${who}: ${text}`;
     if (isReduced()) {
       capText.textContent = text;
       return;
@@ -262,6 +277,9 @@ export async function launchFindMum(triggerEl, rootPrefix = '') {
     paused = Boolean(next);
     pauseBtn.setAttribute('aria-pressed', String(paused));
     pauseBtn.textContent = paused ? 'Resume' : 'Pause';
+    if (currentScene?.allowPause) {
+      a11yRail.querySelectorAll('button').forEach((b) => { b.disabled = paused; });
+    }
     currentScene?.onPauseChange?.(paused);
   };
 
@@ -280,9 +298,13 @@ export async function launchFindMum(triggerEl, rootPrefix = '') {
   document.addEventListener('visibilitychange', onVisibility);
   window.addEventListener('blur', onBlur);
 
-  const destroyModal = () => {
+  const destroyModal = ({ skipRefocus = false } = {}) => {
+    closed = true;
+    if (activeDestroy === destroyModal) activeDestroy = null;
     if (typeTimer) clearInterval(typeTimer);
     sound.stopRoomTone();
+    try { sound.ctx?.close?.(); } catch {}
+    sound.ctx = null;
     document.removeEventListener('visibilitychange', onVisibility);
     window.removeEventListener('blur', onBlur);
     if (game) {
@@ -291,8 +313,9 @@ export async function launchFindMum(triggerEl, rootPrefix = '') {
     }
     if (dlg.open) dlg.close();
     dlg.remove();
-    triggerEl?.focus?.({ preventScroll: true });
+    if (!skipRefocus) triggerEl?.focus?.({ preventScroll: true });
   };
+  activeDestroy = destroyModal;
 
   closeBtn.addEventListener('click', destroyModal);
   dlg.addEventListener('cancel', (e) => { e.preventDefault(); destroyModal(); });
@@ -326,6 +349,7 @@ export async function launchFindMum(triggerEl, rootPrefix = '') {
     hostEl.innerHTML = `<p class="fm-sr-note">Could not load game engine (${err.message}).</p>`;
     return;
   }
+  if (closed || !dlg.isConnected) return;
   hostEl.innerHTML = '';
 
   const assetBase = `${rootPrefix}games/find-mum/assets/`;
@@ -333,7 +357,7 @@ export async function launchFindMum(triggerEl, rootPrefix = '') {
     paper: 0xF4EEE3,
     paper2: 0xEAE2D3,
     ink: 0x1A1712,
-    tomato: 0xC43B1E,
+    tomato: 0xB33217,
     mustard: 0xE9B23A,
     sage: 0x7C9A7E,
     navy: 0x1F2A44,
@@ -482,7 +506,7 @@ export async function launchFindMum(triggerEl, rootPrefix = '') {
         fontFamily: 'Atkinson Hyperlegible, sans-serif',
         fontSize: isHeroMaya ? '18px' : '15px',
         fontStyle: tile.id === 'maya' ? 'bold' : 'normal',
-        color: isHeroMaya ? '#C43B1E' : '#1A1712',
+        color: isHeroMaya ? '#B33217' : '#1A1712',
       }).setOrigin(0.5);
       box.add([img, lbl]);
       box.setSize(124, 112);
@@ -498,13 +522,15 @@ export async function launchFindMum(triggerEl, rootPrefix = '') {
       if (node) focusRing.setPosition(node.x, node.y);
     };
 
-    const syncA11y = () => {
+    const syncA11y = (forceFocus = false) => {
+      const hadFocus = forceFocus || a11yRail.contains(document.activeElement);
       renderA11yActions(
         tileNodes.map((n) => ({ id: n.tileData.id, label: opts.locked && n.tileData.id === 'maya' ? 'Call Maya' : n.tileData.label })),
         focusIndex,
         (idx) => moveRing(idx),
         (idx) => activateTile(tileNodes[idx])
       );
+      if (hadFocus) a11yRail.children[focusIndex]?.focus();
     };
 
     const wrongOverlay = scene.add.container(855, 420).setVisible(false);
@@ -515,7 +541,7 @@ export async function launchFindMum(triggerEl, rootPrefix = '') {
     ]);
 
     const activateTile = (node) => {
-      if (locked || !node) return;
+      if (locked || paused || !node) return;
       sound.tap();
       scene.tweens.add({
         targets: node,
@@ -544,8 +570,8 @@ export async function launchFindMum(triggerEl, rootPrefix = '') {
       });
     };
 
-    tileNodes.forEach((node, idx) => {
-      node.on('pointerover', () => moveRing(idx));
+    tileNodes.forEach((node) => {
+      node.on('pointerover', () => moveRing(tileNodes.indexOf(node)));
       node.on('pointerdown', () => activateTile(node));
     });
 
@@ -570,7 +596,7 @@ export async function launchFindMum(triggerEl, rootPrefix = '') {
       if (reasonCaption) setCaption('System', reasonCaption);
     };
 
-    syncA11y();
+    syncA11y(true);
     setCaption(opts.introWho, opts.introLine);
     return { aisha, reshuffle, getLocked: () => locked, setLocked: (v) => { locked = v; }, slots, tileNodes, focusRing };
   }
@@ -688,7 +714,7 @@ export async function launchFindMum(triggerEl, rootPrefix = '') {
 
       this.add.rectangle(860, 400, 650, 500, C.paper, 0.97).setStrokeStyle(2, C.navy);
       this.add.text(860, 210, 'What the three missions show', {
-        fontFamily: 'Atkinson Hyperlegible, sans-serif', fontSize: '16px', fontStyle: 'bold', color: '#C43B1E',
+        fontFamily: 'Atkinson Hyperlegible, sans-serif', fontSize: '16px', fontStyle: 'bold', color: '#B33217',
       }).setOrigin(0.5);
       this.add.text(860, 295, 'Predictable coordinates beat automatic updates — when icons stopped moving, people living with dementia found family in seconds.', {
         fontFamily: 'Zodiak, Georgia, serif', fontSize: '28px', color: '#1A1712', wordWrap: { width: 570 }, align: 'center', lineSpacing: 4,

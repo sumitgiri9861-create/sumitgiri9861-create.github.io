@@ -1,0 +1,92 @@
+{
+  "project": "sumitgiri-portfolio",
+  "branchName": "main",
+  "description": "Ralph Loop fixes curated from GSD Code Reviewer, GSD UI Auditor, and CodeRabbit MCP findings before live ship and Git push.",
+  "userStories": [
+    {
+      "id": "US-001",
+      "title": "Fix Find Mum keyboard focus, hover index, pause guard, live region, and resource cleanup",
+      "description": "As a keyboard or screen-reader user playing Find Mum, I need focus preserved across mission transitions and tile reshuffles, accurate hover rings after shuffling, pause protection, clean AudioContext/Phaser lifecycle cleanup, and AA contrast in canvas text.",
+      "acceptanceCriteria": [
+        "Focus moves to active tile when buildTabletMission starts and stays intact inside #fm-a11y-rail across reshuffle()",
+        "tileNodes pointerover computes tileNodes.indexOf(node) dynamically instead of stale closure index",
+        "activateTile rejects activation while paused is true",
+        "destroyModal closes sound.ctx, sets closed abort flag so pending loadPhaser never boots detached game, activeDestroy cleans prior instances on relaunch, and phaserLoader resets on error",
+        "aria-live updates once per caption via dedicated .sr-only element instead of every 18ms typewriter tick",
+        "Phaser canvas tomato uses 0xB33217 / #B33217 (>= 4.5:1 AA on paper)"
+      ],
+      "priority": 1,
+      "passes": true,
+      "notes": "From gsd-code-reviewer #1, #2, #5, #6, #7, #10"
+    },
+    {
+      "id": "US-002",
+      "title": "Polish Find Mum modal framing, remove tile spoiler, stabilize caption height, and add interactive states",
+      "description": "As a player on desktop or mobile, I need unspoiled tile styling, intentional canvas framing without raw side gutters, stable caption height, short-viewport scroll safety, and hover/active/disabled button feedback.",
+      "acceptanceCriteria": [
+        "Remove .fm-a11y-tile--maya border/weight spoiler styling in find-mum.css",
+        "Match .fm-dialog max-width to 896px or padded mat so canvas has no uneven side gutters",
+        "Give .fm-caption-text a 2-line min-height and allow .fm-caption-bar overflow-y: auto above 600px on short viewports; 3-col .fm-a11y-rail grid at <= 600px",
+        "Add :hover, :active, and :disabled states to .fm-btn, .fm-caption-trigger, and .fm-a11y-tile"
+      ],
+      "priority": 2,
+      "passes": true,
+      "notes": "From gsd-ui-auditor #2, #3, #8, #9, #14 & gsd-code-reviewer #11"
+    },
+    {
+      "id": "US-003",
+      "title": "Fix Drift touch pointer capture, Command Palette styles/ARIA/targets, and AccoBus badge styling",
+      "description": "As a touch or keyboard user, I need Drift hold-to-unlock to work on any pointerId, Cmd/Ctrl+K command palette to match Paper & Paint with working section targets and combobox ARIA, and AccoBus WCAG tags to render cleanly.",
+      "acceptanceCriteria": [
+        "exhibition.js uses e.pointerId in try/catch plus pointercancel listener on holdBtn",
+        "COMMANDS points to existing IDs (projects, games-strip, about, contact) and valid motion toggle without dead selectors",
+        "exhibition.css styles .cmd-dialog, .cmd-head, .cmd-input, .cmd-list, .cmd-group-label, .cmd-item, .cmd-item__tag, and .egg-pill",
+        "Command palette input sets role=combobox, aria-autocomplete=list, aria-controls=cmd-list, aria-expanded, and updates aria-activedescendant with option IDs"
+      ],
+      "priority": 3,
+      "passes": true,
+      "notes": "From gsd-code-reviewer #3, #4, #12, #13"
+    },
+    {
+      "id": "US-004",
+      "title": "Fix fullscreen menu focus/Escape collision, lightbox zoom bounds, pointer visibility, and reduced-motion rules",
+      "description": "As a keyboard, assistive-pointer, or reduced-motion user, I need Escape to respect open dialogs above the menu, anchor links not to pull focus back to Menu, zoomed lightbox images to scroll cleanly to all edges, native cursor kept visible, and reduced-motion transitions suppressed.",
+      "acceptanceCriteria": [
+        "Fullscreen menu Escape skips closing when dialog[open] exists, same-page # anchor clicks do not refocus openBtn, and Lenis stops while menu or dialog is open",
+        "Remove cursor: none on .project-card and set .project-cursor z-index below .fullscreen-menu (150)",
+        "Update .viewer-stage img.is-zoomed so all quadrants are scrollable inside .viewer-stage",
+        "Expand @media (prefers-reduced-motion: reduce) to disable transitions on buttons, cards, and links"
+      ],
+      "priority": 4,
+      "passes": true,
+      "notes": "From gsd-code-reviewer #8, #9, #14 & gsd-ui-auditor #10, #15"
+    },
+    {
+      "id": "US-005",
+      "title": "Improve Hero framing above fold, brand mark legibility, and sequential Footer 01-08 DOM order",
+      "description": "As a visitor on 390px mobile or 1440px desktop using tab or screen reader, I need Hero CTAs and availability clearly visible above the fold on mobile, legible header brand mark, and sequential 01-08 footer link DOM order.",
+      "acceptanceCriteria": [
+        "Tighten h1.hero-headline copy slightly while keeping exact meaning, and cap mobile .hero-illustration img aspect/height so CTA row is visible above the fold at 390x844 while keeping visual stacked first",
+        "Increase .brand-mark-img height from 30px to 36px/40px",
+        "Reorder footer links sequentially 01-08 in DOM and apply grid-auto-flow: column; grid-template-rows: repeat(4, auto) above 600px",
+        "Standardize Download CV (PDF) button label and replace duplicate aria-label on upcoming game cards with aria-labelledby"
+      ],
+      "priority": 5,
+      "passes": true,
+      "notes": "From gsd-ui-auditor #1, #4, #6, #7, #11"
+    },
+    {
+      "id": "US-006",
+      "title": "Add contact form autocomplete/validation styling and tokenize remaining hex colors",
+      "description": "As someone submitting the contact form or auditing design tokens, I need proper autocomplete attributes and validation states plus clean design tokens with zero stale #C43B1E references.",
+      "acceptanceCriteria": [
+        "Add autocomplete=name and autocomplete=email to #bf-name and #bf-email and (optional) label hint on Timeline",
+        "Add :user-invalid / [aria-invalid=true] border styling and :disabled control styling",
+        "Clean stale #C43B1E rgba/comment hexes and raw #FFF2EF / #9B2C2C / #14120E into Paper & Paint tokens + darken .btn--primary:hover to #8F2610; add backdrop-filter on sticky .site-header"
+      ],
+      "priority": 6,
+      "passes": true,
+      "notes": "From gsd-ui-auditor #5, #8, #12"
+    }
+  ]
+}

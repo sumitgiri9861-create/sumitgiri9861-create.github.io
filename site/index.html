@@ -70,7 +70,7 @@
       <div class="hero-copy">
         <p class="hero-eyebrow hero-stagger">Sumit Raj Giri · Bristol, UK</p>
         <h1 class="hero-headline hero-stagger" id="manifesto-headline">
-          I design interfaces for people technology leaves out: older adults, visually impaired walkers, families sharing one tablet
+          Accessible interfaces for older adults, blind walkers, and shared family tablets
         </h1>
         <p class="hero-subhead hero-stagger">
           I test prototypes in real streets and living rooms, backed by four years of commercial print and packaging design.
@@ -78,7 +78,7 @@
         <p class="hero-availability hero-stagger">Open to a 20-week UX placement from Jan 2027 · Bristol / remote</p>
         <div class="hero-cta-row hero-stagger">
           <a class="btn btn--primary" href="#projects">View work</a>
-          <a class="btn btn--ghost" href="assets/cv/Sumit-Raj-Giri-CV.pdf" target="_blank" rel="noopener noreferrer">Download CV</a>
+          <a class="btn btn--ghost" href="assets/cv/Sumit-Raj-Giri-CV.pdf" target="_blank" rel="noopener noreferrer">Download CV (PDF)</a>
         </div>
       </div>
 
@@ -228,19 +228,19 @@
         </div>
       </article>
 
-      <article class="game-placeholder-card" aria-label="Upcoming game placeholder">
+      <article class="game-placeholder-card" aria-labelledby="ph-which-way">
         <span class="project-num">02 / In production</span>
         <div>
-          <h3 class="project-card__title" style="font-size:24px;">Which way?</h3>
+          <h3 class="project-card__title" id="ph-which-way" style="font-size:24px;">Which way?</h3>
           <p class="project-card__outcome" style="margin-top:8px;">Walk simulation built from telemetry across 18 Birmingham street trials comparing maps and audio directions.</p>
         </div>
         <span class="project-num">Coming soon</span>
       </article>
 
-      <article class="game-placeholder-card" aria-label="Upcoming game placeholder">
+      <article class="game-placeholder-card" aria-labelledby="ph-catch-126">
         <span class="project-num">03 / In production</span>
         <div>
-          <h3 class="project-card__title" style="font-size:24px;">Catch the 126</h3>
+          <h3 class="project-card__title" id="ph-catch-126" style="font-size:24px;">Catch the 126</h3>
           <p class="project-card__outcome" style="margin-top:8px;">Accessible bus boarding scenario built around WCAG 2.2 AAA bay confirmation cues.</p>
         </div>
         <span class="project-num">Coming soon</span>
@@ -307,11 +307,11 @@
 
         <div class="brief-field">
           <label for="bf-name">Name</label>
-          <input id="bf-name" name="name" type="text" placeholder="Your name" required>
+          <input id="bf-name" name="name" type="text" autocomplete="name" placeholder="Your name" required>
         </div>
         <div class="brief-field">
           <label for="bf-email">Email</label>
-          <input id="bf-email" name="email" type="email" placeholder="you@example.com" required>
+          <input id="bf-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
         </div>
         <div class="brief-field">
           <label for="bf-scope">Topic</label>
@@ -323,7 +323,7 @@
           </select>
         </div>
         <div class="brief-field">
-          <label for="bf-timeline">Timeline</label>
+          <label for="bf-timeline">Timeline (optional)</label>
           <input id="bf-timeline" name="timeline" type="text" placeholder="January 2027 onwards">
         </div>
         <div class="brief-field brief-field--full">
@@ -397,12 +397,12 @@
 
       <div class="footer-nav-cols" aria-label="Numbered site index">
         <a class="footer-num-link" href="/"><span>01 Home</span><span>&rarr;</span></a>
-        <a class="footer-num-link" href="case-studies/homescreen/"><span>05 Homescreen+</span><span>&rarr;</span></a>
         <a class="footer-num-link" href="case-studies/"><span>02 Case studies</span><span>&rarr;</span></a>
-        <a class="footer-num-link" href="case-studies/drift/"><span>06 Drift</span><span>&rarr;</span></a>
         <a class="footer-num-link" href="work/"><span>03 Visual work</span><span>&rarr;</span></a>
-        <a class="footer-num-link" href="case-studies/dissertation/"><span>07 Dissertation</span><span>&rarr;</span></a>
         <a class="footer-num-link" href="photos/"><span>04 Phone photos</span><span>&rarr;</span></a>
+        <a class="footer-num-link" href="case-studies/homescreen/"><span>05 Homescreen+</span><span>&rarr;</span></a>
+        <a class="footer-num-link" href="case-studies/drift/"><span>06 Drift</span><span>&rarr;</span></a>
+        <a class="footer-num-link" href="case-studies/dissertation/"><span>07 Dissertation</span><span>&rarr;</span></a>
         <a class="footer-num-link" href="case-studies/accobus/"><span>08 AccoBus</span><span>&rarr;</span></a>
       </div>
     </div>
