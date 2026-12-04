@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="assets/personal/mark-dsgn.png">
 <meta name="theme-color" content="#04032B">
 <link rel="canonical" href="https://sumitgiri.com.np/">
-<link rel="preload" href="assets/fonts/zodiak-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/anton-400.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="assets/personal/sumit-moon-1024.webp" imagesrcset="assets/personal/sumit-moon-640.webp 640w, assets/personal/sumit-moon-1024.webp 1024w" imagesizes="(max-width: 700px) 100vw, 66vh" fetchpriority="high">
 <link rel="modulepreload" href="scripts/works-data.js">
@@ -41,6 +41,10 @@
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
+<div class="intro" aria-hidden="true" hidden>
+  <p class="intro__word"></p>
+  <span class="intro__skip">[ click to skip ]</span>
+</div>
 
 <header class="site-header" aria-label="Site header">
   <div class="container site-header__inner">
@@ -77,6 +81,7 @@
       <p class="moon__scroll" aria-hidden="true">Scroll ↓</p>
       <div class="moon__reveal">
         <p class="moon__line">I design for the people tech forgets. <em>Then I test it on them.</em></p>
+        <p class="moon__sub">Older adults. Blind walkers. Families sharing one tablet.</p>
         <div class="hero-cta-row">
           <a class="btn btn--primary" href="#projects">See the work</a>
           <a class="btn btn--ghost" href="assets/cv/Sumit-Raj-Giri-CV.pdf" target="_blank" rel="noopener noreferrer">Download CV (PDF)</a>
@@ -85,14 +90,86 @@
     </div>
   </section>
 
-  <!-- 1b. SHORT VERSION -->
-  <section class="section-band container nv" id="story" aria-labelledby="story-proof-h">
-    <p class="section-kicker">The short version</p>
-    <h2 class="nv-title" id="story-proof-h">Print taught me to proof everything. <em>UX let me proof it on people.</em></h2>
-    <ol class="nv-list">
-      <li><span class="nv-num" aria-hidden="true">01</span><p><strong>What I do.</strong> Interfaces for people products leave out: older adults living with dementia, blind and partially sighted walkers, wheelchair users. I build the prototypes myself in HTML, CSS and JavaScript, so testers poke real focus, contrast and timing, not a pretty picture.</p></li>
-      <li><span class="nv-num" aria-hidden="true">02</span><p><strong>Why I'm a bit different.</strong> Four years of posters, packaging and brand work for Tattva Farms, HAMS Hospital and Soaltee. In print, a typo costs you a whole run, so nothing ships without a proof. I treat interfaces the same way: proof, mark up what breaks, revise.</p></li>
-      <li><span class="nv-num" aria-hidden="true">03</span><p><strong>Where ideas come from.</strong> Watching people, not mood boards. Homescreen+ started when our co-designers stopped trusting launchers that shuffled after updates. My dissertation started when audio-only directions came last across 18 walks.</p></li>
+  <!-- 1b. WHAT I DO -->
+  <section class="focus container" id="story" aria-labelledby="focus-h">
+    <div class="focus__intro">
+      <h2 class="bracket" id="focus-h">[ what I do ]</h2>
+      <p>Four years of posters and packaging in Nepal taught me one thing: nothing goes to print without a proof. Now I proof interfaces on the people who'll actually use them. MSc UX at Birmingham City University, based in Bristol.</p>
+    </div>
+    <ul class="focus__list" role="list">
+      <li>Accessibility</li>
+      <li>User research</li>
+      <li>Usability testing</li>
+      <li>Prototypes in code</li>
+      <li>Co-design</li>
+      <li>Print &amp; packaging</li>
+      <li>Brand systems</li>
+    </ul>
+  </section>
+
+  <!-- 2. WORK DECK -->
+  <section class="deck" id="projects" aria-labelledby="deck-h">
+    <div class="container deck__head">
+      <h2 class="deck__title" id="deck-h">Work I'd show<br>my mum</h2>
+      <p class="bracket">[ 5 case studies · 1 game · 34 print pieces ]</p>
+    </div>
+    <ol class="deck__cards container" role="list">
+      <li class="deck__card" style="--tilt:-2deg">
+        <a href="case-studies/homescreen/">
+          <img src="assets/ux/homescreen-hero.webp" alt="Homescreen+ tablet screens with a large HOME button at the bottom" width="1440" height="900" loading="lazy" decoding="async">
+          <span class="deck__num">01</span><span class="deck__name">Homescreen+</span>
+          <span class="deck__line">A tablet home screen for people living with dementia that never rearranges itself. 2nd place, BCU Dementia Design Challenge.</span>
+          <span class="bracket">[ read it ]</span>
+        </a>
+      </li>
+      <li class="deck__card" style="--tilt:1.5deg">
+        <a href="case-studies/navigating-the-city/">
+          <img src="assets/ux/nav-hero.webp" alt="Map, AR and audio-only direction prototypes compared on street walks" width="1440" height="900" loading="lazy" decoding="async">
+          <span class="deck__num">02</span><span class="deck__name">Navigating the City</span>
+          <span class="deck__line">Map vs AR vs audio-only directions across 18 walks in Birmingham. Audio-only came last, so I made it my dissertation.</span>
+          <span class="bracket">[ read it ]</span>
+        </a>
+      </li>
+      <li class="deck__card" style="--tilt:-1deg">
+        <a href="case-studies/dissertation/">
+          <img src="assets/ux/dissertation-hero.webp" alt="Spoken street alerts dissertation research boards" width="1440" height="900" loading="lazy" decoding="async">
+          <span class="deck__num">03</span><span class="deck__name">Spoken street alerts</span>
+          <span class="deck__line">Can filtering pavement audio help blind and partially sighted walkers hear only what matters? Testing now. Results not in yet.</span>
+          <span class="bracket">[ read it ]</span>
+        </a>
+      </li>
+      <li class="deck__card" style="--tilt:2deg">
+        <a href="case-studies/accobus/">
+          <img src="assets/ux/accobus-tablet.webp" alt="AccoBus accessible bus boarding app screens" width="1400" height="898" loading="lazy" decoding="async">
+          <span class="deck__num">04</span><span class="deck__name">AccoBus</span>
+          <span class="deck__line">A bus app designed to WCAG 2.2 AAA from day one, with live wheelchair bay status. Tested with 6 riders.</span>
+          <span class="bracket">[ read it ]</span>
+        </a>
+      </li>
+      <li class="deck__card" style="--tilt:-1.5deg">
+        <a href="case-studies/drift/">
+          <img src="assets/ux/drift-hero.webp" alt="Drift Dynamic Island late-night nudge screens" width="1440" height="900" loading="lazy" decoding="async">
+          <span class="deck__num">05</span><span class="deck__name">Drift</span>
+          <span class="deck__line">No lockouts, no guilt. A gentle Dynamic Island breathing nudge after 11 PM instead.</span>
+          <span class="bracket">[ read it ]</span>
+        </a>
+      </li>
+      <li class="deck__card deck__card--game" style="--tilt:1deg" id="games-strip">
+        <div class="deck__inner">
+          <img src="assets/personal/find-mum-cover.webp" alt="Hand-painted living room scene from the Find Mum game" width="1600" height="1000" loading="lazy" decoding="async">
+          <span class="deck__num">06</span><span class="deck__name">Find Mum</span>
+          <span class="deck__line">A 45-second game: help Aisha call her daughter on a tablet that keeps moving things. My Homescreen+ research, playable.</span>
+          <button class="btn btn--primary game-launch-btn" type="button" data-game-launch="find-mum">Play Find Mum</button>
+        </div>
+      </li>
+      <li class="deck__card" style="--tilt:-2deg" id="print">
+        <a href="work/">
+          <img src="assets/work/ssd-nepathya-concert.webp" alt="Nepathya concert poster with the singer lit in yellow" width="1024" height="1280" loading="lazy" decoding="async" class="deck__poster">
+          <span class="deck__num">07</span><span class="deck__name">Before UX: print</span>
+          <span class="deck__line">34 posters, packs and brochures for Tattva Farms, HAMS Hospital, Soaltee and more. All proofed. Obviously.</span>
+          <span class="bracket">[ see all 34 ]</span>
+        </a>
+      </li>
     </ol>
   </section>
 
@@ -148,217 +225,21 @@
     </div>
   </section>
 
-  <!-- 2. PROJECTS -->
-  <section class="section-band container" id="projects" aria-labelledby="projects-h">
-    <div class="section-head">
-      <div>
-        <p class="section-kicker">Case studies &amp; archive</p>
-        <h2 class="section-title" id="projects-h">Projects</h2>
-        <p class="margin-note">I moved Homescreen+'s home button to the bottom after 3 of 5 testers missed it at the top.</p>
-      </div>
-      <div class="hero-cta-row">
-        <a class="pill-btn btn--ghost" href="case-studies/">All 5 case studies</a>
-        <a class="pill-btn btn--ghost" href="work/">Visual work (34)</a>
-      </div>
-    </div>
-
-    <div class="projects-grid" id="collage-stories">
-      <a class="project-card project-card--lead vt-homescreen" href="case-studies/homescreen/">
-        <span class="project-card__media" data-fit="contain">
-          <img src="assets/ux/homescreen-hero.webp" alt="Homescreen+ locked tablet launcher interface for people living with dementia" width="1440" height="900" loading="lazy" decoding="async">
-        </span>
-        <div class="project-card__body">
-          <div class="project-card__top">
-            <span class="project-num">01 / Dementia UX</span>
-            <span class="tag-chip">2nd place, BCU</span>
-          </div>
-          <h3 class="project-card__title">Homescreen+</h3>
-          <p class="project-card__outcome">A tablet home screen that never rearranges itself. 3 of 5 testers missed HOME at the top, so it moved to the bottom.</p>
-          <div class="project-card__foot">
-            <span class="project-num">Co-design · Playable demo</span>
-            <span class="project-card__cta">Read study &rarr;</span>
-          </div>
-        </div>
-      </a>
-
-      <a class="project-card vt-accobus" href="case-studies/accobus/">
-        <span class="project-card__media" data-fit="contain">
-          <img src="assets/ux/accobus-tablet.webp" alt="AccoBus WCAG 2.2 AAA accessible bus boarding app" width="1400" height="898" loading="lazy" decoding="async">
-        </span>
-        <div class="project-card__body">
-          <div class="project-card__top">
-            <span class="project-num">02 / Accessibility</span>
-            <span class="tag-chip">SUS 76.7 · AAA</span>
-          </div>
-          <h3 class="project-card__title">AccoBus</h3>
-          <p class="project-card__outcome">Added live wheelchair bay telemetry and WCAG 2.2 AAA reading controls tested with 6 bus riders.</p>
-          <div class="project-card__foot">
-            <span class="project-num">Transit · WCAG 2.2</span>
-            <span class="project-card__cta">Read study &rarr;</span>
-          </div>
-        </div>
-      </a>
-
-      <a class="project-card vt-navcity" href="case-studies/navigating-the-city/">
-        <span class="project-card__media" data-fit="contain">
-          <img src="assets/ux/nav-hero.webp" alt="Field comparison between 2D maps, AR Live View, and audio turn prompts" width="1440" height="900" loading="lazy" decoding="async">
-        </span>
-        <div class="project-card__body">
-          <div class="project-card__top">
-            <span class="project-num">03 / Field research</span>
-            <span class="tag-chip">18 walks · NASA-TLX</span>
-          </div>
-          <h3 class="project-card__title">Navigating the City</h3>
-          <p class="project-card__outcome">I compared map, AR and audio-only directions on 18 Birmingham walks. Audio-only came last, and that became my dissertation.</p>
-          <div class="project-card__foot">
-            <span class="project-num">Moderated field walks</span>
-            <span class="project-card__cta">Read study &rarr;</span>
-          </div>
-        </div>
-      </a>
-
-      <a class="project-card vt-drift" href="case-studies/drift/">
-        <span class="project-card__media" data-fit="contain">
-          <img src="assets/ux/drift-hero.webp" alt="Drift iOS Dynamic Island gentle late-night scroll prompt screens" width="1440" height="900" loading="lazy" decoding="async">
-        </span>
-        <div class="project-card__body">
-          <div class="project-card__top">
-            <span class="project-num">04 / Behaviour UI</span>
-            <span class="tag-chip">iOS Dynamic Island</span>
-          </div>
-          <h3 class="project-card__title">Drift</h3>
-          <p class="project-card__outcome">Replaced hard app lockouts with timed Dynamic Island breathing nudges after 11 PM.</p>
-          <div class="project-card__foot">
-            <span class="project-num">Mobile UI · Prototype</span>
-            <span class="project-card__cta">Read study &rarr;</span>
-          </div>
-        </div>
-      </a>
-
-      <a class="project-card vt-dissertation" href="case-studies/dissertation/">
-        <span class="project-card__media">
-          <img src="assets/ux/dissertation-hero.webp" alt="Spoken street alerts MSc dissertation research" width="1440" height="900" loading="lazy" decoding="async">
-        </span>
-        <div class="project-card__body">
-          <div class="project-card__top">
-            <span class="project-num">05 / MSc Dissertation</span>
-            <span class="tag-chip">In progress</span>
-          </div>
-          <h3 class="project-card__title">Spoken street alerts</h3>
-          <p class="project-card__outcome">Filtering pavement audio cues so blind pedestrians hear urgent hazards without alert fatigue.</p>
-          <div class="project-card__foot">
-            <span class="project-num">Voice UX · Qualitative</span>
-            <span class="project-card__cta">Read study &rarr;</span>
-          </div>
-        </div>
-      </a>
-    </div>
-  </section>
-
-  <!-- 2b. PRINT COLLAGE -->
-  <section class="section-band container pc" id="print" aria-labelledby="print-h">
-    <div class="section-head">
-      <div>
-        <p class="section-kicker">Before UX</p>
-        <h2 class="section-title" id="print-h">I made things you could hold</h2>
-      </div>
-      <a class="pill-btn btn--ghost" href="work/">All 34 pieces &rarr;</a>
-    </div>
-    <ul class="pc-wall" role="list">
-      <li class="pc-item pc-item--1"><a href="work/"><img src="assets/work/ssd-nepathya-concert.webp" width="1024" height="1280" alt="Nepathya concert poster with the singer lit in yellow" loading="lazy" decoding="async"></a></li>
-      <li class="pc-item pc-item--2"><a href="work/"><img src="assets/work/tattva-jaggery-packaging.webp" width="1600" height="864" alt="Tattva Farms jaggery powder jars on a green hillside" loading="lazy" decoding="async"></a></li>
-      <li class="pc-item pc-item--3"><a href="work/"><img src="assets/work/behance-poster-astronaut.webp" width="1152" height="1440" alt="Feeling Lost? poster with an astronaut in front of a blue vortex" loading="lazy" decoding="async"></a></li>
-      <li class="pc-item pc-item--4"><a href="work/"><img src="assets/work/gdrive-concept-nepali-girl.webp" width="960" height="1200" alt="Bruise poster concept with a portrait of a Nepali girl" loading="lazy" decoding="async"></a></li>
-      <li class="pc-item pc-item--5"><a href="work/"><img src="assets/work/natures-lipbalm.webp" width="1080" height="1350" alt="Natural strawberry lip balm product ad" loading="lazy" decoding="async"></a></li>
-      <li class="pc-item pc-item--6"><a href="work/"><img src="assets/work/gdrive-print-hams-bag.webp" width="1600" height="1067" alt="HAMS Hospital printed carry bags" loading="lazy" decoding="async"></a></li>
-    </ul>
-    <p class="pc-note hand-note">none of these went to print without a proof. old habit.</p>
-  </section>
-
-  <!-- 3. PLAY THE RESEARCH -->
-  <section class="section-band container" id="games-strip" aria-labelledby="games-h">
-    <div class="section-head">
-      <div>
-        <p class="section-kicker">Interactive UX demo</p>
-        <h2 class="section-title" id="games-h">Play the research</h2>
-        <p class="section-desc games-why">Reading that a moving layout confuses people is one thing. Feeling it for 45 seconds is another, so I turned the Homescreen+ findings into a short game.</p>
-      </div>
-    </div>
-
-    <div class="games-strip-grid">
-      <article class="game-feature-card">
-        <div class="project-card__top">
-          <span class="project-num">Homescreen+ · Storybook simulation</span>
-          <span class="tag-chip" id="egg-counter" aria-live="polite">Missions: 0/3</span>
-        </div>
-        <div class="game-feature-card__art">
-          <img src="assets/personal/find-mum-cover.webp" alt="Hand-painted living room scene for Find Mum storybook mini-game" width="1600" height="1000" loading="lazy" decoding="async">
-        </div>
-        <div>
-          <h3 class="project-card__title" style="margin-bottom:8px;">Find Mum</h3>
-          <p class="section-desc">
-            Help Aisha (75) call her daughter Maya across three short missions (~45s): first on an updating launcher, then on Homescreen+'s fixed grid.
-          </p>
-        </div>
-        <div class="project-card__foot" style="border-top:0;padding-top:0;">
-          <span class="project-num">Phaser 3 · Keyboard &amp; touch accessible</span>
-          <button class="btn btn--primary game-launch-btn" type="button" data-game-launch="find-mum">Play Find Mum</button>
-        </div>
-      </article>
-
-    </div>
-    <p class="games-next">Next up: <em>Which way?</em> from Navigating the City and <em>Catch the 126</em> from AccoBus.</p>
-  </section>
-
-  <!-- 4. ABOUT -->
-  <section class="section-band container" id="about" aria-labelledby="about-h">
-    <div class="section-head">
-      <div>
-        <p class="section-kicker">About</p>
-        <h2 class="section-title" id="about-h">From Bhaktapur to Bristol</h2>
-      </div>
-      <a class="pill-btn btn--ghost" href="photos/">Phone photography &rarr;</a>
-    </div>
-
-    <div class="about-spread">
-      <figure class="about-photo-frame about-photo-frame--me">
-        <img src="assets/personal/sumit-sky.webp" alt="Sumit looking up at a blue sky with clouds" width="800" height="1067" loading="lazy" decoding="async">
-        <figcaption class="hand-note">thinking about button sizes, probably</figcaption>
-      </figure>
-
-      <div class="about-prose">
-        <p>I grew up in Bhaktapur, Nepal. I learned design from YouTube tutorials alongside a BSc (Hons) Multimedia Technologies at Islington College, Kathmandu (London Metropolitan University, 2019–2022), then from clients.</p>
-        <p>Four years of print, packaging and UI visuals followed, for Namaste Pay, Tattva Farms, Soaltee Hotels, HAMS Hospital, Sudha Group and, remotely, Yirifi.ai. Now I'm doing an MSc in User Experience Design at Birmingham City University and living in Bristol.</p>
-
-        <h3 class="faq-title" id="faq-h">Before you ask</h3>
-        <div class="faq" aria-labelledby="faq-h">
-          <details>
-            <summary>Designer or developer?</summary>
-            <p>Designer. I code my own prototypes because testers should poke something real. I'm not applying for developer roles, but I won't hand your developers a mockup that can't exist.</p>
-          </details>
-          <details>
-            <summary>Do you need visa sponsorship?</summary>
-            <p>No. That one's easy.</p>
-          </details>
-          <details>
-            <summary>When can you start?</summary>
-            <p>January 2027, for a 20-week UK placement.</p>
-          </details>
-          <details>
-            <summary>Print to UX? Really?</summary>
-            <p>Really. Print is unforgiving: a typo costs you a whole run. That habit of proofing everything is exactly what usability testing is.</p>
-          </details>
-          <details>
-            <summary>Why accessibility?</summary>
-            <p>Because the people who struggle most with an interface find every problem in it. Design for them and everyone else gets a better product for free.</p>
-          </details>
-          <details>
-            <summary>Is the game actually playable?</summary>
-            <p>Yes. <a href="#games-strip">Find Mum</a> runs in your browser. It's short, I promise.</p>
-          </details>
-        </div>
-      </div>
-    </div>
+  <!-- 4. BEFORE YOU ASK -->
+  <section class="ask container" id="about" aria-labelledby="ask-h">
+    <h2 class="ask__title" id="ask-h">Before<br>you ask</h2>
+    <figure class="ask__photo">
+      <img src="assets/personal/sumit-sky.webp" alt="Sumit looking up at a blue sky with clouds" width="800" height="1067" loading="lazy" decoding="async">
+      <figcaption class="bracket">[ me, thinking about button sizes ]</figcaption>
+    </figure>
+    <ol class="ask__list" role="list">
+      <li><span class="ask__n">01</span><h3>When can you start?</h3><p>January 2027, for a 20-week UK placement. No visa sponsorship needed.</p></li>
+      <li><span class="ask__n">02</span><h3>Designer or developer?</h3><p>Designer. I code my prototypes so testers poke something real, not a pretty picture.</p></li>
+      <li><span class="ask__n">03</span><h3>Print to UX? Really?</h3><p>Print is unforgiving: one typo and the whole run is wasted. Proofing everything is basically usability testing with more ink.</p></li>
+      <li><span class="ask__n">04</span><h3>Why accessibility?</h3><p>The people who struggle most find every problem. Fix it for them and everyone gets a better product.</p></li>
+      <li><span class="ask__n">05</span><h3>Where are you from?</h3><p>Bhaktapur, Nepal. Learned design from YouTube and a BSc in Multimedia Technologies, then from clients. Now in Bristol.</p></li>
+      <li><span class="ask__n">06</span><h3>What are you still bad at?</h3><p>Stopping. There's always one more round of testing I want to run.</p></li>
+    </ol>
   </section>
 
   <!-- 5. CONTACT -->
@@ -367,7 +248,7 @@
       <div>
         <p class="section-kicker">Contact</p>
         <h2 class="contact-loud" id="contact-h">Say hi.</h2>
-        <p class="hand-note contact-aside">I reply faster than my prototypes load.</p>
+        <p class="bracket contact-aside">[ I reply faster than my prototypes load ]</p>
         <a class="contact-email-link" href="mailto:sumitgiri9861@gmail.com">sumitgiri9861@gmail.com</a>
         <p class="section-desc" style="margin-bottom:22px;">
           Available from late January 2027 for a 20-week UK UX placement with no visa sponsorship required. Send a note if your team ships accessible, research-led products.
@@ -519,5 +400,6 @@
 
 <script type="module" src="scripts/exhibition.js"></script>
 <script defer src="scripts/lens.js"></script>
+<script defer src="scripts/home-v4.js"></script>
 </body>
 </html>
