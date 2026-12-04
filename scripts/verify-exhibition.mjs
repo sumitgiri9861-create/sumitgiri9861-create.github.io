@@ -258,16 +258,20 @@ try {
   await evalJs(`document.querySelector('[data-menu-close]')?.click();`);
   await wait(200);
 
-  // Test Phaser 3 Find Mum launch + Skip + Esc
+  // Test Phaser 3 Find Mum launch (poll up to 12s for remote bundle/asset load) + Skip + Esc
   await evalJs(`document.querySelector('[data-game-launch="find-mum"]')?.click();`);
-  await wait(1200);
-  const gameState = await evalJs(`(() => {
-    const dlg = document.getElementById('fm-dialog');
-    const step = document.getElementById('fm-head-step')?.textContent || '';
-    const cap = document.getElementById('fm-cap-text')?.textContent || '';
-    const hasTiles = document.querySelectorAll('.fm-a11y-tile').length > 0;
-    return { open: Boolean(dlg?.open), step, hasCap: cap.length > 0, hasTiles };
-  })()`);
+  let gameState = { open: false, step: '', hasCap: false, hasTiles: false };
+  for (let i = 0; i < 48; i++) {
+    await wait(250);
+    gameState = await evalJs(`(() => {
+      const dlg = document.getElementById('fm-dialog');
+      const step = document.getElementById('fm-head-step')?.textContent || '';
+      const cap = document.getElementById('fm-cap-text')?.textContent || '';
+      const hasTiles = document.querySelectorAll('.fm-a11y-tile').length > 0;
+      return { open: Boolean(dlg?.open), step, hasCap: cap.length > 0, hasTiles };
+    })()`);
+    if (gameState.open && gameState.hasTiles) break;
+  }
   console.log('FIND MUM 1440:', JSON.stringify(gameState));
   if (!gameState.open || !gameState.hasTiles) {
     throw new Error(`Find Mum launch failed: ${JSON.stringify(gameState)}`);
