@@ -45,7 +45,16 @@
 
 ## 3. Production Ship & Live Verification (`https://sumitgiri.com.np/`)
 
-*Updated immediately after Phase 6 `--prod` deploy.*
+- **Merged branch:** `feature/paper-and-paint` -> `main` (`git merge --no-ff`)
+- **Production Deploy ID:** `6b123088cbd96c4d5f363288` (`warm-mochi-10d626`)
+- **Live URL:** https://sumitgiri.com.np/
+- **Post-ship Lighthouse Mobile (`https://sumitgiri.com.np/`):**
+  - Performance: **100** | Accessibility: **100** | Best Practices: **100** | SEO: **100**
+  - LCP: **994 ms** | CLS: **0** | Total byte weight: **772,834 B** (~773 KB)
+- **Live HTTP & Form Verification:**
+  - `GET /`: `HTTP/2 200` with CSP (`img-src 'self' data: blob:`), `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, and no `noindex` tag
+  - `GET /work.html`: `HTTP/2 301` -> `/work/`
+  - `POST /` (`form-name=contact`): `HTTP 200`
 
 ---
 
