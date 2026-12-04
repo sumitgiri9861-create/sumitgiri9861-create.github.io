@@ -1897,7 +1897,7 @@ body:has(.moon) .site-header.is-light .brand-mark-img { filter: none; }
 body:has(.moon) .site-header.is-light { background: rgba(243, 244, 248, 0.97); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
 
 /* ===== v4: loud condensed type, few big ideas, scroll-driven ===== */
-@font-face { font-family: 'Anton'; src: url('../assets/fonts/anton-400.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Anton'; src: url('../assets/fonts/anton-400.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: block; }
 :root { --font-loud: 'Anton', 'Impact', 'Arial Narrow', sans-serif; --red: #E0402A; }
 .bracket { font-family: var(--font-hand); font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ultra); font-weight: 400; margin: 0; }
 a .bracket, a.bracket { text-decoration: none; }
