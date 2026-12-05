@@ -1044,6 +1044,71 @@ function initContactForm() {
   const form = document.getElementById('brief-form');
   const copyMailBtn = document.getElementById('copy-mail-btn');
   const statusEl = document.getElementById('brief-status');
+  const trayEl = document.getElementById('receipt-tray');
+  const slipEl = document.getElementById('receipt-slip');
+  const soundToggle = document.getElementById('receipt-sound-toggle');
+
+  const playReceiptTicks = () => {
+    if (!soundToggle?.checked || getMotionReduced()) return;
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return;
+    try {
+      const ctx = new Ctx();
+      [0, 0.4, 0.8].forEach((offset) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.value = 620;
+        gain.gain.setValueAtTime(0.03, ctx.currentTime + offset);
+        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + offset + 0.045);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + offset);
+        osc.stop(ctx.currentTime + offset + 0.05);
+      });
+    } catch {}
+  };
+
+  const renderReceiptSlip = (topic) => {
+    if (!trayEl || !slipEl) return;
+    const dateStr = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date());
+    slipEl.textContent = '';
+
+    const head = document.createElement('div');
+    head.className = 'receipt-slip__head';
+    head.textContent = 'Message received';
+
+    const rowTopic = document.createElement('div');
+    rowTopic.className = 'receipt-slip__row';
+    const tLbl = document.createElement('span');
+    tLbl.textContent = 'Topic';
+    const tVal = document.createElement('span');
+    tVal.textContent = topic;
+    rowTopic.append(tLbl, tVal);
+
+    const rowDate = document.createElement('div');
+    rowDate.className = 'receipt-slip__row';
+    const dLbl = document.createElement('span');
+    dLbl.textContent = 'Date';
+    const dVal = document.createElement('span');
+    dVal.textContent = dateStr;
+    rowDate.append(dLbl, dVal);
+
+    const reply = document.createElement('div');
+    reply.className = 'receipt-slip__reply';
+    reply.textContent = "I'll reply within 2 days";
+
+    const barcode = document.createElement('div');
+    barcode.className = 'receipt-barcode';
+    barcode.setAttribute('aria-hidden', 'true');
+
+    slipEl.append(head, rowTopic, rowDate, reply, barcode);
+    trayEl.hidden = false;
+    slipEl.classList.remove('is-printing');
+    void slipEl.offsetWidth;
+    if (!getMotionReduced()) slipEl.classList.add('is-printing');
+    playReceiptTicks();
+  };
 
   copyMailBtn?.addEventListener('click', async () => {
     try {
@@ -1071,6 +1136,7 @@ function initContactForm() {
     const submitBtn = form.querySelector('button[type="submit"]');
     const name = String(fd.get('name') || 'Friend').trim();
     const email = String(fd.get('email') || '').trim();
+    const topic = String(fd.get('topic') || 'General').trim();
 
     if (submitBtn) submitBtn.disabled = true;
     if (statusEl) statusEl.textContent = 'Sending inquiry...';
@@ -1084,10 +1150,15 @@ function initContactForm() {
       if (res.ok) {
         form.reset();
         if (statusEl) statusEl.textContent = `Sent — thank you, ${name}. Sumit will reply to ${email || 'your email'}.`;
-      } else if (statusEl) {
-        statusEl.textContent = `Couldn't send. Email me directly at sumitgiri9861@gmail.com.`;
+        renderReceiptSlip(topic);
+      } else {
+        if (trayEl) trayEl.hidden = true;
+        if (slipEl) slipEl.textContent = '';
+        if (statusEl) statusEl.textContent = `Couldn't send. Email me directly at sumitgiri9861@gmail.com.`;
       }
     } catch {
+      if (trayEl) trayEl.hidden = true;
+      if (slipEl) slipEl.textContent = '';
       if (statusEl) statusEl.textContent = `Couldn't send. Email me directly at sumitgiri9861@gmail.com.`;
     } finally {
       if (submitBtn) submitBtn.disabled = false;
@@ -1569,6 +1640,27 @@ function initMiniGames() {
   });
 }
 
+function initTactileButtons() {
+  document.querySelectorAll('.btn-tactile').forEach((btn) => {
+    btn.addEventListener('keydown', (e) => {
+      if (e.key === ' ') {
+        e.preventDefault();
+        if (!getMotionReduced()) btn.classList.add('is-pressed');
+      } else if (e.key === 'Enter' && !getMotionReduced()) {
+        btn.classList.add('is-pressed');
+        setTimeout(() => btn.classList.remove('is-pressed'), 140);
+      }
+    });
+    btn.addEventListener('keyup', (e) => {
+      if (e.key === ' ') {
+        btn.classList.remove('is-pressed');
+        btn.click();
+      }
+    });
+    btn.addEventListener('blur', () => btn.classList.remove('is-pressed'));
+  });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   initFullscreenMenu();
   const tracker = createEggTracker();
@@ -1586,6 +1678,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initCaseStudyInteractive(viewer);
   initArchiveCatalog(viewer);
   initContactForm();
+  initTactileButtons();
   initRevealObserver();
   initMagneticCta();
   initLiveClock();

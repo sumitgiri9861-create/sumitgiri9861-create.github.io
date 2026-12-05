@@ -9,6 +9,10 @@
   const fixBtn = root.querySelector('[data-lens-fix]');
   const link = root.querySelector('[data-lens-link]');
   const modeBtns = Array.from(root.querySelectorAll('[data-lens]'));
+  const dialWrap = root.querySelector('[data-lens-dial]');
+  const dialInput = root.querySelector('#lens-dial-input');
+  const dialVal = root.querySelector('[data-lens-dial-val]');
+  const captionItems = Array.from(root.querySelectorAll('.lens-captions li'));
   const original = Array.from(tiles.children);
   let timers = [];
 
@@ -59,13 +63,55 @@
     items.slice(0, shift).forEach((li) => tiles.appendChild(li));
   }
 
-  function render(view, fixed) {
+  function syncDial(val) {
+    const n = Math.max(0, Math.min(10, Number(val) || 0));
+    if (dialInput) dialInput.value = String(n);
+    if (dialVal) dialVal.textContent = `noise ${n} of 10`;
+    if (dialWrap) dialWrap.style.setProperty('--dial-angle', `${-135 + (n / 10) * 270}deg`);
+    screen.style.setProperty('--noise-level', (n / 10).toFixed(2));
+  }
+
+  function applyCaptionDensity(level) {
+    if (!captionItems.length) return;
+    if (level === null) {
+      captionItems.forEach((li) => { li.hidden = false; });
+      return;
+    }
+    const maxVisible = Math.max(2, Math.ceil((level / 10) * captionItems.length));
+    let shown = 0;
+    captionItems.forEach((li) => {
+      if (li.dataset.priority === 'high') {
+        li.hidden = false;
+        shown++;
+      }
+    });
+    captionItems.forEach((li) => {
+      if (li.dataset.priority === 'high') return;
+      if (shown < maxVisible) {
+        li.hidden = false;
+        shown++;
+      } else {
+        li.hidden = true;
+      }
+    });
+  }
+
+  function render(view, fixed, dialLevel = null) {
     clearTimers();
     restoreTiles();
     const cfg = VIEWS[view];
     screen.dataset.view = view;
     screen.dataset.fixed = String(fixed);
     modeBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lens === view)));
+
+    if (view === 'street') {
+      const targetLevel = dialLevel !== null ? dialLevel : (fixed ? 2 : 7);
+      syncDial(targetLevel);
+      applyCaptionDensity(dialLevel !== null ? dialLevel : null);
+    } else {
+      syncDial(0);
+      applyCaptionDensity(null);
+    }
 
     if (view === 'normal') {
       note.textContent = cfg.problem;
@@ -105,6 +151,19 @@
   fixBtn.addEventListener('click', () => {
     isFixed = !isFixed;
     render(current, isFixed);
+  });
+
+  dialInput?.addEventListener('input', () => {
+    const val = Number(dialInput.value);
+    if (val === 0) {
+      current = 'normal';
+      isFixed = false;
+      render('normal', false, 0);
+    } else {
+      current = 'street';
+      isFixed = val <= 2;
+      render('street', isFixed, val);
+    }
   });
 
   root.addEventListener('keydown', (e) => {

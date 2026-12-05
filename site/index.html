@@ -83,8 +83,8 @@
       <div class="moon__reveal">
         <p class="moon__line">I design screens, <em>then test them with the people who&rsquo;ll use them.</em></p>
         <div class="hero-cta-row">
-          <a class="btn btn--primary" href="#projects">See the work</a>
-          <a class="btn btn--ghost" href="assets/cv/Sumit-Raj-Giri-CV.pdf?v=20261204" target="_blank" rel="noopener noreferrer">Download CV (PDF)</a>
+          <a class="btn btn--primary btn-tactile" href="#projects">See the work</a>
+          <a class="btn btn--ghost btn-tactile" href="assets/cv/Sumit-Raj-Giri-CV.pdf?v=20261204" target="_blank" rel="noopener noreferrer">Download CV (PDF)</a>
         </div>
       </div>
     </div>
@@ -185,6 +185,7 @@
     <div class="lens-body">
       <div class="lens-screen" data-view="normal" data-fixed="false" aria-hidden="true">
         <div class="lens-device">
+          <div class="lens-waves" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
           <div class="lens-status lens-status--home"><strong>Good morning, Aisha</strong><span>Friday 1:30pm · You are at home</span></div>
           <div class="lens-status lens-status--street"><strong>Walking to the bus stop</strong><span>Your phone is describing the street</span></div>
           <div class="lens-home lens-home--top">HOME</div>
@@ -211,6 +212,14 @@
 
       <div class="lens-explain">
         <p class="lens-note" aria-live="polite" data-lens-note>Normal view. Pick one of the other views to see the problem it simulates.</p>
+        <div class="lens-dial" data-lens-dial>
+          <div class="lens-dial__knob" aria-hidden="true"><span class="lens-dial__pip"></span></div>
+          <input class="lens-dial__input" id="lens-dial-input" type="range" min="0" max="10" step="1" value="0" aria-label="Street noise level">
+          <label for="lens-dial-input" class="lens-dial__meta">
+            <span class="lens-dial__name">Street noise dial</span>
+            <strong class="lens-dial__val" data-lens-dial-val>noise 0 of 10</strong>
+          </label>
+        </div>
         <button class="btn btn--primary lens-fix" type="button" data-lens-fix hidden>Fix it</button>
         <a class="lens-link" data-lens-link href="case-studies/homescreen/" hidden>Read the case study</a>
       </div>
@@ -246,7 +255,7 @@
         </p>
         <div class="hero-cta-row">
           <button class="pill-btn" type="button" id="copy-mail-btn">Copy email</button>
-          <a class="pill-btn" href="assets/cv/Sumit-Raj-Giri-CV.pdf?v=20261204" target="_blank" rel="noopener noreferrer">Download CV (PDF)</a>
+          <a class="pill-btn btn-tactile" href="assets/cv/Sumit-Raj-Giri-CV.pdf?v=20261204" target="_blank" rel="noopener noreferrer">Download CV (PDF)</a>
           <a class="pill-btn" href="https://www.linkedin.com/in/sumitrajgiri" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         </div>
       </div>
@@ -283,7 +292,16 @@
         </div>
         <div class="brief-field--full" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
           <p class="brief-status" id="brief-status" role="status" aria-live="polite"></p>
-          <button class="btn btn--primary" type="submit" id="magnetic-submit-btn">Send message</button>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:14px;">
+            <label class="receipt-sound"><input type="checkbox" id="receipt-sound-toggle"><span>Tick sound</span></label>
+            <button class="btn btn--primary" type="submit" id="magnetic-submit-btn">Send message</button>
+          </div>
+        </div>
+        <div class="brief-field--full receipt-tray" id="receipt-tray" hidden>
+          <div class="receipt-slot" aria-hidden="true"></div>
+          <div class="receipt-viewport">
+            <div class="receipt-slip" id="receipt-slip" role="status" aria-live="polite"></div>
+          </div>
         </div>
       </form>
     </div>
