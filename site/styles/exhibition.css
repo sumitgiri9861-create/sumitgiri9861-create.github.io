@@ -2365,3 +2365,10 @@ html:not([data-motion="reduce"]) .receipt-slip.is-printing {
     transform: none;
   }
 }
+
+/* Polish: hero labels stay legible where they cross the white disc (phones) */
+@media (max-width: 700px) {
+  .moon__meta, a.moon__scroll { display: inline-block; width: auto; padding: 4px 7px; background: var(--night); text-shadow: none; line-height: 1.5; }
+}
+/* Polish: every in-page target clears the fixed header */
+main > section[id] { scroll-margin-top: 84px; }

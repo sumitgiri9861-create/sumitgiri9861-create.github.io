@@ -1054,6 +1054,7 @@ function initContactForm() {
     if (!Ctx) return;
     try {
       const ctx = new Ctx();
+      setTimeout(() => ctx.close().catch(() => {}), 1200);
       [0, 0.4, 0.8].forEach((offset) => {
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
@@ -1149,7 +1150,7 @@ function initContactForm() {
       });
       if (res.ok) {
         form.reset();
-        if (statusEl) statusEl.textContent = `Sent — thank you, ${name}. Sumit will reply to ${email || 'your email'}.`;
+        if (statusEl) statusEl.textContent = `Sent. Thank you, ${name}. Sumit will reply to ${email || 'your email'}.`;
         renderReceiptSlip(topic);
       } else {
         if (trayEl) trayEl.hidden = true;
@@ -1642,8 +1643,10 @@ function initMiniGames() {
 
 function initTactileButtons() {
   document.querySelectorAll('.btn-tactile').forEach((btn) => {
+    // Links keep native keyboard behaviour (Enter only); Space-to-press is for real buttons.
+    const isButton = btn.tagName === 'BUTTON';
     btn.addEventListener('keydown', (e) => {
-      if (e.key === ' ') {
+      if (e.key === ' ' && isButton) {
         e.preventDefault();
         if (!getMotionReduced()) btn.classList.add('is-pressed');
       } else if (e.key === 'Enter' && !getMotionReduced()) {
@@ -1652,7 +1655,7 @@ function initTactileButtons() {
       }
     });
     btn.addEventListener('keyup', (e) => {
-      if (e.key === ' ') {
+      if (e.key === ' ' && isButton && btn.classList.contains('is-pressed')) {
         btn.classList.remove('is-pressed');
         btn.click();
       }
