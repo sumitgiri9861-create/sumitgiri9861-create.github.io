@@ -6,3 +6,4 @@ node_modules/
 .DS_Store
 .planning/
 .claude/settings.local.json
+_local/
