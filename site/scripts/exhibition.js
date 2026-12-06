@@ -1262,6 +1262,7 @@ async function launchPortfolioGame(gameId, triggerEl) {
 
 function initDarkChoreography() {
   document.getElementById('back-to-top-btn')?.addEventListener('click', () => {
+    if (window.__lenis && !getMotionReduced()) { window.__lenis.scrollTo(0, { force: true }); return; }
     window.scrollTo({ top: 0, behavior: getMotionReduced() ? 'instant' : 'smooth' });
   });
 
@@ -1270,10 +1271,28 @@ function initDarkChoreography() {
   // Lenis smooth scroll (disabled under prefers-reduced-motion & paused while modals/menu open)
   let lenis = null;
   if (window.Lenis) {
+    // Lower lerp = longer glide after the wheel stops (momentum). Touch keeps the native feel.
     lenis = new window.Lenis({
-      lerp: 0.14,
+      lerp: 0.085,
       smoothWheel: true,
       wheelMultiplier: 1,
+      syncTouch: false,
+    });
+    window.__lenis = lenis;
+    // Same-page anchor links glide with Lenis and land below the sticky header.
+    document.addEventListener('click', (e) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const a = e.target.closest?.('a[href*="#"]');
+      if (!a || a.classList.contains('skip-link')) return;
+      const url = new URL(a.href, window.location.href);
+      if (url.pathname !== window.location.pathname || url.origin !== window.location.origin || !url.hash) return;
+      const target = document.getElementById(decodeURIComponent(url.hash.slice(1)));
+      if (!target) return;
+      e.preventDefault();
+      lenis.scrollTo(target, { offset: -84, force: true });
+      history.pushState(null, '', url.hash);
+      if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+      target.focus({ preventScroll: true });
     });
     if (window.ScrollTrigger) {
       lenis.on('scroll', window.ScrollTrigger.update);
@@ -1472,7 +1491,8 @@ function initCommandPalette() {
       window.location.href = assetUrl(`index.html#${id}`);
       return;
     }
-    el.scrollIntoView({ behavior: getMotionReduced() ? 'instant' : 'smooth' });
+    if (window.__lenis && !getMotionReduced()) window.__lenis.scrollTo(el, { offset: -84, force: true });
+    else el.scrollIntoView({ behavior: getMotionReduced() ? 'instant' : 'smooth' });
   };
 
   const COMMANDS = [
