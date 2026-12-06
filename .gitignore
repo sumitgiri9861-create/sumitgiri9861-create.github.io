@@ -4,3 +4,5 @@
 source-media/
 node_modules/
 .DS_Store
+.planning/
+.claude/settings.local.json
