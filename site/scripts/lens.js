@@ -10,6 +10,7 @@
   const link = root.querySelector('[data-lens-link]');
   const modeBtns = Array.from(root.querySelectorAll('[data-lens]'));
   const dialWrap = root.querySelector('[data-lens-dial]');
+  const dialKnob = root.querySelector('[data-lens-knob]');
   const dialInput = root.querySelector('#lens-dial-input');
   const dialVal = root.querySelector('[data-lens-dial-val]');
   const captionItems = Array.from(root.querySelectorAll('.lens-captions li'));
@@ -64,10 +65,14 @@
   }
 
   function syncDial(val) {
-    const n = Math.max(0, Math.min(10, Number(val) || 0));
+    const n = Math.max(0, Math.min(10, Math.round(Number(val) || 0)));
     if (dialInput) dialInput.value = String(n);
-    if (dialVal) dialVal.textContent = `noise ${n} of 10`;
-    if (dialWrap) dialWrap.style.setProperty('--dial-angle', `${-135 + (n / 10) * 270}deg`);
+    if (dialVal) dialVal.textContent = `${n} / 10`;
+    if (dialWrap) {
+      dialWrap.style.setProperty('--dial-angle', `${-135 + (n / 10) * 270}deg`);
+      dialWrap.style.setProperty('--dial-pct', `${n * 10}%`);
+      dialWrap.classList.toggle('is-active', n > 0);
+    }
     screen.style.setProperty('--noise-level', (n / 10).toFixed(2));
   }
 
@@ -153,8 +158,8 @@
     render(current, isFixed);
   });
 
-  dialInput?.addEventListener('input', () => {
-    const val = Number(dialInput.value);
+  const applyDialValue = (raw) => {
+    const val = Math.max(0, Math.min(10, Math.round(Number(raw) || 0)));
     if (val === 0) {
       current = 'normal';
       isFixed = false;
@@ -164,7 +169,52 @@
       isFixed = val <= 2;
       render('street', isFixed, val);
     }
-  });
+  };
+
+  dialInput?.addEventListener('input', () => applyDialValue(dialInput.value));
+
+  // Tactile vertical/rotary drag & wheel support on the dial knob itself
+  if (dialKnob && dialInput) {
+    let dragging = false;
+    let startY = 0;
+    let startVal = 0;
+
+    dialKnob.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0) return;
+      dragging = true;
+      startY = e.clientY;
+      startVal = Number(dialInput.value) || 0;
+      dialKnob.classList.add('is-dragging');
+      dialKnob.setPointerCapture?.(e.pointerId);
+      e.preventDefault();
+    });
+
+    dialKnob.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      const dy = startY - e.clientY; // drag up = louder, down = quieter
+      const next = Math.max(0, Math.min(10, Math.round(startVal + dy / 14)));
+      if (next !== Number(dialInput.value)) applyDialValue(next);
+    });
+
+    const endDrag = (e) => {
+      if (!dragging) return;
+      dragging = false;
+      dialKnob.classList.remove('is-dragging');
+      if (Math.abs(startY - e.clientY) < 4) {
+        // Simple click steps through 0 -> 4 -> 7 -> 10 -> 0 cleanly
+        const cur = Number(dialInput.value) || 0;
+        const step = cur < 4 ? 4 : cur < 7 ? 7 : cur < 10 ? 10 : 0;
+        applyDialValue(step);
+      }
+    };
+    dialKnob.addEventListener('pointerup', endDrag);
+    dialKnob.addEventListener('pointercancel', endDrag);
+    dialKnob.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      const cur = Number(dialInput.value) || 0;
+      applyDialValue(cur + (e.deltaY < 0 ? 1 : -1));
+    }, { passive: false });
+  }
 
   root.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && current !== 'normal') {

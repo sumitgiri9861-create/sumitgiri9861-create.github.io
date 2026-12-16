@@ -216,12 +216,20 @@
       <div class="lens-explain">
         <p class="lens-note" aria-live="polite" data-lens-note>Normal view. Pick one of the other views to see the problem it simulates.</p>
         <div class="lens-dial" data-lens-dial>
-          <div class="lens-dial__knob" aria-hidden="true"><span class="lens-dial__pip"></span></div>
-          <input class="lens-dial__input" id="lens-dial-input" type="range" min="0" max="10" step="1" value="0" aria-label="Street noise level">
-          <label for="lens-dial-input" class="lens-dial__meta">
-            <span class="lens-dial__name">Street noise dial</span>
-            <strong class="lens-dial__val" data-lens-dial-val>noise 0 of 10</strong>
-          </label>
+          <div class="lens-dial__well" data-lens-knob aria-hidden="true" title="Drag up or down to turn dial">
+            <div class="lens-dial__ticks">
+              <span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <div class="lens-dial__cap"><span class="lens-dial__pip"></span></div>
+          </div>
+          <div class="lens-dial__meta">
+            <label for="lens-dial-input" class="lens-dial__head">
+              <span class="lens-dial__name">Street noise</span>
+              <strong class="lens-dial__val" data-lens-dial-val>0 / 10</strong>
+            </label>
+            <input class="lens-dial__input" id="lens-dial-input" type="range" min="0" max="10" step="1" value="0" aria-label="Street noise level">
+          </div>
         </div>
         <button class="btn btn--primary lens-fix" type="button" data-lens-fix hidden>Fix it</button>
         <a class="lens-link" data-lens-link href="case-studies/homescreen/" hidden>Read the case study</a>

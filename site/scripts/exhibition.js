@@ -955,6 +955,31 @@ function initCaseStudyInteractive(viewer) {
       }, btn);
     })
   );
+
+  // Looping showcase videos on case studies (respect reduced motion + accessible pause/play)
+  document.querySelectorAll('[data-loop-video]').forEach((vid) => {
+    const plate = vid.closest('.cs-plate');
+    const toggle = plate?.querySelector('[data-loop-toggle]');
+    const syncBtn = () => {
+      if (!toggle) return;
+      const paused = vid.paused;
+      toggle.setAttribute('aria-pressed', String(paused));
+      toggle.textContent = paused ? 'Play loop' : 'Pause loop';
+    };
+    if (getMotionReduced()) {
+      vid.removeAttribute('autoplay');
+      vid.pause();
+    } else {
+      vid.play().catch(() => {});
+    }
+    syncBtn();
+    vid.addEventListener('play', syncBtn);
+    vid.addEventListener('pause', syncBtn);
+    toggle?.addEventListener('click', () => {
+      if (vid.paused) vid.play().catch(() => {});
+      else vid.pause();
+    });
+  });
 }
 
 /* --------------------------------------------------------------------------
@@ -1299,7 +1324,7 @@ function initDarkChoreography() {
   if (window.Lenis) {
     // Lower lerp = longer glide after the wheel stops (momentum). Touch keeps the native feel.
     lenis = new window.Lenis({
-      lerp: 0.085,
+      lerp: 0.18,
       smoothWheel: true,
       wheelMultiplier: 1,
       syncTouch: false,

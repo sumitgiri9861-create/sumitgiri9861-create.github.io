@@ -1653,8 +1653,8 @@ html:not([data-motion="reduce"]) .lens-mode:active { transform: scale(0.97); }
 .lens-screen[data-view="tablet"][data-fixed="false"] .lens-home--top { display: block; }
 .lens-screen[data-view="tablet"][data-fixed="false"] .lens-home--bottom { display: none; }
 
-/* Low vision: rough blur + faded text, then AAA fix */
-.lens-screen[data-view="vision"][data-fixed="false"] .lens-device { filter: blur(1.6px) contrast(0.35) brightness(1.15); }
+/* Low vision: gentle blur + weak contrast, then AAA fix */
+.lens-screen[data-view="vision"][data-fixed="false"] .lens-device { filter: blur(0.95px) contrast(0.45) brightness(1.08); }
 .lens-screen[data-view="vision"][data-fixed="false"] .lens-tiles li { font-size: 12px; font-weight: 400; }
 .lens-screen[data-view="vision"][data-fixed="true"] .lens-device { color: #000; }
 .lens-screen[data-view="vision"][data-fixed="true"] .lens-tiles li { font-size: 19px; background: #fff; border: 2px solid #000; }
@@ -2060,12 +2060,12 @@ html[data-motion="reduce"] .deck__card { transform: none; }
 .dot-cursor { position: fixed; inset: 0; z-index: 2147483000; pointer-events: none; opacity: 0; transition: opacity 200ms var(--ease); }
 .dot-cursor.is-visible { opacity: 1; }
 .dot-cursor__dot, .dot-cursor__trail { position: absolute; left: 0; top: 0; border-radius: 50%; background: #fff; will-change: transform; }
-.dot-cursor__dot { width: 12px; height: 12px; margin: -6px 0 0 -6px; box-shadow: 0 0 0 1px rgba(4, 3, 43, 0.25), 0 0 14px rgba(255, 255, 255, 0.55); transition: width 220ms var(--ease), height 220ms var(--ease), margin 220ms var(--ease), background-color 200ms var(--ease), box-shadow 220ms var(--ease); }
-.dot-cursor__trail { width: calc(10px * var(--k)); height: calc(10px * var(--k)); margin: calc(-5px * var(--k)) 0 0 calc(-5px * var(--k)); opacity: calc(0.5 * var(--k)); transition: background-color 200ms var(--ease); }
+.dot-cursor__dot { width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; box-shadow: 0 0 0 1px rgba(4, 3, 43, 0.28); transition: width 160ms var(--ease), height 160ms var(--ease), margin 160ms var(--ease), background-color 160ms var(--ease), box-shadow 160ms var(--ease); }
+.dot-cursor__trail { display: none; }
 .dot-cursor.is-on-light .dot-cursor__dot, .dot-cursor.is-on-light .dot-cursor__trail { background: var(--ultra); }
-.dot-cursor.is-on-light .dot-cursor__dot { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.6), 0 0 14px rgba(22, 48, 201, 0.35); }
-.dot-cursor.is-hot .dot-cursor__dot { width: 34px; height: 34px; margin: -17px 0 0 -17px; background: rgba(255, 255, 255, 0.28); box-shadow: 0 0 0 2px #fff, 0 0 22px rgba(255, 255, 255, 0.7); }
-.dot-cursor.is-hot.is-on-light .dot-cursor__dot { background: rgba(22, 48, 201, 0.14); box-shadow: 0 0 0 2px var(--ultra), 0 0 18px rgba(22, 48, 201, 0.35); }
+.dot-cursor.is-on-light .dot-cursor__dot { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.65); }
+.dot-cursor.is-hot .dot-cursor__dot { width: 28px; height: 28px; margin: -14px 0 0 -14px; background: transparent; box-shadow: 0 0 0 1.5px #fff; }
+.dot-cursor.is-hot.is-on-light .dot-cursor__dot { background: transparent; box-shadow: 0 0 0 1.5px var(--ultra); }
 .dot-cursor.is-down .dot-cursor__dot { width: 8px; height: 8px; margin: -4px 0 0 -4px; }
 html.has-dot-cursor, html.has-dot-cursor * { cursor: none !important; }
 html.has-dot-cursor input, html.has-dot-cursor textarea, html.has-dot-cursor [contenteditable] { cursor: text !important; }
@@ -2083,8 +2083,8 @@ html.has-dot-cursor .project-cursor { display: none !important; }
 .ask__photo.is-live img { filter: grayscale(1) contrast(1.05); transition: filter 1400ms var(--ease); }
 .ask__photo.is-live.is-in img { filter: none; }
 
-/* Home section reveals: fade in and grow */
-.grow-in { opacity: 0; transform: translate3d(0, 28px, 0) scale(0.94); transition: opacity 900ms cubic-bezier(0.22, 1, 0.36, 1), transform 1100ms cubic-bezier(0.22, 1, 0.36, 1); }
+/* Home section reveals: crisp settle without lag */
+.grow-in { opacity: 0; transform: translate3d(0, 14px, 0); transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1), transform 460ms cubic-bezier(0.22, 1, 0.36, 1); }
 .grow-in.is-in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .grow-in { opacity: 1; transform: none; transition: none; } }
 :root[data-motion="reduce"] .grow-in { opacity: 1; transform: none; transition: none; }
@@ -2201,50 +2201,104 @@ html:not([data-motion="reduce"]) .btn-tactile.is-pressed {
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 14px;
-  padding: 8px 14px 8px 8px;
-  border: 1px solid rgba(10, 13, 36, 0.16);
+  gap: 16px;
+  padding: 12px 18px 12px 14px;
+  border: 1px solid var(--line-strong);
   background: #fff;
+  transition: border-color 180ms var(--ease);
 }
-.lens-dial__knob {
+.lens-dial.is-active { border-color: var(--ultra); }
+.lens-dial__well {
   position: relative;
-  width: 56px;
-  height: 56px;
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  cursor: ns-resize;
+  touch-action: none;
+  user-select: none;
+}
+.lens-dial__well.is-dragging { cursor: grabbing; }
+.lens-dial__ticks {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.lens-dial__ticks span {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 2px;
+  height: 5px;
+  margin-left: -1px;
+  background: rgba(10, 13, 36, 0.28);
+  transform-origin: 50% 32px;
+}
+.lens-dial__ticks span:nth-child(1)  { transform: rotate(-135deg); }
+.lens-dial__ticks span:nth-child(2)  { transform: rotate(-108deg); }
+.lens-dial__ticks span:nth-child(3)  { transform: rotate(-81deg); }
+.lens-dial__ticks span:nth-child(4)  { transform: rotate(-54deg); }
+.lens-dial__ticks span:nth-child(5)  { transform: rotate(-27deg); }
+.lens-dial__ticks span:nth-child(6)  { transform: rotate(0deg); background: var(--ink); }
+.lens-dial__ticks span:nth-child(7)  { transform: rotate(27deg); }
+.lens-dial__ticks span:nth-child(8)  { transform: rotate(54deg); }
+.lens-dial__ticks span:nth-child(9)  { transform: rotate(81deg); }
+.lens-dial__ticks span:nth-child(10) { transform: rotate(108deg); }
+.lens-dial__ticks span:nth-child(11) { transform: rotate(135deg); background: var(--ultra); }
+.lens-dial__cap {
+  position: relative;
+  width: 46px;
+  height: 46px;
   border-radius: 50%;
   background: var(--paper);
   border: 2px solid var(--ink);
-  box-shadow: 0 3px 0 var(--ink);
-  flex: none;
-  transform: rotate(var(--dial-angle, -135deg));
-  transition: transform 140ms var(--ease);
+  box-shadow: 0 2px 0 var(--ink);
+  display: grid;
+  place-items: center;
 }
 .lens-dial__pip {
   position: absolute;
+  inset: 0;
+  transform: rotate(var(--dial-angle, -135deg));
+  transition: transform 120ms var(--ease);
+}
+.lens-dial__pip::after {
+  content: '';
+  position: absolute;
   left: 50%;
-  top: 7px;
+  top: 5px;
   width: 4px;
-  height: 14px;
+  height: 12px;
   margin-left: -2px;
   border-radius: 2px;
   background: var(--ultra);
 }
-.lens-dial__input {
-  position: absolute;
-  left: 8px;
-  top: 8px;
-  width: 56px;
-  height: 56px;
-  margin: 0;
-  opacity: 0;
+.lens-dial__meta {
+  display: grid;
+  gap: 8px;
+  min-width: 170px;
+}
+.lens-dial__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
   cursor: pointer;
 }
-.lens-dial:has(.lens-dial__input:focus-visible) .lens-dial__knob {
+.lens-dial__name { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2); }
+.lens-dial__val { font-family: var(--font-mono); font-size: 13px; color: var(--ultra); font-variant-numeric: tabular-nums; }
+.lens-dial__input {
+  width: 100%;
+  min-height: 24px;
+  margin: 0;
+  accent-color: var(--ultra);
+  cursor: pointer;
+}
+.lens-dial:has(.lens-dial__input:focus-visible) .lens-dial__cap {
   outline: 3px solid var(--ultra);
   outline-offset: 4px;
 }
-.lens-dial__meta { display: grid; gap: 2px; cursor: pointer; }
-.lens-dial__name { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2); }
-.lens-dial__val { font-family: var(--font-mono); font-size: 14px; color: var(--ink); }
 
 /* Contact form receipt slip */
 .receipt-sound {
@@ -2330,14 +2384,14 @@ html:not([data-motion="reduce"]) .receipt-slip.is-printing {
 
 @media (prefers-reduced-motion: reduce) {
   .btn-tactile,
-  .lens-dial__knob,
+  .lens-dial__pip,
   .lens-waves span { transition: none; }
   .btn-tactile:active,
   .btn-tactile.is-pressed { transform: none; }
   .receipt-slip.is-printing { animation: none; transform: none; }
 }
 :root[data-motion="reduce"] .btn-tactile,
-:root[data-motion="reduce"] .lens-dial__knob,
+:root[data-motion="reduce"] .lens-dial__pip,
 :root[data-motion="reduce"] .lens-waves span { transition: none; }
 :root[data-motion="reduce"] .btn-tactile:active,
 :root[data-motion="reduce"] .btn-tactile.is-pressed { transform: none; }
@@ -2544,7 +2598,8 @@ html.has-dot-cursor:has(dialog[open]) .viewer-stage img.is-zoomed {
   border-color: rgba(10, 13, 36, 0.25);
 }
 .cs-plate__frame--flush { padding: 0; }
-.cs-plate__frame img {
+.cs-plate__frame img,
+.cs-plate__frame .cs-loop-video {
   display: block;
   width: 100%;
   height: auto;

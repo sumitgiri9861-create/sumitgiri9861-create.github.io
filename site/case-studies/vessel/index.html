@@ -106,12 +106,17 @@
     </div>
 
     <figure class="cs-plate" style="margin-top:0;">
-      <div class="cs-plate__frame cs-plate__frame--flush cs-hero-frame vt-vessel" data-tint="teal" style="margin-bottom:0;aspect-ratio:auto;">
-        <img src="../../assets/ux/vessel-hero.webp" alt="Low-poly mountain and pine tree terrain inside the VESSEL Unity VR world" width="1226" height="558">
+      <div class="cs-plate__frame cs-plate__frame--flush cs-plate__frame--dark cs-hero-frame vt-vessel" data-tint="teal" style="margin-bottom:0;aspect-ratio:auto;">
+        <video class="cs-loop-video" data-loop-video autoplay muted loop playsinline preload="metadata" poster="../../assets/ux/vessel-hero.webp" width="1216" height="560" aria-label="Looping walkthrough of the VESSEL Unity VR world showing the mountain terrain, floating object library, four-step placement sequence, and post-test blue selection highlight">
+          <source src="../../assets/video/vessel-loop.mp4" type="video/mp4">
+        </video>
       </div>
       <div class="cs-plate__bar">
-        <figcaption>In-headset Unity view of VESSEL: open low-poly alpine terrain with reactive snow heights, built for unhurried exploration on Meta Quest 2.</figcaption>
-        <button class="cs-zoom-btn" type="button" data-ux-inspect="../../assets/ux/vessel-hero.webp" data-ux-folio="01" data-ux-title="VESSEL: Low-poly alpine Unity world" data-ux-note="Direct-entry VR environment with zero scores, timers, or forced tutorials.">View full-size &nearr;</button>
+        <figcaption>Looping in-headset walkthrough across the Unity alpine world, floating object library, placement flow, and post-test blue selection highlight.</figcaption>
+        <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;">
+          <button class="cs-zoom-btn" type="button" data-loop-toggle aria-pressed="false">Pause loop</button>
+          <button class="cs-zoom-btn" type="button" data-ux-inspect="../../assets/ux/vessel-hero.webp" data-ux-folio="01" data-ux-title="VESSEL: Low-poly alpine Unity world" data-ux-note="Direct-entry VR environment with zero scores, timers, or forced tutorials.">View still &nearr;</button>
+        </div>
       </div>
     </figure>
   </section>

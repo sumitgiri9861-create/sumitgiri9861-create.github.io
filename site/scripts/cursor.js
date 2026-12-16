@@ -12,7 +12,7 @@
   const wrap = document.createElement('div');
   wrap.className = 'dot-cursor';
   wrap.setAttribute('aria-hidden', 'true');
-  const TRAIL = reduced() ? 0 : 5;
+  const TRAIL = 0;
   const trail = [];
   for (let i = 0; i < TRAIL; i++) {
     const t = document.createElement('span');
@@ -67,10 +67,10 @@
   const frame = (t) => {
     raf = 0;
     if (syncDialog()) return;
-    dx += (mx - dx) * 0.55;
-    dy += (my - dy) * 0.55;
+    dx += (mx - dx) * 0.82;
+    dy += (my - dy) * 0.82;
     dot.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
-    let px = dx, py = dy, moving = Math.abs(mx - dx) + Math.abs(my - dy) > 0.3;
+    let px = dx, py = dy, moving = Math.abs(mx - dx) + Math.abs(my - dy) > 0.2;
     trail.forEach((p) => {
       p.x += (px - p.x) * 0.5;
       p.y += (py - p.y) * 0.5;
