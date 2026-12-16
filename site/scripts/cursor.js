@@ -45,7 +45,19 @@
     return true;
   };
 
+  const syncDialog = () => {
+    const hasOpen = Boolean(document.querySelector('dialog[open]'));
+    root.classList.toggle('has-open-dialog', hasOpen);
+    if (hasOpen) wrap.classList.remove('is-visible');
+    else if (seen) wrap.classList.add('is-visible');
+    return hasOpen;
+  };
+
+  const mo = new MutationObserver(syncDialog);
+  mo.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['open'] });
+
   const sample = () => {
+    if (syncDialog()) return;
     const el = document.elementFromPoint(mx, my);
     if (!el) return;
     wrap.classList.toggle('is-on-light', isLight(el));
@@ -54,6 +66,7 @@
 
   const frame = (t) => {
     raf = 0;
+    if (syncDialog()) return;
     dx += (mx - dx) * 0.55;
     dy += (my - dy) * 0.55;
     dot.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
@@ -73,6 +86,11 @@
   addEventListener('pointermove', (e) => {
     if (e.pointerType && e.pointerType !== 'mouse') return;
     mx = e.clientX; my = e.clientY;
+    if (syncDialog()) {
+      dx = mx; dy = my;
+      trail.forEach((p) => { p.x = mx; p.y = my; });
+      return;
+    }
     if (!seen) {
       seen = true;
       dx = mx; dy = my;
@@ -83,7 +101,8 @@
   }, { passive: true });
   addEventListener('scroll', () => { last = 0; kick(); }, { passive: true });
   document.addEventListener('pointerleave', () => wrap.classList.remove('is-visible'));
-  document.addEventListener('pointerenter', () => { if (seen) wrap.classList.add('is-visible'); });
+  document.addEventListener('pointerenter', () => { if (seen && !syncDialog()) wrap.classList.add('is-visible'); });
   addEventListener('pointerdown', () => wrap.classList.add('is-down'));
   addEventListener('pointerup', () => wrap.classList.remove('is-down'));
+  syncDialog();
 })();

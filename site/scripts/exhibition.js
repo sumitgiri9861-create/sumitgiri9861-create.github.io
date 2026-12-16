@@ -57,7 +57,7 @@ function initMotionToggle(markEgg) {
 }
 const assetUrl = (p) => {
   if (!p) return '';
-  if (p.startsWith('http') || p.startsWith('data:') || p.startsWith('/')) return p;
+  if (p.startsWith('http') || p.startsWith('data:') || p.startsWith('/') || p.startsWith('.')) return p;
   return `${ROOT}${p}`;
 };
 const rootSrcset = (w) => {
@@ -131,8 +131,34 @@ function markNoop() {}
    Unified Uncropped Lightbox Viewer (#media-viewer)
    -------------------------------------------------------------------------- */
 function initMediaViewer() {
-  const dlg = document.getElementById('media-viewer');
-  if (!dlg) return null;
+  let dlg = document.getElementById('media-viewer');
+  if (!dlg) {
+    dlg = document.createElement('dialog');
+    dlg.id = 'media-viewer';
+    dlg.className = 'media-viewer';
+    dlg.setAttribute('aria-labelledby', 'mv-title');
+    dlg.innerHTML = `
+      <div class="viewer-bar">
+        <div style="display:flex;align-items:baseline;gap:12px;min-width:0;">
+          <span class="mono" id="mv-folio" style="color:var(--navy-muted);font-size:13px;">01 / 01</span>
+          <strong id="mv-title" style="font-size:16px;color:var(--paper);">Image preview</strong>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+          <button class="viewer-btn" type="button" id="mv-prev-btn" hidden>Previous</button>
+          <button class="viewer-btn" type="button" id="mv-next-btn" hidden>Next</button>
+          <button class="viewer-btn" type="button" id="mv-zoom-btn" aria-pressed="false">Zoom (Z)</button>
+          <button class="viewer-btn" type="button" id="mv-close-btn">Close (Esc)</button>
+        </div>
+      </div>
+      <div class="viewer-stage">
+        <img id="mv-img" alt="Full-size preview">
+      </div>
+      <div class="viewer-foot">
+        <span id="mv-note"></span>
+        <span id="mv-specs" class="mono"></span>
+      </div>`;
+    document.body.appendChild(dlg);
+  }
 
   const mvImg = document.getElementById('mv-img');
   const mvFolio = document.getElementById('mv-folio');

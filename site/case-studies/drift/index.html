@@ -77,7 +77,7 @@
   <a class="cs-breadcrumb" href="../../case-studies/">&larr; All case studies</a>
 
   <section class="cs-page-hero" data-tint="indigo">
-    <p class="availability-pill" style="margin:0 0 14px;">Behavioural UX · iOS</p>
+    <p class="availability-pill" style="margin:0 0 14px;">Behavioural UX · iOS Dynamic Island</p>
     <h1>Drift: gentle stopping cues when you lose track of time <span class="hand-accent">at night</span></h1>
     <p class="cs-page-lead">
       All four people we interviewed had deleted their screen-time blockers out of annoyance. So we put gentle stopping cues in the Dynamic Island and left out the padlock.
@@ -86,9 +86,17 @@
     <div class="cs-tldr-strip">
       <div class="cs-tldr-cell"><span>My role</span><strong>Research synthesis, escalation flow, hi-fi UI</strong></div>
       <div class="cs-tldr-cell"><span>Team</span><strong>Group of 3, BCU</strong></div>
-      <div class="cs-tldr-cell"><span>Time</span><strong>Feb – May 2026</strong></div>
+      <div class="cs-tldr-cell"><span>Time</span><strong>Feb - May 2026</strong></div>
       <div class="cs-tldr-cell"><span>Tools</span><strong>Figma, Illustrator, Miro</strong></div>
     </div>
+
+    <ul class="cs-toc" aria-label="Case study sections">
+      <li><a href="#problem"><span>01</span> The problem</a></li>
+      <li><a href="#research"><span>02</span> Research &amp; cycle</a></li>
+      <li><a href="#design"><span>03</span> Escalation &amp; UI</a></li>
+      <li><a href="#testing"><span>04</span> Testing &amp; iteration</a></li>
+      <li><a href="#outcome"><span>05</span> Outcome &amp; reflection</a></li>
+    </ul>
 
     <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;">
       <div class="topic-pills">
@@ -98,96 +106,295 @@
       <button class="pill-btn pill-btn--pop game-launch-btn" type="button" data-game-launch="stop-scrolling">Play Stop Scrolling mini-game</button>
     </div>
 
-    <div class="cs-hero-frame vt-drift" data-tint="indigo">
-      <img src="../../assets/ux/drift-hero.webp" alt="Three hi-fi iOS dark-mode Drift screens on night indigo backdrop" width="1440" height="900">
-    </div>
-    <p class="margin-note">Round-1 feedback replaced extra timer delays with one honest press-and-hold.</p>
-  </section>
-
-  <section class="cs-prose-section">
-    <h2>The problem</h2>
-    <p>
-      Students and young adults rarely set out to scroll for two hours before bed. You pick up your phone when you feel bored, watch one short clip, and lose track of time because short-video feeds have no end.
-    </p>
-  </section>
-
-  <section class="cs-prose-section">
-    <h2>What I did</h2>
-    <p>
-      In a team of three, we surveyed 20 young adults and interviewed four regular late-night scrollers. Before drawing a single screen, we checked nine hypotheses against what they told us, and used the Habit Loop (cue, routine, reward) rather than COM-B to frame why people keep scrolling. I led the research synthesis, sketched the four-step escalation flow, and designed the dark-mode onboarding, Controls, and Dynamic Island screens in Figma.
-    </p>
-  </section>
-
-  <section class="cs-prose-section">
-    <h2>What I found</h2>
-    <p>
-      Most respondents told us boredom or stress triggered their late-night pickups, yet zero people found existing blockers like Apple Screen Time helpful. All four interviewees had simply deleted restriction apps once they got annoyed.
-    </p>
-    <p>
-      So we went looking for a calm signal inside iOS that tells you the time has slipped past.
-    </p>
-  </section>
-
-  <section class="cs-prose-section">
-    <h2>Design decisions</h2>
-    <p>
-      Because our interviewees had deleted standalone blockers, Drift behaves like part of iOS Settings instead of a separate app. Four small steps scale gently only if scrolling keeps going:
-    </p>
-    <ul>
-      <li><strong>Notice:</strong> a brief Dynamic Island banner mentions your active minutes, then shrinks away without stopping the video.</li>
-      <li><strong>Pause:</strong> a 10-second reset, so you either put the phone down or carry on because you chose to.</li>
-      <li><strong>Wrap-up:</strong> a three-minute finish, and the feed stops scrolling while it runs, so ending feels tidy rather than abrupt.</li>
-      <li><strong>Bedtime hold (optional):</strong> a user-set bedtime rule that you can&rsquo;t just tap away. You either close the app or press and hold to keep going.</li>
-    </ul>
-
-    <div id="drift-step-tabs" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;margin-bottom:18px;" aria-label="Drift screens"></div>
-    <div class="stepper-stage">
-      <div class="stepper-img" style="background:#2b2d6e;padding:24px;">
-        <img id="drift-step-img" src="../../assets/ux/drift-welcome.webp" alt="Drift iOS prototype screen" width="415" height="900">
+    <figure class="cs-plate" style="margin-top:0;">
+      <div class="cs-plate__frame cs-plate__frame--flush cs-hero-frame vt-drift" data-tint="indigo" style="margin-bottom:0;aspect-ratio:auto;">
+        <img src="../../assets/ux/drift-hero.webp" alt="Three hi-fi iOS dark-mode Drift screens on night indigo backdrop" width="1440" height="900">
       </div>
-      <div style="display:grid;gap:12px;align-content:start;">
-        <h3 id="drift-step-title" style="margin:0;">Welcome</h3>
-        <p id="drift-step-cap" style="margin:0;color:var(--muted);"></p>
-        <div style="display:flex;gap:10px;padding-top:8px;">
-          <button class="pill-btn" type="button" id="drift-step-prev">&larr; Previous screen</button>
-          <button class="pill-btn pill-btn--dark" type="button" id="drift-step-next">Next screen &rarr;</button>
-        </div>
-        <div style="padding-top:8px;">
-          <a class="pill-btn" href="../../#drift-toy">Try the Dynamic Island demo &rarr;</a>
-        </div>
+      <div class="cs-plate__bar">
+        <figcaption>Dark-mode iOS companion screens designed to feel like native Apple Settings rather than a third-party blocker app.</figcaption>
+        <button class="cs-zoom-btn" type="button" data-ux-inspect="../../assets/ux/drift-hero.webp" data-ux-folio="01" data-ux-title="Drift: Hi-fi iOS companion overview" data-ux-note="Onboarding, gentle Dynamic Island nudges, and 10-second reset controls in dark mode.">View full-size &nearr;</button>
       </div>
-    </div>
-  </section>
-
-  <section class="cs-prose-section">
-    <h2>Testing and what changed</h2>
-    <p>
-      We ran four short think-aloud sessions with two people, watching what they did as well as what they said. In round one, our fourth step simply stretched the timer from three minutes to five. One tester put it plainly: &ldquo;The only difference is it&rsquo;s 5 minutes vs 3, it feels a bit repetitive.&rdquo;
-    </p>
-    <ul>
-      <li><strong>Timers became physical effort:</strong> instead of adding more minutes, the final bedtime check now asks you to press and hold to continue.</li>
-      <li><strong>Five tabs became two views:</strong> we simplified navigation down to Overview and Controls so settings felt light and native.</li>
-      <li><strong>Jargon became everyday English:</strong> one tester read &ldquo;Peak window&rdquo; as the longest time in one go, and &ldquo;containment&rdquo; meant nothing to the other. Labels like &ldquo;Intervention system&rdquo; became plain groups that look like Apple&rsquo;s own Settings.</li>
-    </ul>
-    <figure class="cs-figure cs-figure--sketch">
-      <img src="../../assets/ux/drift-lofi-sketches.webp" alt="Paper sketch of the Controls and Summary screens, with labels like Intervention System and Level 3 Extension Limit" width="600" height="1006" loading="lazy" decoding="async">
-      <figcaption>Our lo-fi Controls screen, still full of the internal labels testers later tripped over (photo cleaned up, drawing unchanged).</figcaption>
     </figure>
   </section>
 
-  <section class="cs-prose-section">
-    <h2>Outcome and next steps</h2>
-    <p>
-      After the changes, round-two testers described the pause prompt as supportive rather than bossy, and said the screens felt like part of iOS Settings.
-    </p>
-    <p>
-      <strong>Limits &amp; next steps:</strong> We only ran quick sessions with two testers on Figma clicks rather than living with a real app at midnight. Next, I'd test the Dynamic Island cues over a full week with late-night scrollers on real devices.
-    </p>
+  <section class="cs-prose-section" id="problem">
+    <h2>The problem</h2>
+    <div class="cs-split">
+      <div class="cs-split__label"><h3>Nothing tells you when to stop</h3></div>
+      <div class="cs-split__body">
+        <p>
+          Students and young adults rarely set out to scroll for two hours before bed. You pick up your phone when bored or stressed, watch one short clip, and lose track of time because short-video feeds have no natural endpoint.
+        </p>
+        <p>
+          Most screen-time tools treat this as a willpower failure and respond with hard padlocks. Our research pointed somewhere else: the problem is <strong>session boundary erosion</strong>, not starting to use the phone.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs-prose-section" id="research">
+    <h2>Research and the drift cycle</h2>
+    <div class="cs-split">
+      <div class="cs-split__label"><h3>Survey (n = 20) &amp; interviews (n = 4)</h3></div>
+      <div class="cs-split__body">
+        <p>
+          In a team of three across our Human-Centred Design and Visual Interface Design modules, we surveyed 20 young adults (18-28) and interviewed four regular late-night scrollers. Before drawing a single screen, we checked nine hypotheses against what they told us and used the Habit Loop (cue, routine, reward) to map why sessions stretch past midnight.
+        </p>
+        <div class="cs-table-wrap" style="margin-top:4px;">
+          <table class="cs-eval-table">
+            <thead>
+              <tr><th>Research finding</th><th>Result</th><th>What it meant for design</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Picked up phone out of boredom or stress</td><td><strong>75%</strong></td><td>Triggers are emotional, not rational scheduling gaps</td></tr>
+              <tr><td>Used phone for 1+ hour after 9pm</td><td><strong>65%</strong></td><td>Late-night sessions need low-glare dark-mode cues</td></tr>
+              <tr><td>Regularly stayed longer than intended</td><td><strong>50%</strong></td><td>Feeds erase natural stopping cues</td></tr>
+              <tr class="cs-eval-table__summary"><td>Found existing blockers "very helpful"</td><td class="cs-eval-table__metric">0 / 20</td><td>Hard restrictions fail the people who want help most</td></tr>
+              <tr><td>Interviewees who deleted blocker apps</td><td><strong>4 / 4</strong></td><td>Drift had to feel like native iOS Settings, not a lock</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="cs-split">
+      <div class="cs-split__label"><h3>The 6-stage drift cycle</h3></div>
+      <div class="cs-split__body">
+        <p>Mapping all four interview timelines surfaced the same six-step loop. Every interviewee only stopped through external interruption or guilt.</p>
+        <ol class="cs-steps cs-steps--6" style="margin-top:4px;">
+          <li><span class="cs-steps__n">01</span><strong>Emotional trigger</strong><span>Boredom, loneliness, or mild evening stress.</span></li>
+          <li><span class="cs-steps__n">02</span><strong>Cue exposure</strong><span>A notification, ping, or reflexive pocket reach.</span></li>
+          <li><span class="cs-steps__n">03</span><strong>Weak stopping cues</strong><span>Infinite feeds offer zero natural pause points.</span></li>
+          <li><span class="cs-steps__n">04</span><strong>Temporal drift</strong><span>Time awareness slips away clip after clip.</span></li>
+          <li><span class="cs-steps__n">05</span><strong>Escalation</strong><span>Cross-app switching between Reels, TikTok, and Shorts.</span></li>
+          <li><span class="cs-steps__n">06</span><strong>External stop</strong><span>Only a flat battery, late clock shock, or guilt ends it.</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs-prose-section" id="design">
+    <h2>Escalation model and iOS UI</h2>
+    <div class="cs-split">
+      <div class="cs-split__label"><h3>Four steps, no padlock</h3></div>
+      <div class="cs-split__body">
+        <p>
+          Because every interviewee had uninstalled standalone blockers, I designed Drift as a native-feeling iOS companion inside Settings and the Dynamic Island. Four quiet levels scale only if scrolling continues, and Level 4 stays strictly opt-in.
+        </p>
+        <p class="cs-scope-note" style="margin-top:0;">
+          <strong>Scope note:</strong> Haptic feedback and feed scroll-freeze rely on the iOS Screen Time API and are demonstrated as interactive Figma flows rather than a compiled Swift app.
+        </p>
+      </div>
+    </div>
+
+    <ol class="cs-steps" aria-label="Drift four-level escalation model">
+      <li><span class="cs-steps__n">Level 01</span><strong>Notice</strong><span>Dynamic Island expands briefly with active minutes and a soft haptic, then shrinks without pausing video.</span></li>
+      <li><span class="cs-steps__n">Level 02</span><strong>Pause</strong><span>Offers a 10-second reset so you either put the phone down or keep going deliberately.</span></li>
+      <li><span class="cs-steps__n">Level 03</span><strong>Wrap-up</strong><span>Freezes further scrolling during a 3-minute finish so ending feels tidy rather than abrupt.</span></li>
+      <li><span class="cs-steps__n">Level 04</span><strong>Bedtime hold (optional)</strong><span>User-set late-night boundary that asks you to close the app or press and hold to continue.</span></li>
+    </ol>
+
+    <figure class="cs-plate">
+      <div class="cs-plate__frame cs-plate__frame--dark cs-plate__frame--flush">
+        <img src="../../assets/ux/drift-dynamic-island.webp" alt="Four live iPhone Dynamic Island escalation states over a short-video feed: Level 1 18 Minutes Continuous, Level 2 Take a pause 10s, Level 3 Start a 3 min wrap-up, and Level 4 38 minutes continuous Sensitive hours active Close App or Hold to continue" width="1460" height="770" loading="lazy" decoding="async">
+      </div>
+      <div class="cs-plate__bar">
+        <figcaption><strong>Live Dynamic Island escalation (Levels 1 to 4):</strong> from a quiet time pill (18 min) through a 10-second pause and 3-minute wrap-up to an optional late-night press-and-hold check.</figcaption>
+        <button class="cs-zoom-btn" type="button" data-ux-inspect="../../assets/ux/drift-dynamic-island.webp" data-ux-folio="02" data-ux-title="Drift: Live Dynamic Island Escalation (L1 to L4)" data-ux-note="Final iterated Dynamic Island screens showing Notice, Pause, Wrap-up, and Bedtime Hold over a live video feed.">View full-size &nearr;</button>
+      </div>
+    </figure>
+
+    <figure class="cs-plate">
+      <div class="cs-plate__frame">
+        <img src="../../assets/ux/drift-ia-notes.webp" alt="Handwritten Information Architecture and adaptive system notes comparing Today snapshots, Drift patterns, high-risk windows, and Overview vs Controls layout" width="1400" height="816" loading="lazy" decoding="async">
+      </div>
+      <div class="cs-plate__bar">
+        <figcaption><strong>Information architecture notes:</strong> early handwritten sheets separating Today snapshots from longer-term Drift patterns, avoiding guilt-driven streaks, and testing how the system should quietly loosen once habits stabilise.</figcaption>
+        <button class="cs-zoom-btn" type="button" data-ux-inspect="../../assets/ux/drift-ia-notes.webp" data-ux-folio="03" data-ux-title="Drift: Handwritten Information Architecture Notes" data-ux-note="Original paper architecture mapping Today vs Drift Patterns and adaptive system loosening.">View full-size &nearr;</button>
+      </div>
+    </figure>
+
+    <h3 style="margin:32px 0 6px;font-family:var(--font-display);font-size:22px;">Onboarding &amp; intention screens</h3>
+    <p style="margin:0;color:var(--ink-2);">Four light setup screens let people pick high-risk apps and set calm boundaries before bed without guilt-tripping copy.</p>
+    <div class="cs-phone-strip">
+      <figure class="cs-plate">
+        <div class="cs-plate__frame cs-plate__frame--dark">
+          <img src="../../assets/ux/drift-welcome.webp" alt="Drift welcome onboarding screen on dark background" width="415" height="900" loading="lazy" decoding="async">
+        </div>
+        <div class="cs-plate__bar">
+          <figcaption><strong>01 Welcome.</strong> Frames drift as lost cues, not weak willpower.</figcaption>
+          <button class="cs-zoom-btn" type="button" data-ux-inspect="../../assets/ux/drift-welcome.webp" data-ux-folio="02" data-ux-title="Drift: Welcome screen" data-ux-note="Calm dark-mode onboarding framing boundary reinforcement.">View &nearr;</button>
+        </div>
+      </figure>
+      <figure class="cs-plate">
+        <div class="cs-plate__frame cs-plate__frame--dark">
+          <img src="../../assets/ux/drift-why.webp" alt="Drift onboarding screen explaining why late-night scrolling stretches on" width="415" height="900" loading="lazy" decoding="async">
+        </div>
+        <div class="cs-plate__bar">
+          <figcaption><strong>02 Why Drift.</strong> Explains gentle cues instead of app locks.</figcaption>
+          <button class="cs-zoom-btn" type="button" data-ux-inspect="../../assets/ux/drift-why.webp" data-ux-folio="03" data-ux-title="Drift: Why Drift screen" data-ux-note="Plain-English onboarding explaining why hard blockers fail.">View &nearr;</button>
+        </div>
+      </figure>
+      <figure class="cs-plate">
+        <div class="cs-plate__frame cs-plate__frame--dark">
+          <img src="../../assets/ux/drift-boundaries.webp" alt="Drift boundaries setup screen for choosing bedtime hours and apps" width="415" height="900" loading="lazy" decoding="async">
+        </div>
+        <div class="cs-plate__bar">
+          <figcaption><strong>03 Boundaries.</strong> Pick evening hours and monitored apps.</figcaption>
+          <button class="cs-zoom-btn" type="button" data-ux-inspect="../../assets/ux/drift-boundaries.webp" data-ux-folio="04" data-ux-title="Drift: Set boundaries screen" data-ux-note="User-defined sensitive evening hours and monitored apps.">View &nearr;</button>
+        </div>
+      </figure>
+      <figure class="cs-plate">
+        <div class="cs-plate__frame cs-plate__frame--dark">
+          <img src="../../assets/ux/drift-nudges.webp" alt="Drift nudge preference screen choosing gentle Dynamic Island cues" width="415" height="900" loading="lazy" decoding="async">
+        </div>
+        <div class="cs-plate__bar">
+          <figcaption><strong>04 Nudges.</strong> Tune trigger timing and haptic strength.</figcaption>
+          <button class="cs-zoom-btn" type="button" data-ux-inspect="../../assets/ux/drift-nudges.webp" data-ux-folio="05" data-ux-title="Drift: Nudge preferences" data-ux-note="Controls styled as native Apple Settings grouped rows.">View &nearr;</button>
+        </div>
+      </figure>
+    </div>
+
+    <h3 style="margin:36px 0 6px;font-family:var(--font-display);font-size:22px;">Escalation &amp; reflection screens</h3>
+    <p style="margin:0;color:var(--ink-2);">Each step raises friction in kind rather than stacking repetitive timers, followed by a calm session summary.</p>
+    <div class="cs-phone-strip">
+      <figure class="cs-plate">
+        <div class="cs-plate__frame cs-plate__frame--dark">
+          <img src="../../assets/ux/drift-level3.webp" alt="Drift Level 1 Notice controls with Dynamic Island Timer and Subtle Haptic Nudge toggles" width="415" height="900" loading="lazy" decoding="async">
+        </div>
+        <div class="cs-plate__bar">
+          <figcaption><strong>Notice controls.</strong> Trigger after 10 to 30 min with subtle haptics.</figcaption>
+          <button class="cs-zoom-btn" type="button" data-ux-inspect="../../assets/ux/drift-level3.webp" data-ux-folio="06" data-ux-title="Drift: Gentle nudges control screen" data-ux-note="Dynamic Island timer, subtle haptic nudge, and trigger slider.">View &nearr;</button>
+        </div>
+      </figure>
+      <figure class="cs-plate">
+        <div class="cs-plate__frame cs-plate__frame--dark">
+          <img src="../../assets/ux/drift-level5.webp" alt="Drift Level 2 Pause controls with 10-Second Breather, Dim Screen Content, and Mute Audio toggles" width="415" height="900" loading="lazy" decoding="async">
+        </div>
+        <div class="cs-plate__bar">
+          <figcaption><strong>Pause controls.</strong> 10-second breather with optional dim and mute.</figcaption>
+          <button class="cs-zoom-btn" type="button" data-ux-inspect="../../assets/ux/drift-level5.webp" data-ux-folio="07" data-ux-title="Drift: Pause reset control screen" data-ux-note="Breaks the scrolling loop with a brief 10-second reset.">View &nearr;</button>
+        </div>
+      </figure>
+      <figure class="cs-plate">
+        <div class="cs-plate__frame cs-plate__frame--dark">
+          <img src="../../assets/ux/drift-level6.webp" alt="Drift Level 3 Wrap-up screen offering a 3-minute finish while pausing feed scrolling" width="415" height="900" loading="lazy" decoding="async">
+        </div>
+        <div class="cs-plate__bar">
+          <figcaption><strong>Wrap-up mode.</strong> Freezes new scrolling for a tidy 3-minute finish.</figcaption>
+          <button class="cs-zoom-btn" type="button" data-ux-inspect="../../assets/ux/drift-level6.webp" data-ux-folio="08" data-ux-title="Drift: Wrap-up control screen" data-ux-note="Creates a clean natural endpoint instead of an abrupt cut-off.">View &nearr;</button>
+        </div>
+      </figure>
+      <figure class="cs-plate">
+        <div class="cs-plate__frame cs-plate__frame--dark">
+          <img src="../../assets/ux/drift-level7.webp" alt="Drift Level 4 Bedtime hold screen requiring a deliberate press-and-hold to keep going" width="415" height="900" loading="lazy" decoding="async">
+        </div>
+        <div class="cs-plate__bar">
+          <figcaption><strong>Bedtime hold.</strong> Optional late-night press-and-hold check.</figcaption>
+          <button class="cs-zoom-btn" type="button" data-ux-inspect="../../assets/ux/drift-level7.webp" data-ux-folio="09" data-ux-title="Drift: Bedtime hold control screen" data-ux-note="Redesigned after Round 1 from an extra timer into deliberate physical effort.">View &nearr;</button>
+        </div>
+      </figure>
+    </div>
+
+    <div class="cs-plate-grid" style="margin-top:24px;">
+      <figure class="cs-plate">
+        <div class="cs-plate__frame cs-plate__frame--dark" style="max-width:320px;">
+          <img src="../../assets/ux/drift-summary.webp" alt="Drift session summary and calm evening overview screen" width="415" height="899" loading="lazy" decoding="async">
+        </div>
+        <div class="cs-plate__bar">
+          <figcaption><strong>Session overview.</strong> Replaces five noisy tabs with two native segmented views: Overview and Controls.</figcaption>
+          <button class="cs-zoom-btn" type="button" data-ux-inspect="../../assets/ux/drift-summary.webp" data-ux-folio="10" data-ux-title="Drift: Overview &amp; reflection screen" data-ux-note="Shows session patterns calmly without guilt-inducing red streaks.">View full-size &nearr;</button>
+        </div>
+      </figure>
+
+      <div style="display:grid;gap:14px;align-content:start;">
+        <h3 style="margin:0;font-family:var(--font-display);font-size:20px;">Interactive screen walkthrough</h3>
+        <p style="margin:0;color:var(--ink-2);font-size:15px;">Step through all nine screens in order or jump straight to the Dynamic Island demo.</p>
+        <div id="drift-step-tabs" style="display:flex;flex-wrap:wrap;gap:8px;" aria-label="Drift screens"></div>
+        <div class="stepper-stage">
+          <div class="stepper-img" style="background:#0a0c18;padding:18px;">
+            <img id="drift-step-img" src="../../assets/ux/drift-welcome.webp" alt="Drift iOS prototype screen" width="415" height="900">
+          </div>
+          <div style="display:grid;gap:12px;align-content:start;">
+            <h4 id="drift-step-title" style="margin:0;font-size:19px;">Welcome</h4>
+            <p id="drift-step-cap" style="margin:0;color:var(--ink-2);font-size:15px;"></p>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;padding-top:4px;">
+              <button class="pill-btn" type="button" id="drift-step-prev">&larr; Previous</button>
+              <button class="pill-btn pill-btn--dark" type="button" id="drift-step-next">Next &rarr;</button>
+            </div>
+            <div style="padding-top:4px;">
+              <a class="pill-btn" href="../../#drift-toy">Try Dynamic Island demo &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs-prose-section" id="testing">
+    <h2>Testing and what changed</h2>
+    <div class="cs-split">
+      <div class="cs-split__label"><h3>Two rounds of think-aloud testing</h3></div>
+      <div class="cs-split__body">
+        <p>
+          We ran four short guerrilla and think-aloud sessions across two participants, first on paper sketches and then on the hi-fi Figma flows. In round one, our fourth step merely stretched the timer from three minutes to five. One tester caught it immediately: &ldquo;The only difference is it&rsquo;s 5 minutes vs 3, it feels a bit repetitive.&rdquo;
+        </p>
+        <p>
+          After the redesign, round-two testers described the pause prompt as supportive rather than bossy, called the new bedtime hold &ldquo;a lot better&rdquo;, and said the interface felt &ldquo;like an extension of iOS Settings, clean, not heavy.&rdquo;
+        </p>
+      </div>
+    </div>
+
+    <div class="cs-plate-grid">
+      <figure class="cs-plate">
+        <div class="cs-plate__frame" style="max-width:440px;">
+          <img src="../../assets/ux/drift-lofi-sketches.webp" alt="Paper sketch of the Controls and Summary screens, with labels like Intervention System and Level 3 Extension Limit" width="600" height="1006" loading="lazy" decoding="async">
+        </div>
+        <div class="cs-plate__bar">
+          <figcaption>Lo-fi paper Controls sketch carrying the early internal labels testers tripped over (photo cleaned up, drawing unchanged).</figcaption>
+          <button class="cs-zoom-btn" type="button" data-ux-inspect="../../assets/ux/drift-lofi-sketches.webp" data-ux-folio="11" data-ux-title="Drift: Lo-fi paper Controls sketch" data-ux-note="Early sketch showing the internal terminology that round-one testing exposed.">View full-size &nearr;</button>
+        </div>
+      </figure>
+
+      <div class="cs-compare" style="grid-template-columns:1fr;margin-top:0;">
+        <div class="cs-compare__col">
+          <h4>Before testing (Round 1)</h4>
+          <ul>
+            <li>Level 4 just stretched the timer from 3 minutes to 5 minutes, which felt repetitive.</li>
+            <li>Five separate navigation tabs added cognitive clutter inside a calm tool.</li>
+            <li>Internal jargon like &ldquo;Intervention system&rdquo; and &ldquo;Peak window&rdquo; confused testers (&ldquo;Peak window&rdquo; was misread as longest session).</li>
+          </ul>
+        </div>
+        <div class="cs-compare__col cs-compare__col--after">
+          <h4>After iteration (Round 2)</h4>
+          <ul>
+            <li>Each level now escalates in <strong>type</strong> of friction: Level 4 became deliberate physical effort (press and hold to continue).</li>
+            <li>Simplified navigation into two native segmented views: <strong>Overview</strong> and <strong>Controls</strong>.</li>
+            <li>Rewrote labels into everyday Apple Settings language grouped under Scrolling support and Notification batching.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs-prose-section" id="outcome">
+    <h2>Outcome and reflection</h2>
+    <div class="cs-split">
+      <div class="cs-split__label"><h3>What testing proved and what comes next</h3></div>
+      <div class="cs-split__body">
+        <p>
+          Checking nine hypotheses before sketching stopped us from building yet another timer lock, and testing on paper surfaced the Level 4 flaw that logic alone missed. Autonomy is the product: restriction triggers resistance.
+        </p>
+        <p>
+          <strong>Honest limits:</strong> We only ran quick sessions with two testers on Figma clicks rather than living with a real app at midnight, and Dynamic Island targets iPhone 15+ without an Android fallback yet. Next, I would test a native TestFlight prototype over a full week with late-night scrollers.
+        </p>
+      </div>
+    </div>
 
     <details class="research-details">
-      <summary>Research details</summary>
+      <summary>Research details and interactive Figma flows</summary>
       <div class="research-details__body">
-        <p><strong>Survey (n = 20) &amp; interviews (n = 4):</strong> 75% picked up phones out of boredom or stress, 65% used their phone for an hour or more after 9 pm, 50% regularly stayed longer than intended, and 0 of 20 found existing restriction tools very helpful. All 4 interviewees stopped only via external interruption or guilt, and all 4 had deleted blocker apps.</p>
+        <p><strong>Survey (n = 20) &amp; interviews (n = 4):</strong> 75% picked up phones out of boredom or stress, 65% used their phone for an hour or more after 9pm, 50% regularly stayed longer than intended, and 0 of 20 found existing restriction tools very helpful. All 4 interviewees stopped only via external interruption or guilt, and all 4 had deleted blocker apps.</p>
         <p><strong>Secondary research:</strong> Habit loops (Wood &amp; Neal, 2007), attentional capture (Theeuwes, 2010), smartphone checking habits (Oulasvirta et al., 2012), and NN/g findings on passive dashboards.</p>
         <p><strong>Interactive Figma flows:</strong>
           <a href="https://www.figma.com/proto/YxgsVMyhgkaw4o9MnNVh0E/HCD-APP?node-id=98-3429&starting-point-node-id=98%3A3429" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">Onboarding</a> ·
@@ -233,6 +440,7 @@
         <a class="footer-num-link" href="../../case-studies/dissertation/"><span>07 Spoken street alerts</span><span>&rarr;</span></a>
         <a class="footer-num-link" href="../../case-studies/accobus/"><span>08 AccoBus</span><span>&rarr;</span></a>
         <a class="footer-num-link" href="../../case-studies/navigating-the-city/"><span>09 Navigating the City</span><span>&rarr;</span></a>
+        <a class="footer-num-link" href="../../case-studies/vessel/"><span>10 VESSEL (VR)</span><span>&rarr;</span></a>
       </div>
   </div>
   <div class="footer-bottom-bar">

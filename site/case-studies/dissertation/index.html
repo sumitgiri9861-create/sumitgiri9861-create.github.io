@@ -86,9 +86,16 @@
     <div class="cs-tldr-strip">
       <div class="cs-tldr-cell"><span>My role</span><strong>Solo MSc researcher</strong></div>
       <div class="cs-tldr-cell"><span>Supervisor</span><strong>Chris Creed, BCU</strong></div>
-      <div class="cs-tldr-cell"><span>Time</span><strong>Sep 2026 – Jan 2027</strong></div>
+      <div class="cs-tldr-cell"><span>Time</span><strong>Sep 2026 - Jan 2027</strong></div>
       <div class="cs-tldr-cell"><span>Tools</span><strong>Python (YOLOv8n + TTS), ElevenLabs</strong></div>
     </div>
+
+    <ul class="cs-toc" aria-label="Case study sections">
+      <li><a href="#problem"><span>01</span> The problem</a></li>
+      <li><a href="#protocol"><span>02</span> Study protocol</a></li>
+      <li><a href="#pipeline"><span>03</span> Python filter prototype</a></li>
+      <li><a href="#status"><span>04</span> Outreach &amp; live status</a></li>
+    </ul>
 
     <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;">
       <div class="topic-pills">
@@ -98,69 +105,114 @@
       <button class="pill-btn pill-btn--pop game-launch-btn" type="button" data-game-launch="too-much-talking">Play Too Much Talking mini-game</button>
     </div>
 
-    <div class="cs-hero-frame vt-dissertation" data-tint="teal">
-      <img src="../../assets/ux/dissertation-hero.webp" alt="Diagram showing the Python pipeline sorting street scenes into left, centre, right priority alerts" width="1440" height="900">
-    </div>
-    <p class="margin-note">Data collection is still live, so there are no results yet. This page covers the study setup and early design trade-offs.</p>
+    <figure class="cs-plate" style="margin-top:0;">
+      <div class="cs-plate__frame cs-plate__frame--flush cs-hero-frame vt-dissertation" data-tint="teal" style="margin-bottom:0;aspect-ratio:auto;">
+        <img src="../../assets/ux/dissertation-hero.webp" alt="Diagram showing the Python pipeline sorting street scenes into left, centre, right priority alerts and comparing Detailed vs Priority-filtered study conditions" width="1440" height="900">
+      </div>
+      <div class="cs-plate__bar">
+        <figcaption>Overview of the supporting Python alert pipeline and the two audio conditions tested in the ongoing MSc study. Data collection is live, so no results are reported yet.</figcaption>
+        <button class="cs-zoom-btn" type="button" data-ux-inspect="../../assets/ux/dissertation-hero.webp" data-ux-folio="01" data-ux-title="MSc Dissertation: Spoken Street Alert Pipeline" data-ux-note="Supporting YOLOv8n spatial-priority filter and two-condition listening comparison.">View full-size &nearr;</button>
+      </div>
+    </figure>
   </section>
 
-  <section class="cs-prose-section">
+  <section class="cs-prose-section" id="problem">
     <h2>The problem</h2>
-    <p>
-      For partially sighted people, GPS errors past ten metres leave standard map apps unreliable near busy bus stops and crossings (like Amara's bus stop problem in my <a href="../accobus/" style="color:var(--brick);text-decoration:underline;">AccoBus project</a>).
-    </p>
-    <p>
-      In <a href="../navigating-the-city/" style="color:var(--brick);text-decoration:underline;">Navigating the City</a>, every walker ranked audio-only directions last because the spoken cues failed outdoors. I wanted to find out how much street detail a voice should give without tiring the listener out.
-    </p>
+    <div class="cs-split">
+      <div class="cs-split__label"><h3>When spoken descriptions overload working memory</h3></div>
+      <div class="cs-split__body">
+        <p>
+          For partially sighted people, GPS errors past ten metres leave standard map apps unreliable near busy bus stops and crossings (like Amara's stop-identification barrier in my <a href="../accobus/" style="color:var(--ultra);text-decoration:underline;">AccoBus project</a>).
+        </p>
+        <p>
+          In <a href="../navigating-the-city/" style="color:var(--ultra);text-decoration:underline;">Navigating the City</a>, every walker ranked screen-off audio directions last because bare yard counts failed outdoors. My MSc dissertation asks how much street detail a spoken alert should give before cognitive load outweighs usefulness.
+        </p>
+      </div>
+    </div>
   </section>
 
-  <section class="cs-prose-section">
-    <h2>What I did</h2>
-    <p>
-      I recorded everyday UK street scenes (bus stops, shopping corridors, foyers, plazas and train stations) and scripted each one in two audio styles.
-    </p>
-    <p>
-      Every listener hears both styles in rotated order with a short break between rounds so we can compare usefulness against mental effort fairly.
-    </p>
+  <section class="cs-prose-section" id="protocol">
+    <h2>Study protocol</h2>
+    <div class="cs-split">
+      <div class="cs-split__label"><h3>Two spoken conditions compared fairly</h3></div>
+      <div class="cs-split__body">
+        <p>
+          I captured everyday UK street scenes (bus stops, shopping corridors, residential streets, foyers, plazas, and train stations) and scripted each scene in two ElevenLabs-narrated audio styles. Every participant hears both styles in counterbalanced order with a short break between rounds.
+        </p>
+      </div>
+    </div>
+
+    <div class="cs-compare">
+      <div class="cs-compare__col">
+        <h4>Condition A · Detailed script</h4>
+        <p>Names nearby people, seating, signage, and wider street context to build a richer mental map, testing whether fuller scene descriptions help orientation or tire the listener.</p>
+      </div>
+      <div class="cs-compare__col cs-compare__col--after">
+        <h4>Condition B · Priority-filtered script</h4>
+        <p>Announces only immediate obstacles and transit cues in short spatial phrases (left, centre, right), cutting background clutter during busy street movement.</p>
+      </div>
+    </div>
+
+    <div class="cs-table-wrap" style="margin-top:24px;">
+      <table class="cs-eval-table">
+        <thead>
+          <tr><th>Study element</th><th>Setup</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Approved title</td><td>Spoken Environmental Alerts in Smartphone Navigation for People with Visual Impairments</td></tr>
+          <tr><td>Design</td><td>Within-subjects counterbalanced comparison with practice task and borrowed audio-description measures</td></tr>
+          <tr><td>Main study sample</td><td>Approx. 12-16 sighted adults (listening sessions currently running)</td></tr>
+          <tr><td>Follow-up study</td><td>Qualitative follow-up with visually impaired volunteers recruited through Bristol sight-loss organisations</td></tr>
+          <tr><td>Ethics</td><td>Approved and signed by supervisor Chris Creed (November 2026); final submission 6 January 2027</td></tr>
+        </tbody>
+      </table>
+    </div>
   </section>
 
-  <section class="cs-prose-section">
-    <h2>What I found so far</h2>
-    <p>
-      Ethics approval came through in November 2026 and sessions are running now ahead of my January deadline, so there are no results yet.
-    </p>
+  <section class="cs-prose-section" id="pipeline">
+    <h2>Supporting Python filter prototype</h2>
+    <div class="cs-split">
+      <div class="cs-split__label"><h3>From raw camera frame to one clear spoken cue</h3></div>
+      <div class="cs-split__body">
+        <p>
+          To ground the priority rules in real detection behaviour, I built a supporting Python prototype using YOLOv8n and text-to-speech. On a real bus-stop test photo, it called out an approaching bus and three people while filtering out two noisy low-confidence background detections.
+        </p>
+        <p class="cs-scope-note" style="margin-top:0;">
+          <strong>Scope note:</strong> The Python pipeline is supporting proof-of-concept work used to tune filtering thresholds, not the live intervention being evaluated in the lab listening sessions. A real-time mobile app is planned as future work.
+        </p>
+      </div>
+    </div>
+
+    <ol class="cs-steps" aria-label="Four-stage Python alert pipeline">
+      <li><span class="cs-steps__n">01</span><strong>Detect</strong><span>YOLOv8n scans a street image for vehicles, pedestrians, and obstacles.</span></li>
+      <li><span class="cs-steps__n">02</span><strong>Spatial bucket</strong><span>Sorts each detected object into left, centre, or right street zones.</span></li>
+      <li><span class="cs-steps__n">03</span><strong>Priority filter</strong><span>Drops low-confidence and distant background boxes before narration.</span></li>
+      <li><span class="cs-steps__n">04</span><strong>Spoken phrase</strong><span>Generates one concise spatial TTS street cue ready for headphones.</span></li>
+    </ol>
   </section>
 
-  <section class="cs-prose-section">
-    <h2>Design decisions</h2>
-    <ul>
-      <li><strong>Detailed script:</strong> names nearby people, seating, signage, and surroundings to build a mental picture.</li>
-      <li><strong>Priority-filtered script:</strong> announces only immediate obstacles and transit cues in short spatial phrases.</li>
-      <li><strong>Supporting Python filter:</strong> I built a working prototype with YOLOv8n that splits each camera frame into left, centre and right zones and drops weak background detections.</li>
-    </ul>
-  </section>
-
-  <section class="cs-prose-section">
-    <h2>Testing and what changed</h2>
-    <p>
-      Testing the Python script on a real bus-stop photo helped tune the cut-offs before recording the narration. On one test street photo, it called out an approaching bus and three people while dropping two noisy background boxes.
-    </p>
-  </section>
-
-  <section class="cs-prose-section">
-    <h2>Outcome and next steps</h2>
-    <p>
-      I'm running listening sessions with sighted adults now for the main comparison, and recruiting visually impaired walkers through local sight-loss charities, including WECIL in Bristol, for a follow-up study.
-    </p>
-    <p>
-      <strong>Limits:</strong> Lab listening uses recorded clips rather than live headphones outdoors, so real-street noise will need a follow-up test.
-    </p>
+  <section class="cs-prose-section" id="status">
+    <h2>Community outreach and live status</h2>
+    <div class="cs-split">
+      <div class="cs-split__label"><h3>Data collection in progress</h3></div>
+      <div class="cs-split__body">
+        <p>
+          Ethics approval came through in November 2026 and listening sessions are running now ahead of my January deadline, so there are no results to publish yet.
+        </p>
+        <p>
+          Alongside the lab sessions, I approached Bristol sight-loss organisations as collaborators rather than just a recruitment channel, including WECIL, Thomas Pocklington Trust, Sight Support West of England, and RNIB. WECIL circulated the volunteer research brief through its access and inclusion team.
+        </p>
+        <p class="cs-scope-note" style="margin-top:0;">
+          <strong>Honest limit:</strong> Lab listening uses prerecorded clips rather than live headphones in street traffic, so real-world ambient noise and walking balance will require an outdoor follow-up study.
+        </p>
+      </div>
+    </div>
 
     <details class="research-details">
       <summary>Research details</summary>
       <div class="research-details__body">
         <p><strong>Approved title:</strong> Spoken Environmental Alerts in Smartphone Navigation for People with Visual Impairments (submission 6 Jan 2027).</p>
-        <p><strong>Protocol:</strong> Within-subjects comparison narrated via ElevenLabs (approx. 12–16 sighted adults in the main study, plus WECIL volunteer recruitment for qualitative follow-up).</p>
+        <p><strong>Protocol:</strong> Within-subjects comparison narrated via ElevenLabs (approx. 12-16 sighted adults in the main study, plus WECIL volunteer recruitment for qualitative follow-up).</p>
       </div>
     </details>
   </section>
@@ -200,6 +252,7 @@
         <a class="footer-num-link" href="../../case-studies/dissertation/"><span>07 Spoken street alerts</span><span>&rarr;</span></a>
         <a class="footer-num-link" href="../../case-studies/accobus/"><span>08 AccoBus</span><span>&rarr;</span></a>
         <a class="footer-num-link" href="../../case-studies/navigating-the-city/"><span>09 Navigating the City</span><span>&rarr;</span></a>
+        <a class="footer-num-link" href="../../case-studies/vessel/"><span>10 VESSEL (VR)</span><span>&rarr;</span></a>
       </div>
   </div>
   <div class="footer-bottom-bar">

@@ -77,18 +77,27 @@
   <a class="cs-breadcrumb" href="../../case-studies/">&larr; All case studies</a>
 
   <section class="cs-page-hero" data-tint="cobalt">
-    <p class="availability-pill" style="margin:0 0 14px;">WCAG 2.2 Level AAA</p>
+    <p class="availability-pill" style="margin:0 0 14px;">WCAG 2.2 Level AAA · Solo project</p>
     <h1>AccoBus: accessible bus ticketing tested around <span class="hand-accent">four passenger</span> needs</h1>
     <p class="cs-page-lead">
-      A bus ticket app that tells wheelchair users whether the bay is free before they leave home, tested to 7:1 contrast across four access needs.
+      A bus ticket app that tells wheelchair users whether the bay is free before they leave home, checked programmatically to 7:1 contrast across four access needs.
     </p>
 
     <div class="cs-tldr-strip">
       <div class="cs-tldr-cell"><span>My role</span><strong>Solo end-to-end UX &amp; UI</strong></div>
-      <div class="cs-tldr-cell"><span>Team</span><strong>Solo</strong></div>
-      <div class="cs-tldr-cell"><span>Time</span><strong>Jul – Aug 2026</strong></div>
-      <div class="cs-tldr-cell"><span>Tools</span><strong>Figma, Maze</strong></div>
+      <div class="cs-tldr-cell"><span>Module</span><strong>CMP7219 Accessibility, BCU</strong></div>
+      <div class="cs-tldr-cell"><span>Time</span><strong>Jul - Aug 2026</strong></div>
+      <div class="cs-tldr-cell"><span>Tools</span><strong>Figma, Maze, WCAG 2.2 AAA</strong></div>
     </div>
+
+    <ul class="cs-toc" aria-label="Case study sections">
+      <li><a href="#problem"><span>01</span> The problem</a></li>
+      <li><a href="#research"><span>02</span> Passengers &amp; evidence</a></li>
+      <li><a href="#design"><span>03</span> Annotated design boards</a></li>
+      <li><a href="#beyond-phone"><span>04</span> Beyond the phone</a></li>
+      <li><a href="#testing"><span>05</span> Testing &amp; iteration</a></li>
+      <li><a href="#outcome"><span>06</span> Outcome &amp; reflection</a></li>
+    </ul>
 
     <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;">
       <div class="topic-pills">
@@ -98,88 +107,310 @@
       <button class="pill-btn pill-btn--pop game-launch-btn" type="button" data-game-launch="catch-126">Play Catch the 126 mini-game</button>
     </div>
 
-    <div class="cs-hero-frame vt-accobus" data-tint="cobalt">
-      <img src="../../assets/ux/accobus-tablet.webp" alt="AccoBus wheelchair tablet view showing live bus camera detection and bay status" width="1400" height="898">
-    </div>
-    <p class="margin-note">Mounted tablet view keeps bay status, ramp status, and QR boarding one thumb-tap apart.</p>
+    <figure class="cs-plate" style="margin-top:0;">
+      <div class="cs-plate__frame cs-hero-frame vt-accobus" data-tint="cobalt" style="margin-bottom:0;aspect-ratio:auto;">
+        <img src="../../assets/ux/accobus-tablet.webp" alt="AccoBus wheelchair tablet view showing live bus camera detection and bay status" width="1162" height="872">
+      </div>
+      <div class="cs-plate__bar">
+        <figcaption>Wheelchair-mounted landscape tablet view: live AR bus detection sits beside bay status, ramp status, and a one-tap Pre-activate Ticket control.</figcaption>
+        <button class="cs-zoom-btn" type="button" data-ux-inspect="../../assets/ux/accobus-tablet.webp" data-ux-folio="01" data-ux-title="AccoBus: Wheelchair-mounted tablet view" data-ux-note="Landscape split view (SC 1.3.4 Orientation, SC 2.5.8 56px+ targets) pairing live bus detection with bay status and ramp status.">View full-size &nearr;</button>
+      </div>
+    </figure>
   </section>
 
-  <section class="cs-prose-section">
+  <section class="cs-prose-section" id="problem">
     <h2>The problem</h2>
-    <p>
-      National Express West Midlands' ticket app handled millions of bus journeys, yet listed zero accessibility support on its app store page. Leaving home as a disabled passenger meant guessing whether the wheelchair space was free, squinting to read distant bus numbers, or missing spoken disruption updates.
-    </p>
+    <div class="cs-split">
+      <div class="cs-split__label"><h3>43 million journeys, zero listed access support</h3></div>
+      <div class="cs-split__body">
+        <p>
+          National Express West Midlands' mTicket app handled over 43 million bus journeys in 2023 (Masabi &amp; NXWM, 2024), yet its App Store listing still declared no accessibility features.
+        </p>
+        <p>
+          For disabled passengers across Birmingham, leaving home meant guessing whether the wheelchair space was free, squinting to read distant bus numbers in glare, missing spoken diversion alerts, or wrestling multi-step ticket flows at the kerb.
+        </p>
+      </div>
+    </div>
+
+    <ol class="cs-steps" aria-label="Four core gaps addressed">
+      <li><span class="cs-steps__n">01</span><strong>Wheelchair bay uncertainty</strong><span>Show live bay and ramp status during planning, before a rider leaves home.</span></li>
+      <li><span class="cs-steps__n">02</span><strong>Identifying the right bus</strong><span>Point the phone camera at approaching buses to read route numbers aloud in 9.79:1 contrast.</span></li>
+      <li><span class="cs-steps__n">03</span><strong>Missed spoken alerts</strong><span>Replace disappearing audio announcements with persistent visual disruption banners and haptics.</span></li>
+      <li><span class="cs-steps__n">04</span><strong>Boarding under pressure</strong><span>Cut three-tap ticketing down to one-tap My Route with dyslexia-friendly warm backgrounds.</span></li>
+    </ol>
   </section>
 
-  <section class="cs-prose-section">
-    <h2>What I did</h2>
-    <p>
-      I based the redesign on published transport disability studies and four personas: Marcus (wheelchair user), Amara (partially sighted), Sophie (profoundly deaf BSL user), and Kieran (ADHD and dyslexia).
-    </p>
-    <p>
-      I wrote WCAG 2.2 Level AAA checks straight onto paper sketches, checked every colour pair in Figma, and ran remote tests in Maze with six students simulating those needs.
-    </p>
-  </section>
+  <section class="cs-prose-section" id="research">
+    <h2>Passengers and evidence</h2>
+    <div class="cs-split">
+      <div class="cs-split__label"><h3>Four research-grounded personas</h3></div>
+      <div class="cs-split__body">
+        <p>
+          Because I had no direct access to disabled transit riders within the module window, I grounded four personas in published UK transport disability studies rather than assumptions.
+        </p>
+        <p class="cs-scope-note" style="margin-top:0;">
+          <strong>Scope note:</strong> These four personas are constructed from published transport studies (NXWM WheelsOnboard, Pundlik et al. 2024, Department for Transport 2023, Rello &amp; Bigham 2017), not recruited interview participants.
+        </p>
+      </div>
+    </div>
 
-  <section class="cs-prose-section">
-    <h2>What I found</h2>
-    <p>
-      Checking colour pairs early caught three Level AAA failures, including green status text and faint card borders that washed out in sunlight. Pick a passenger below to see what changed for their trip.
-    </p>
+    <div class="cs-cards-grid cs-cards-grid--4">
+      <article class="cs-card cs-card--accent">
+        <span class="cs-card__kicker">Mobility · Wheelchair</span>
+        <h4>Marcus, 35</h4>
+        <p>Needs to know whether the wheelchair bay and ramp work before leaving home. WheelsOnboard found bay uncertainty causes 49% longer journeys and 28% fewer trips.</p>
+      </article>
+      <article class="cs-card">
+        <span class="cs-card__kicker">Low vision</span>
+        <h4>Amara, 28</h4>
+        <p>Struggles to pick out approaching route numbers at busy stops where 10m+ GPS drift makes standard maps unreliable (Pundlik et al., 2024).</p>
+      </article>
+      <article class="cs-card">
+        <span class="cs-card__kicker">Profoundly deaf · BSL</span>
+        <h4>Sophie, 22</h4>
+        <p>Misses spoken driver diversions and boarding beeps. Department for Transport (2023) cites lack of on-board visual information as a primary barrier.</p>
+      </article>
+      <article class="cs-card">
+        <span class="cs-card__kicker">ADHD &amp; dyslexia</span>
+        <h4>Kieran, 19</h4>
+        <p>Loses track during multi-step boarding under kerbside pressure and experiences visual glare on stark white screens (Rello &amp; Bigham, 2017).</p>
+      </article>
+    </div>
 
-    <div id="bus-persona-tabs" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;" aria-label="AccoBus passenger personas"></div>
-    <div style="border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:20px;display:grid;gap:12px;">
-      <strong id="bus-p-badge" style="color:var(--brick);font-size:14px;"></strong>
-      <p id="bus-p-quote" style="margin:0;font-size:17px;"></p>
-      <div id="bus-p-wcag" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
+    <figure class="cs-plate">
+      <div class="cs-plate__frame cs-plate__frame--flush">
+        <img src="../../assets/ux/accobus-personas.webp" alt="Four original illustrated persona cards for Marcus Davies, Amara Osei, Sophie Chen, and Kieran Murphy with goals, pain points, and commute profiles" width="1414" height="962" loading="lazy" decoding="async">
+      </div>
+      <div class="cs-plate__bar">
+        <figcaption>Original illustrated persona sheets for Marcus, Amara, Sophie, and Kieran linking published UK transit studies directly to each passenger's daily commute barriers.</figcaption>
+        <button class="cs-zoom-btn" type="button" data-ux-inspect="../../assets/ux/accobus-personas.webp" data-ux-folio="02" data-ux-title="AccoBus: Four Passenger Personas" data-ux-note="Constructed personas grounded in WheelsOnboard, Pundlik et al. (2024), DfT (2023), and dyslexia readability studies.">View full-size &nearr;</button>
+      </div>
+    </figure>
+
+    <div class="cs-split">
+      <div class="cs-split__label"><h3>Interactive persona explorer</h3></div>
+      <div class="cs-split__body">
+        <p>Pick a passenger below to see the exact WCAG 2.2 criteria mapped to their journey.</p>
+        <div id="bus-persona-tabs" style="display:flex;flex-wrap:wrap;gap:8px;" aria-label="AccoBus passenger personas"></div>
+        <div style="border:1px solid var(--line-strong);background:#fff;padding:18px 20px;display:grid;gap:10px;">
+          <strong id="bus-p-badge" style="color:var(--ultra);font-size:14px;"></strong>
+          <p id="bus-p-quote" style="margin:0;font-size:17px;"></p>
+          <div id="bus-p-wcag" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cs-split">
+      <div class="cs-split__label"><h3>Accessibility from the first paper sketch</h3></div>
+      <div class="cs-split__body">
+        <p>
+          Instead of running an accessibility check at the end, I wrote WCAG 2.2 success criteria directly onto my paper wireframes so every status row, target size, voice label, and persistent alert had a clear rule before opening Figma.
+        </p>
+      </div>
+    </div>
+
+    <div class="cs-cards-grid" style="margin-top:24px;">
+      <figure class="cs-plate" style="margin-top:0;">
+        <div class="cs-plate__frame">
+          <img src="../../assets/ux/bus-route126.webp" alt="Annotated paper wireframe for Route 126 mapping SC 1.4.1 Use of Colour, SC 1.3.3 Sensory Characteristics, SC 1.4.3 Contrast, SC 2.5.8 Target Size, and SC 4.1.3 Status Messages" width="670" height="1200" loading="lazy" decoding="async">
+        </div>
+        <div class="cs-plate__bar">
+          <figcaption><strong>Live Bus Status (Marcus):</strong> icon + text bay status, 44x44px targets, and polite VoiceOver updates.</figcaption>
+          <button class="cs-zoom-btn" type="button" data-ux-inspect="../../assets/ux/bus-route126.webp" data-ux-folio="03" data-ux-title="AccoBus: Live Bus Status paper sketch" data-ux-note="WCAG 2.2 criteria annotated on the Route 126 bay-availability sketch.">View &nearr;</button>
+        </div>
+      </figure>
+      <figure class="cs-plate" style="margin-top:0;">
+        <div class="cs-plate__frame">
+          <img src="../../assets/ux/accobus-sketch-ar.webp" alt="Annotated paper prototype of AR Camera Mode mapping SC 1.1.1 Non-text Content, SC 1.3.3 Sensory Characteristics, SC 4.1.2 Name Role Value, and SC 2.5.3 Label in Name" width="670" height="1060" loading="lazy" decoding="async">
+        </div>
+        <div class="cs-plate__bar">
+          <figcaption><strong>AR Camera Mode (Amara):</strong> converts visual route numbers into speech, exact voice-control labels, and haptic confirmation.</figcaption>
+          <button class="cs-zoom-btn" type="button" data-ux-inspect="../../assets/ux/accobus-sketch-ar.webp" data-ux-folio="04" data-ux-title="AccoBus: AR Camera Mode paper sketch" data-ux-note="Annotated sketch for Amara covering SC 1.1.1, SC 1.3.3, SC 4.1.2, and SC 2.5.3.">View &nearr;</button>
+        </div>
+      </figure>
+      <figure class="cs-plate" style="margin-top:0;">
+        <div class="cs-plate__frame">
+          <img src="../../assets/ux/accobus-sketch-alert.webp" alt="Annotated paper prototype of Service Alert mapping SC 3.2.6 Consistent Help, SC 1.3.3 Sensory Characteristics, SC 2.5.8 Target Size, SC 2.2.1 Timing Adjustable, and SC 2.4.11 Focus Not Obscured" width="670" height="1090" loading="lazy" decoding="async">
+        </div>
+        <div class="cs-plate__bar">
+          <figcaption><strong>Service Alert (Sophie):</strong> non-dismissing visual disruption banner paired with haptic vibration and 44x44px bottom controls.</figcaption>
+          <button class="cs-zoom-btn" type="button" data-ux-inspect="../../assets/ux/accobus-sketch-alert.webp" data-ux-folio="05" data-ux-title="AccoBus: Service Alert paper sketch" data-ux-note="Annotated sketch for Sophie covering SC 3.2.6, SC 1.3.3, SC 2.5.8, SC 2.2.1, and SC 2.4.11.">View &nearr;</button>
+        </div>
+      </figure>
     </div>
   </section>
 
-  <section class="cs-prose-section">
-    <h2>Design decisions</h2>
-    <div class="cs-evidence-grid" style="margin-top:8px;">
-      <figure class="cs-figure">
-        <img id="bus-wire-img" src="../../assets/ux/accobus-core.webp" alt="AccoBus screen for selected passenger need" width="1252" height="830">
-        <figcaption id="bus-wire-cap"></figcaption>
-      </figure>
-      <div style="display:grid;gap:10px;align-content:start;">
-        <button class="pill-btn" type="button" data-bus-wire="assets/ux/accobus-tablet.webp" data-bus-cap="Wheelchair-mounted landscape view keeps live camera detection next to bay status.">Mounted wheelchair view</button>
-        <button class="pill-btn" type="button" data-bus-wire="assets/ux/accobus-core.webp" data-bus-cap="Home &amp; Settings: large 44px targets and toggles checked to AAA contrast.">Home &amp; settings</button>
-        <button class="pill-btn" type="button" data-bus-wire="assets/ux/accobus-journey.webp" data-bus-cap="AR camera points at approaching buses to read route numbers aloud in 9.79:1 contrast.">Journey &amp; AR bus reader</button>
-        <button class="pill-btn" type="button" data-bus-wire="assets/ux/accobus-alerts.webp" data-bus-cap="Visual disruption banner stays on screen until dismissed instead of relying on station audio.">Persistent deaf alerts</button>
-        <button class="pill-btn" type="button" data-bus-wire="assets/ux/accobus-tickets.webp" data-bus-cap="Warm peach background (Rello &amp; Bigham, 2017) with clear My Tickets button.">Dyslexia peach &amp; tickets</button>
-        <button class="pill-btn" type="button" data-bus-wire="assets/ux/bus-route126.webp" data-bus-cap="Early paper wireframe mapping WCAG success criteria onto every control.">Annotated paper sketch</button>
-        <button class="pill-btn" type="button" data-bus-wire="assets/ux/accobus-glasses.webp" data-bus-cap="Early hands-free AR glasses concept for boarding guidance (untested).">AR glasses concept</button>
+  <section class="cs-prose-section" id="design">
+    <h2>Annotated design boards</h2>
+    <p>
+      Every mobile screen was built in Atkinson Hyperlegible (16px minimum, tested at 200% zoom) with 44x44px minimum touch targets and zero drag-only gestures. Each board below pairs the final screens with the numbered WCAG 2.2 criteria behind each choice.
+    </p>
+
+    <figure class="cs-plate">
+      <div class="cs-plate__frame">
+        <img src="../../assets/ux/accobus-core.webp" alt="AccoBus Home and Accessibility Settings screens with numbered WCAG 2.2 annotations 1 to 5" width="1252" height="830" loading="lazy" decoding="async">
+      </div>
+      <div class="cs-plate__bar">
+        <figcaption><strong>Core: Home &amp; Accessibility Settings.</strong> Full-width My Route and Buy a Ticket controls exceed 44px targets (SC 2.5.8), live bay and ramp rows pair icons with text (SC 1.4.1), and dyslexia tint swatches (Peach, Yellow, Blue) hold AAA contrast.</figcaption>
+        <button class="cs-zoom-btn" type="button" data-ux-inspect="../../assets/ux/accobus-core.webp" data-ux-folio="03" data-ux-title="AccoBus: Home &amp; Accessibility Settings" data-ux-note="Annotated core mobile screens with SC 2.5.8, SC 1.4.1, SC 2.2.1, SC 4.1.2, and SC 1.4.6 callouts.">View full-size &nearr;</button>
+      </div>
+    </figure>
+
+    <figure class="cs-plate">
+      <div class="cs-plate__frame">
+        <img src="../../assets/ux/accobus-journey.webp" alt="Four AccoBus mobile screens for Journey Planner, Live Bus Status, AR Camera Mode, and Journey Tracking with WCAG 2.2 annotations 1 to 5" width="1400" height="614" loading="lazy" decoding="async">
+      </div>
+      <div class="cs-plate__bar">
+        <figcaption><strong>Journey &amp; AR bus reader.</strong> Visible labels sit above inputs (SC 3.3.2), bay and ramp status appear before boarding, AR Camera Mode reads approaching routes in 9.79:1 contrast (SC 1.4.6), and live tracking displays stops remaining clearly.</figcaption>
+        <button class="cs-zoom-btn" type="button" data-ux-inspect="../../assets/ux/accobus-journey.webp" data-ux-folio="04" data-ux-title="AccoBus: Journey Planner &amp; AR Camera Mode" data-ux-note="End-to-end journey flow for Marcus and Amara with five numbered WCAG 2.2 annotations.">View full-size &nearr;</button>
+      </div>
+    </figure>
+
+    <figure class="cs-plate">
+      <div class="cs-plate__frame">
+        <img src="../../assets/ux/accobus-alerts.webp" alt="AccoBus Service Disruption alert and No Internet Connection offline ticket screens with WCAG 2.2 annotations 1 to 5" width="1280" height="864" loading="lazy" decoding="async">
+      </div>
+      <div class="cs-plate__bar">
+        <figcaption><strong>Critical states: Deaf disruption alerts &amp; offline tickets.</strong> The dark-red Service Alert stays on screen until dismissed (SC 2.2.1) with visual vibration bars (SC 1.3.3), and saved QR tickets remain accessible with no signal (SC 2.2.6).</figcaption>
+        <button class="cs-zoom-btn" type="button" data-ux-inspect="../../assets/ux/accobus-alerts.webp" data-ux-folio="05" data-ux-title="AccoBus: Persistent Deaf Alerts &amp; Offline State" data-ux-note="Designed for Sophie so spoken diversions and dropped mobile data never strand a passenger.">View full-size &nearr;</button>
+      </div>
+    </figure>
+
+    <figure class="cs-plate">
+      <div class="cs-plate__frame">
+        <img src="../../assets/ux/accobus-tickets.webp" alt="Four AccoBus screens showing Ticket Purchase in warm peach dyslexia theme, Order Confirmed, QR Ticket, and My Tickets with WCAG annotations 1 to 5" width="1400" height="607" loading="lazy" decoding="async">
+      </div>
+      <div class="cs-plate__bar">
+        <figcaption><strong>Tickets: Dyslexia peach theme &amp; QR boarding.</strong> Warm peach surfaces cut glare at ~16:1 text contrast, an order summary prevents checkout errors (SC 3.3.4), and route details appear as text above the QR code (SC 1.1.1).</figcaption>
+        <button class="cs-zoom-btn" type="button" data-ux-inspect="../../assets/ux/accobus-tickets.webp" data-ux-folio="06" data-ux-title="AccoBus: Dyslexia Peach Theme &amp; Ticket Flow" data-ux-note="Warm background comfort mode, review-before-purchase summary, and clear My Tickets rows.">View full-size &nearr;</button>
+      </div>
+    </figure>
+
+    <div class="cs-split">
+      <div class="cs-split__label"><h3>Programmatic contrast fixes</h3></div>
+      <div class="cs-split__body">
+        <p>Checking every colour pair programmatically against SC 1.4.6 (7:1 text) and SC 1.4.11 (3:1 non-text) caught three Level AAA failures early.</p>
+        <div class="cs-table-wrap" style="margin-top:4px;">
+          <table class="cs-eval-table">
+            <thead>
+              <tr><th>Element</th><th>Before</th><th>After</th><th>WCAG check</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Green status text</td><td>6.72:1 (fail AAA)</td><td><strong>7.66:1</strong></td><td>SC 1.4.6 AAA</td></tr>
+              <tr><td>Card borders</td><td>1.23:1 (fail)</td><td><strong>3.10:1</strong></td><td>SC 1.4.11 Non-text</td></tr>
+              <tr><td>AR camera route overlay</td><td>Darkened scrim</td><td><strong>9.79:1</strong></td><td>SC 1.4.6 AAA</td></tr>
+              <tr><td>Dyslexia peach theme text</td><td>Warm tint + dark ink</td><td><strong>~16:1</strong></td><td>SC 1.4.6 AAA</td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="cs-prose-section">
-    <h2>Testing and what changed</h2>
-    <p>
-      Remote testing in Maze with six students caught two ticket snags right away:
-    </p>
-    <ul>
-      <li><strong>Before:</strong> active tickets sat behind two different links, so testers hesitated when boarding. <strong>After:</strong> every ticket link became My Tickets, with short helper text under View Ticket.</li>
-      <li><strong>Before:</strong> first-time riders struggled to spot where to buy a new fare. <strong>After:</strong> I added a clear Buy a Ticket button directly under the quick route card without slowing down regular riders.</li>
-    </ul>
+  <section class="cs-prose-section" id="beyond-phone">
+    <h2>Beyond the phone</h2>
+    <div class="cs-split">
+      <div class="cs-split__label"><h3>Mounted tablet and speculative AR glasses</h3></div>
+      <div class="cs-split__body">
+        <p>
+          Alongside the mobile app, I explored two hands-free form factors: a 1024x768 landscape tablet mounted on Marcus's wheelchair (shown in the hero) with 56px+ targets, and a speculative AR smart-glasses concept for spatial-audio boarding guidance.
+        </p>
+        <p class="cs-scope-note" style="margin-top:0;">
+          <strong>Scope note:</strong> The AR smart-glasses screen below is a speculative design exploration for hands-free boarding guidance. It was not prototyped on hardware or tested with riders.
+        </p>
+      </div>
+    </div>
+
+    <figure class="cs-plate">
+      <div class="cs-plate__frame">
+        <img src="../../assets/ux/accobus-glasses.webp" alt="Speculative AR smart glasses boarding overlay showing Wheelchair space 3 steps ahead and spatial audio cue with WCAG annotations 1 to 4" width="1400" height="618" loading="lazy" decoding="async">
+      </div>
+      <div class="cs-plate__bar">
+        <figcaption>Speculative AR glasses concept: pairs subtle visual floor framing with spatial audio ("Wheelchair space, 3 steps ahead") while avoiding flashing cues (SC 2.3.3).</figcaption>
+        <button class="cs-zoom-btn" type="button" data-ux-inspect="../../assets/ux/accobus-glasses.webp" data-ux-folio="07" data-ux-title="AccoBus: Speculative AR smart glasses concept" data-ux-note="Untested hands-free concept pairing spatial audio with low-opacity visual cues inside the bus.">View full-size &nearr;</button>
+      </div>
+    </figure>
+
+    <details class="research-details" style="margin-top:24px;">
+      <summary>Quick screen switcher (compare all 7 boards in one frame)</summary>
+      <div class="cs-evidence-grid" style="margin-top:12px;padding-bottom:16px;">
+        <figure class="cs-figure">
+          <img id="bus-wire-img" src="../../assets/ux/accobus-core.webp" alt="AccoBus screen for selected passenger need" width="1252" height="830" loading="lazy" decoding="async">
+          <figcaption id="bus-wire-cap"></figcaption>
+        </figure>
+        <div style="display:grid;gap:10px;align-content:start;">
+          <button class="pill-btn" type="button" data-bus-wire="assets/ux/accobus-tablet.webp" data-bus-cap="Wheelchair-mounted landscape view keeps live camera detection next to bay status.">Mounted wheelchair view</button>
+          <button class="pill-btn" type="button" data-bus-wire="assets/ux/accobus-core.webp" data-bus-cap="Home &amp; Settings: large 44px targets and toggles checked to AAA contrast.">Home &amp; settings</button>
+          <button class="pill-btn" type="button" data-bus-wire="assets/ux/accobus-journey.webp" data-bus-cap="AR camera points at approaching buses to read route numbers aloud in 9.79:1 contrast.">Journey &amp; AR bus reader</button>
+          <button class="pill-btn" type="button" data-bus-wire="assets/ux/accobus-alerts.webp" data-bus-cap="Visual disruption banner stays on screen until dismissed instead of relying on station audio.">Persistent deaf alerts</button>
+          <button class="pill-btn" type="button" data-bus-wire="assets/ux/accobus-tickets.webp" data-bus-cap="Warm peach background (Rello &amp; Bigham, 2017) with clear My Tickets button.">Dyslexia peach &amp; tickets</button>
+          <button class="pill-btn" type="button" data-bus-wire="assets/ux/bus-route126.webp" data-bus-cap="Early paper wireframe mapping WCAG success criteria onto every control.">Annotated paper sketch</button>
+          <button class="pill-btn" type="button" data-bus-wire="assets/ux/accobus-glasses.webp" data-bus-cap="Early hands-free AR glasses concept for boarding guidance (untested).">AR glasses concept</button>
+        </div>
+      </div>
+    </details>
   </section>
 
-  <section class="cs-prose-section">
-    <h2>Outcome and next steps</h2>
-    <p>
-      The final prototype scored 76.7 on SUS, with testers rating AR bus detection and haptic alerts most helpful.
-    </p>
-    <p>
-      <strong>Limits &amp; next steps:</strong> Testers were students simulating impairments, not disabled bus riders. Next, I'd test at Birmingham bus stops with wheelchair users, deaf passengers, and partially sighted riders.
-    </p>
+  <section class="cs-prose-section" id="testing">
+    <h2>Testing and what changed</h2>
+    <div class="cs-split">
+      <div class="cs-split__label"><h3>Remote Maze study (n = 6)</h3></div>
+      <div class="cs-split__body">
+        <p>
+          Six Birmingham City University postgraduate students completed five persona-based tasks remotely in Maze (4-5 August 2026) under simulated constraints (muted sound, maximum text zoom), followed by SUS and a comparative accessibility rating.
+        </p>
+        <div class="cs-table-wrap" style="margin-top:4px;">
+          <table class="cs-eval-table">
+            <thead>
+              <tr><th>Metric</th><th>Result</th><th>Context</th></tr>
+            </thead>
+            <tbody>
+              <tr class="cs-eval-table__summary"><td>System Usability Scale (SUS)</td><td class="cs-eval-table__metric">76.7 / 100</td><td>Range 65 to 90 (n = 6), above the 68 industry benchmark</td></tr>
+              <tr><td>Accessibility vs other transit apps</td><td><strong>7.8 / 10</strong></td><td>Comparative rating across n = 5 responses</td></tr>
+              <tr><td>Most valued features</td><td><strong>AR Camera &amp; Haptic Alerts</strong></td><td>Both cited most helpful (2 participants each)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="cs-compare">
+      <div class="cs-compare__col">
+        <h4>Before testing</h4>
+        <ul>
+          <li>Active tickets sat behind two differently named links, so testers P3 and P6 hesitated when showing a ticket at boarding.</li>
+          <li>First-time riders (P2, P5) struggled to spot where to buy a new fare because My Route dominated the top of Home.</li>
+        </ul>
+      </div>
+      <div class="cs-compare__col cs-compare__col--after">
+        <h4>After iteration</h4>
+        <ul>
+          <li>Standardised every ticket entry point to <strong>My Tickets</strong> and added explicit helper copy ("Tap to show your QR ticket to the driver") above View Ticket.</li>
+          <li>Added a clear secondary <strong>Buy a Ticket</strong> button directly below My Route without slowing down regular one-tap commuters.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs-prose-section" id="outcome">
+    <h2>Outcome and reflection</h2>
+    <div class="cs-split">
+      <div class="cs-split__label"><h3>Limits and next steps</h3></div>
+      <div class="cs-split__body">
+        <p>
+          Writing WCAG 2.2 criteria directly onto sketches changed how I design: accessibility stopped being a checklist at the end and shaped the core layout, colour tokens, and offline failure states from day one.
+        </p>
+        <p>
+          <strong>Honest limit:</strong> All six Maze testers were non-disabled students simulating impairments, not disabled bus riders. Next, I would run kerbside field sessions at Birmingham stops with wheelchair users, deaf passengers, and partially sighted riders.
+        </p>
+      </div>
+    </div>
 
     <details class="research-details">
-      <summary>Research details</summary>
+      <summary>References and study metadata</summary>
       <div class="research-details__body">
-        <p><strong>Contrast fixes checked programmatically (SC 1.4.6):</strong> Green status text increased from 6.72:1 to 7.66:1, card borders rose from 1.23:1 to 3.1:1 (SC 1.4.11 non-text), AR camera overlay scored 9.79:1, and warm dyslexia backgrounds reached ~16:1 with dark text.</p>
         <p><strong>Published evidence:</strong> Masabi &amp; NXWM (2024, 43M journeys); NXWM WheelsOnboard trial (49% longer journeys, 28% fewer trips from bay uncertainty); Pundlik et al. (2024, 10m+ GPS stop errors); Department for Transport (2023); Rello &amp; Bigham (2017), <em>Good Background Colors for Readers</em>.</p>
-        <p><strong>Maze testing (4–5 Aug 2026):</strong> n = 6, SUS mean 76.7 (range 65–90), comparative accessibility rating 7.8 / 10 (n = 5).</p>
+        <p><strong>Maze testing (4-5 Aug 2026):</strong> n = 6, SUS mean 76.7 (range 65-90), comparative accessibility rating 7.8 / 10 (n = 5).</p>
       </div>
     </details>
   </section>
@@ -219,6 +450,7 @@
         <a class="footer-num-link" href="../../case-studies/dissertation/"><span>07 Spoken street alerts</span><span>&rarr;</span></a>
         <a class="footer-num-link" href="../../case-studies/accobus/"><span>08 AccoBus</span><span>&rarr;</span></a>
         <a class="footer-num-link" href="../../case-studies/navigating-the-city/"><span>09 Navigating the City</span><span>&rarr;</span></a>
+        <a class="footer-num-link" href="../../case-studies/vessel/"><span>10 VESSEL (VR)</span><span>&rarr;</span></a>
       </div>
   </div>
   <div class="footer-bottom-bar">

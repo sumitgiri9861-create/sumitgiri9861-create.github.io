@@ -77,18 +77,26 @@
   <a class="cs-breadcrumb" href="../../case-studies/">&larr; All case studies</a>
 
   <section class="cs-page-hero" data-tint="green">
-    <p class="availability-pill" style="margin:0 0 14px;">Outdoor field evaluation</p>
+    <p class="availability-pill" style="margin:0 0 14px;">Outdoor field evaluation · 18 recorded walks</p>
     <h1>Navigating the City: comparing 2D map, AR Live View, and <span class="hand-accent">audio</span> directions</h1>
     <p class="cs-page-lead">
-      I expected holding up a phone for AR directions to feel hardest on the street. Instead, audio-only caused the most wrong turns and the highest frustration.
+      I expected holding up a phone for AR directions to create the highest workload on real UK streets. Instead, audio-only averaged 3.83 errors per walk and ranked last with every participant.
     </p>
 
     <div class="cs-tldr-strip">
       <div class="cs-tldr-cell"><span>My role</span><strong>Solo researcher</strong></div>
-      <div class="cs-tldr-cell"><span>Team</span><strong>Solo (with 6 walkers)</strong></div>
-      <div class="cs-tldr-cell"><span>Time</span><strong>Jun – Aug 2026</strong></div>
+      <div class="cs-tldr-cell"><span>Participants</span><strong>6 walkers, 18 street walks</strong></div>
+      <div class="cs-tldr-cell"><span>Time</span><strong>Jun - Aug 2026</strong></div>
       <div class="cs-tldr-cell"><span>Tools</span><strong>Google Maps, NASA-TLX, SUS, SPSS</strong></div>
     </div>
+
+    <ul class="cs-toc" aria-label="Case study sections">
+      <li><a href="#problem"><span>01</span> The question</a></li>
+      <li><a href="#method"><span>02</span> Routes &amp; hypotheses</a></li>
+      <li><a href="#results"><span>03</span> Quantitative results</a></li>
+      <li><a href="#recommendations"><span>04</span> Findings &amp; design rules</a></li>
+      <li><a href="#outcome"><span>05</span> Limits &amp; next step</a></li>
+    </ul>
 
     <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;">
       <div class="topic-pills">
@@ -98,39 +106,103 @@
       <button class="pill-btn pill-btn--pop game-launch-btn" type="button" data-game-launch="which-way">Play Which Way? mini-game</button>
     </div>
 
-    <div class="cs-hero-frame vt-navcity" data-tint="green">
-      <img src="../../assets/ux/nav-hero.webp" alt="Comparison chart of mental workload and usability scores for 2D Map, AR Live View, and Audio-Only" width="1440" height="900">
+    <figure class="cs-plate" style="margin-top:0;">
+      <div class="cs-plate__frame cs-plate__frame--flush cs-hero-frame vt-navcity" data-tint="green" style="margin-bottom:0;aspect-ratio:auto;">
+        <img src="../../assets/ux/nav-hero.webp" alt="Comparison chart of mental workload and usability scores for 2D Map, AR Live View, and Audio-Only" width="1440" height="900">
+      </div>
+      <div class="cs-plate__bar">
+        <figcaption>Summary across 18 outdoor walks around Eastside Birmingham: 2D Map held the lowest workload and highest usability, while Audio-Only triggered 23 total errors.</figcaption>
+        <button class="cs-zoom-btn" type="button" data-ux-inspect="../../assets/ux/nav-hero.webp" data-ux-folio="01" data-ux-title="Navigating the City: Workload &amp; Usability Summary" data-ux-note="Side-by-side NASA-TLX workload and SUS usability comparison across all three Google Maps walking modes.">View full-size &nearr;</button>
+      </div>
+    </figure>
+  </section>
+
+  <section class="cs-prose-section" id="problem">
+    <h2>The question</h2>
+    <div class="cs-split">
+      <div class="cs-split__label"><h3>Conflicting evidence on outdoor pedestrian navigation</h3></div>
+      <div class="cs-split__body">
+        <p>
+          Walking to an unfamiliar address sounds easy until you try doing it in traffic without staring down at a screen. Earlier studies disagreed sharply: Rehrl et al. (2014) found AR created higher workload, Dong et al. (2021) found AR reduced it, and a 2025 review of 88 handheld AR studies reported inconsistent outdoor outcomes.
+        </p>
+        <p>
+          No published study had tested Google Maps' three everyday options (2D map, AR Live View, and screen-off Audio-Only) side by side on real UK streets.
+        </p>
+      </div>
     </div>
-    <p class="margin-note">3.83 errors per walk on audio-only is the moment this turned into my dissertation topic.</p>
   </section>
 
-  <section class="cs-prose-section">
-    <h2>The problem</h2>
-    <p>
-      Walking to an unfamiliar address sounds easy until you try doing it in rain or busy traffic without staring down at a screen. Existing papers disagreed on whether phone AR helps pedestrians or wears them out.
-    </p>
-    <p>
-      No published study had tested Google Maps' three everyday options (2D map, AR Live View and screen-off audio) side by side on real UK streets.
-    </p>
+  <section class="cs-prose-section" id="method">
+    <h2>Routes and hypotheses</h2>
+    <div class="cs-split">
+      <div class="cs-split__label"><h3>Within-subjects outdoor field protocol</h3></div>
+      <div class="cs-split__body">
+        <p>
+          I mapped three non-overlapping 0.2-mile walking loops (~5 minutes each, at least two decision junctions) starting from Birmingham City University's STEAMhouse campus: University Locks (2D Map), Millennium Point (AR Live View), and Coleshill Street (Audio-Only).
+        </p>
+        <p>
+          Six MSc UX students walked all three routes on their own phones in Latin-square order (18 recorded walks total), completing raw NASA-TLX, SUS, error/hesitation logs, preference rankings, and a short debrief after each walk.
+        </p>
+      </div>
+    </div>
+
+    <div class="cs-cards-grid" aria-label="Study hypotheses and outcomes">
+      <article class="cs-card">
+        <span class="cs-card__kicker">H1 · Not supported</span>
+        <h4>AR would carry highest workload</h4>
+        <p>I expected holding and scanning the phone outdoors with Live View to outweigh lower mental rotation demands. Instead, Audio-Only produced the highest workload (51.1 vs 36.1).</p>
+      </article>
+      <article class="cs-card cs-card--accent">
+        <span class="cs-card__kicker">H2 · Supported in sample</span>
+        <h4>2D Map would perform best</h4>
+        <p>2D Map achieved the lowest workload (28.3), highest usability (80.4), fastest task time (245.3s), and zero navigation errors across all six walks.</p>
+      </article>
+      <article class="cs-card">
+        <span class="cs-card__kicker">H3 · Supported in sample</span>
+        <h4>Audio-Only would score lowest</h4>
+        <p>All six walkers ranked Audio-Only last (SUS 40.4), with 5 of 6 walks needing a researcher hint and 23 total errors recorded.</p>
+      </article>
+    </div>
+
+    <figure class="cs-plate">
+      <div class="cs-plate__frame cs-plate__frame--flush">
+        <img src="../../assets/ux/nav-routes.webp" alt="Map of three Eastside Birmingham walking routes starting at BCU STEAMhouse: 2D Map to University Locks, AR Live View to Millennium Point, and Audio-Only to Coleshill St" width="1400" height="467" loading="lazy" decoding="async">
+      </div>
+      <div class="cs-plate__bar">
+        <figcaption><strong>Three non-overlapping Eastside Birmingham routes:</strong> each ~0.2 miles from BCU STEAMhouse with at least two decision points, rotated in order across participants.</figcaption>
+        <button class="cs-zoom-btn" type="button" data-ux-inspect="../../assets/ux/nav-routes.webp" data-ux-folio="02" data-ux-title="Navigating the City: Three Birmingham Walking Routes" data-ux-note="STEAMhouse to University Locks (2D), Millennium Point (AR), and Coleshill St (Audio-Only).">View full-size &nearr;</button>
+      </div>
+    </figure>
   </section>
 
-  <section class="cs-prose-section">
-    <h2>What I did</h2>
+  <section class="cs-prose-section" id="results">
+    <h2>Quantitative results</h2>
     <p>
-      I set up three walking loops starting outside Birmingham City University's STEAMhouse campus. Six postgraduate students each walked all three routes in rotated order using every mode once, completing 18 recorded walks in total.
-    </p>
-  </section>
-
-  <section class="cs-prose-section">
-    <h2>What I found</h2>
-    <p>
-      I expected holding up a phone for AR Live View to be the hardest work. The street walks proved me wrong.
-    </p>
-    <p>
-      All six walkers ranked audio-only last. Screen-off instructions gave bare yard counts with no landmark to check against, leaving people guessing which junction meant turn left.
+      All six participants completed every condition (18 walks total). Friedman tests in SPSS showed significant overall differences across modes for workload (&chi;&sup2;(2) = 9.33, p = .009, W = .78), usability (&chi;&sup2;(2) = 9.00, p = .011, W = .75), errors (&chi;&sup2;(2) = 11.47, p = .003, W = .96), and hesitation (&chi;&sup2;(2) = 8.45, p = .015, W = .70).
     </p>
 
-    <div class="stat-bars" aria-label="Usability score summary out of 100">
+    <div class="cs-table-wrap">
+      <table class="cs-eval-table">
+        <thead>
+          <tr>
+            <th>Measure (M, SD · n = 6)</th>
+            <th>2D Map</th>
+            <th>AR Live View</th>
+            <th>Audio-Only</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>NASA-TLX workload (lower better)</td><td><strong>28.3 (15.5)</strong></td><td>36.1 (13.5)</td><td>51.1 (13.6)</td></tr>
+          <tr class="cs-eval-table__summary"><td>SUS usability (higher better)</td><td><strong>80.4 (11.7)</strong></td><td>75.0 (14.0)</td><td>40.4 (12.0)</td></tr>
+          <tr><td>Task time in seconds</td><td><strong>245.3 (26.9)</strong></td><td>297.6 (37.0)</td><td>279.5 (29.2)</td></tr>
+          <tr><td>Mean navigation errors (total)</td><td><strong>0.00 (0)</strong></td><td>0.33 (2)</td><td>3.83 (23)</td></tr>
+          <tr><td>Mean hesitation score</td><td><strong>1.17</strong></td><td>2.17</td><td>5.83</td></tr>
+          <tr><td>Walks needing a hint</td><td><strong>0 / 6</strong></td><td>1 / 6</td><td>5 / 6</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="stat-bars" aria-label="Usability score summary out of 100" style="margin-top:24px;">
       <div class="stat-bar-row">
         <strong>2D Map (SUS)</strong>
         <div class="stat-bar-track"><div class="stat-bar-fill stat-bar-fill--best" style="width:80.4%;"></div></div>
@@ -147,69 +219,80 @@
         <span>40.4 / 100</span>
       </div>
     </div>
+
+    <figure class="cs-plate">
+      <div class="cs-plate__frame">
+        <img src="../../assets/ux/nav-chart.webp" alt="Workload and usability scores across the three modes showing audio scored lowest on usability and highest on workload" width="1400" height="723" loading="lazy" decoding="async">
+      </div>
+      <div class="cs-plate__bar">
+        <figcaption><strong>Workload vs usability across modes:</strong> without a visual confirmation cue on the street, hesitation jumped nearly five-fold and wrong turns spiked.</figcaption>
+        <button class="cs-zoom-btn" type="button" data-ux-inspect="../../assets/ux/nav-chart.webp" data-ux-folio="03" data-ux-title="Navigating the City: NASA-TLX &amp; SUS Chart" data-ux-note="Comparison showing 2D Map lowest workload and Audio-Only lowest usability across 18 walks.">View full-size &nearr;</button>
+      </div>
+    </figure>
   </section>
 
-  <section class="cs-prose-section">
-    <h2>Design decisions</h2>
-    <p>
-      Watching people hesitate at junctions gave me three changes for any walking directions:
-    </p>
-    <ul>
-      <li><strong>Name visible landmarks:</strong> say "turn left after the brick bridge" instead of bare yard counts.</li>
-      <li><strong>Confirm right turns straight away:</strong> tell walkers immediately that they took the right road instead of staying quiet.</li>
-      <li><strong>Put distance on AR arrows:</strong> people liked huge street arrows, yet couldn't tell how much further they had to hold their arm up.</li>
-    </ul>
+  <section class="cs-prose-section" id="recommendations">
+    <h2>What walkers said and design rules</h2>
+    <div class="cs-cards-grid cs-cards-grid--4">
+      <article class="cs-card cs-card--accent">
+        <span class="cs-card__kicker">Theme 01</span>
+        <h4>No visual check in audio</h4>
+        <p>With the phone pocketed, walkers could not verify whether a spoken turn matched the junction in front of them.</p>
+      </article>
+      <article class="cs-card">
+        <span class="cs-card__kicker">Theme 02</span>
+        <h4>Bare yard counts mislead</h4>
+        <p>Spoken distances ("in 60 yards") without visible landmarks caused repeated wrong turns at closely spaced streets.</p>
+      </article>
+      <article class="cs-card">
+        <span class="cs-card__kicker">Theme 03</span>
+        <h4>AR arm fatigue</h4>
+        <p>Participants liked large floating street arrows but grew tired holding the phone up without knowing how far remained.</p>
+      </article>
+      <article class="cs-card">
+        <span class="cs-card__kicker">Theme 04</span>
+        <h4>2D familiarity</h4>
+        <p>Every participant already used 2D maps daily; seeing their own moving dot felt familiar and reassuring.</p>
+      </article>
+    </div>
 
-    <div class="cs-evidence-grid">
-      <figure class="cs-figure">
-        <img src="../../assets/ux/nav-routes.webp" alt="Map of three Eastside Birmingham walking routes starting at BCU STEAMhouse" width="1400" height="467" loading="lazy">
-        <figcaption>The three routes walked around BCU STEAMhouse, rotated across modes.</figcaption>
-      </figure>
-      <figure class="cs-figure">
-        <img src="../../assets/ux/nav-chart.webp" alt="Workload and usability scores across the three modes showing audio scored lowest" width="1400" height="723" loading="lazy">
-        <figcaption>Without a visual check, hesitation doubled and errors shot up.</figcaption>
-      </figure>
+    <div class="cs-compare">
+      <div class="cs-compare__col cs-compare__col--after">
+        <h4>Design rules for spoken audio cues</h4>
+        <ul>
+          <li><strong>Name visible landmarks:</strong> say &ldquo;turn left after the brick bridge&rdquo; instead of bare yard counts.</li>
+          <li><strong>Confirm right turns immediately:</strong> tell walkers straight away when they are on the right road instead of staying silent.</li>
+        </ul>
+      </div>
+      <div class="cs-compare__col">
+        <h4>Design rules for handheld AR</h4>
+        <ul>
+          <li><strong>Show remaining distance on arrows:</strong> help walkers decide when to lower the phone safely.</li>
+          <li><strong>Design for quick glances:</strong> pair glanceable AR checks with pocketed guidance rather than continuous arm-up holding.</li>
+        </ul>
+      </div>
     </div>
   </section>
 
-  <section class="cs-prose-section">
-    <h2>Testing and what changed</h2>
-    <p>
-      Testing audio directions on real streets changed the direction of my master's research. Rather than trying to fix everything inside a 2D map, I focused on how spoken cues themselves should be written and timed.
-    </p>
-  </section>
-
-  <section class="cs-prose-section">
-    <h2>Outcome and next steps</h2>
-    <p>
-      This study led directly to my <a href="../dissertation/" style="color:var(--brick);text-decoration:underline;">MSc dissertation on spoken environmental alerts</a> for visually impaired pedestrians.
-    </p>
-    <p>
-      <strong>Limits:</strong> The group was small and each mode stayed tied to one route, so route difficulty and mode can't be separated fully. Next, I'd rotate routes across modes with more walkers.
-    </p>
+  <section class="cs-prose-section" id="outcome">
+    <h2>Limits and direct link to my dissertation</h2>
+    <div class="cs-split">
+      <div class="cs-split__label"><h3>Honest methodological limits</h3></div>
+      <div class="cs-split__body">
+        <p>
+          Watching screen-off audio navigation break down outdoors (3.83 errors per walk) directly sparked my <a href="../dissertation/" style="color:var(--ultra);text-decoration:underline;">MSc dissertation on spoken street alerts</a> for visually impaired pedestrians.
+        </p>
+        <p class="cs-scope-note" style="margin-top:0;">
+          <strong>Limits to read cautiously:</strong> Each mode stayed tied to one fixed route, so route layout and navigation mode are confounded even though order was rotated via Latin square. All six walkers were daily 2D map users on personal phones with different GPS/camera specs, and no pairwise Wilcoxon contrast survived Bonferroni correction (&alpha; = .017, n = 6), so pairwise gaps remain directional trends. A follow-up should counter-balance routes across modes with a larger sample.
+        </p>
+      </div>
+    </div>
 
     <details class="research-details">
-      <summary>Research details</summary>
+      <summary>Full statistical breakdown and references</summary>
       <div class="research-details__body">
         <p><strong>Design:</strong> Within-subjects Latin-square field study around BCU STEAMhouse (n = 6 MSc UX students, 18 walks on 31 Jul &amp; 2 Aug 2026).</p>
-        <table class="study-table">
-          <thead>
-            <tr>
-              <th>Measure</th>
-              <th>2D Map</th>
-              <th>AR Live View</th>
-              <th>Audio-Only</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td>NASA-TLX workload (lower better)</td><td><strong>28.3</strong></td><td>36.1</td><td>51.1</td></tr>
-            <tr><td>SUS usability (higher better)</td><td><strong>80.4</strong></td><td>75.0</td><td>40.4</td></tr>
-            <tr><td>Task time (seconds)</td><td><strong>245.3</strong></td><td>297.6</td><td>279.5</td></tr>
-            <tr><td>Mean errors per walk</td><td><strong>0.00</strong></td><td>0.33</td><td>3.83</td></tr>
-            <tr><td>Walks needing a hint</td><td>0 / 6</td><td>1 / 6</td><td>5 / 6</td></tr>
-          </tbody>
-        </table>
-        <p><strong>Non-parametric SPSS tests:</strong> Friedman tests showed significant mode differences for workload (&chi;&sup2;(2) = 9.33, p = .009, W = .78), usability (&chi;&sup2;(2) = 9.00, p = .011, W = .75), and errors (&chi;&sup2;(2) = 11.47, p = .003, W = .96). No pairwise Wilcoxon comparison survived Bonferroni correction (&alpha; = .017, n = 6), so pairwise contrasts remain directional trends.</p>
+        <p><strong>Non-parametric SPSS tests:</strong> Friedman tests showed significant mode differences for workload (&chi;&sup2;(2) = 9.33, p = .009, W = .78), usability (&chi;&sup2;(2) = 9.00, p = .011, W = .75), errors (&chi;&sup2;(2) = 11.47, p = .003, W = .96), hesitation (&chi;&sup2;(2) = 8.45, p = .015, W = .70), and task time (&chi;&sup2;(2) = 6.33, p = .042, W = .53). Pairwise Wilcoxon tests did not survive Bonferroni correction (&alpha; = .017, n = 6).</p>
         <p><strong>Prior literature:</strong> Rehrl et al. (2014), Dong et al. (2021), and a 2025 review of 88 outdoor handheld AR studies.</p>
       </div>
     </details>
@@ -250,6 +333,7 @@
         <a class="footer-num-link" href="../../case-studies/dissertation/"><span>07 Spoken street alerts</span><span>&rarr;</span></a>
         <a class="footer-num-link" href="../../case-studies/accobus/"><span>08 AccoBus</span><span>&rarr;</span></a>
         <a class="footer-num-link" href="../../case-studies/navigating-the-city/"><span>09 Navigating the City</span><span>&rarr;</span></a>
+        <a class="footer-num-link" href="../../case-studies/vessel/"><span>10 VESSEL (VR)</span><span>&rarr;</span></a>
       </div>
   </div>
   <div class="footer-bottom-bar">

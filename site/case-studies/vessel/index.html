@@ -90,6 +90,14 @@
       <div class="cs-tldr-cell"><span>Tools</span><strong>Unity, Meta Quest 2, Figma</strong></div>
     </div>
 
+    <ul class="cs-toc" aria-label="Case study sections">
+      <li><a href="#problem"><span>01</span> The problem</a></li>
+      <li><a href="#research"><span>02</span> Research &amp; synthesis</a></li>
+      <li><a href="#design"><span>03</span> World &amp; VR interaction</a></li>
+      <li><a href="#testing"><span>04</span> Meta Quest pilot</a></li>
+      <li><a href="#outcome"><span>05</span> Outcome &amp; reflection</a></li>
+    </ul>
+
     <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;">
       <div class="topic-pills">
         <span class="topic-pill">VR / Spatial UX</span>
@@ -97,83 +105,185 @@
       </div>
     </div>
 
-    <div class="cs-hero-frame vt-vessel" data-tint="teal">
-      <img src="../../assets/ux/vessel-hero.webp" alt="Low-poly mountain and pine tree terrain inside the VESSEL Unity VR world" width="1226" height="558">
-    </div>
-    <p class="margin-note">A small pilot with 4 participants on Meta Quest 2 scored 80.2 on SUS.</p>
-  </section>
-
-  <section class="cs-prose-section">
-    <h2>The problem</h2>
-    <p>
-      Mindfulness can support wellbeing, yet sitting still and holding sustained focus is hard for beginners. Purely passive relaxation often lets the mind wander, while goal-heavy apps turn unwinding into another task to complete.
-    </p>
-  </section>
-
-  <section class="cs-prose-section">
-    <h2>What I did</h2>
-    <p>
-      Working with M. Sahas Manikanta on our Birmingham City University AR/VR module, we surveyed 20 people and interviewed 4 to understand why people disengage when trying to relax.
-    </p>
-    <p>
-      I led the design and Unity build of the VESSEL VR world and its core interactions (movement, in-world object library, spawning and placement) on Meta Quest 2.
-    </p>
-  </section>
-
-  <section class="cs-prose-section">
-    <h2>What I found</h2>
-    <p>
-      Most survey respondents experienced attention drift when trying to relax, 85% preferred an interactive way to unwind over passive viewing, and only 1 of 20 found existing tools very helpful. All 4 interviewees wanted low-pressure engagement with freedom to choose, free from scores or right and wrong outcomes.
-    </p>
-  </section>
-
-  <section class="cs-prose-section">
-    <h2>Design decisions</h2>
-    <ul>
-      <li><strong>Calm low-poly world:</strong> terrain, mountains, trees, stones, houses, ponds, sun and snow with open space and no scores, timers or failure states.</li>
-      <li><strong>Direct entry, no long tutorial:</strong> users step straight into the world and explore at their own pace with simple walk, jump and look controls.</li>
-      <li><strong>In-world object library:</strong> a floating menu with large Trees, Stones and Houses buttons and ray-based selection from the Meta Quest controller.</li>
-      <li><strong>Simpler visible placement:</strong> we replaced complex drag-and-drop with an easier select, spawn and visible placement flow inside the world.</li>
-    </ul>
-
-    <div class="cs-evidence-grid">
-      <figure class="cs-figure">
-        <img src="../../assets/ux/vessel-library.webp" alt="Floating in-world object library showing Trees, Stones, and House buttons above the snowy terrain" width="1226" height="558" loading="lazy" decoding="async">
-        <figcaption>The floating object library keeps spawning inside the 3D world instead of pulling users into nested menus.</figcaption>
-      </figure>
-      <figure class="cs-figure">
-        <img src="../../assets/ux/vessel-interaction.webp" alt="Four-step VR controller interaction sequence: Open Library, Select, Place, and Rearrange" width="1226" height="577" loading="lazy" decoding="async">
-        <figcaption>The four-step controller flow: open the library, select an object, place it in the world, and rearrange it freely.</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section class="cs-prose-section">
-    <h2>Testing and what changed</h2>
-    <p>
-      We ran individual ~25-minute guerrilla usability sessions with 4 participants on Meta Quest 2, combining orientation, structured tasks, free exploration, SUS and a short feedback interview.
-    </p>
-    <p>
-      Participants liked entering straight into the environment without a compulsory tutorial and valued having no fixed objective. One participant hesitated because it wasn't clear whether an object had been selected or placed, so we added visible selection highlighting, short audio cues for selecting and placing objects, and gentle ambient music that can be paused in-world.
-    </p>
-
-    <figure class="cs-figure">
-      <img src="../../assets/ux/vessel-feedback.webp" alt="Snowy VESSEL VR scene with a selected pine tree highlighted in blue and controller ray" width="1226" height="558" loading="lazy" decoding="async">
-      <figcaption>After testing, selected trees highlight visibly and play a soft audio confirmation when picked or placed.</figcaption>
+    <figure class="cs-plate" style="margin-top:0;">
+      <div class="cs-plate__frame cs-plate__frame--flush cs-hero-frame vt-vessel" data-tint="teal" style="margin-bottom:0;aspect-ratio:auto;">
+        <img src="../../assets/ux/vessel-hero.webp" alt="Low-poly mountain and pine tree terrain inside the VESSEL Unity VR world" width="1226" height="558">
+      </div>
+      <div class="cs-plate__bar">
+        <figcaption>In-headset Unity view of VESSEL: open low-poly alpine terrain with reactive snow heights, built for unhurried exploration on Meta Quest 2.</figcaption>
+        <button class="cs-zoom-btn" type="button" data-ux-inspect="../../assets/ux/vessel-hero.webp" data-ux-folio="01" data-ux-title="VESSEL: Low-poly alpine Unity world" data-ux-note="Direct-entry VR environment with zero scores, timers, or forced tutorials.">View full-size &nearr;</button>
+      </div>
     </figure>
   </section>
 
-  <section class="cs-prose-section">
-    <h2>Outcome and next steps</h2>
-    <p>
-      The prototype scored 80.2 on the System Usability Scale (n = 4), with participants finding the core controls easy to learn and progressing quickly to independent exploration.
-    </p>
-    <p>
-      <strong>Limits &amp; next steps:</strong> This was a small four-person pilot focused on usability and interaction clarity rather than clinical or therapeutic outcomes, and precise object placement sometimes took more than one attempt. Next, I'd test with a larger and more varied group, refine placement precision, and gradually expand the object library while keeping the world uncluttered.
-    </p>
+  <section class="cs-prose-section" id="problem">
+    <h2>The problem</h2>
+    <div class="cs-split">
+      <div class="cs-split__label"><h3>Sitting still is hard for beginners</h3></div>
+      <div class="cs-split__body">
+        <p>
+          Mindfulness supports wellbeing, yet sitting still and holding sustained focus is hard for beginners. Purely passive relaxation often lets the mind wander, while goal-heavy wellness apps turn unwinding into another streak to protect.
+        </p>
+        <p>
+          Inspired by <strong>Sandplay Therapy</strong> (where people build miniature worlds from symbolic objects without right or wrong answers), we asked: how might people unwind through gentle embodied creation in VR?
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs-prose-section" id="research">
+    <h2>Research and synthesis</h2>
+    <div class="cs-split">
+      <div class="cs-split__label"><h3>Survey (n = 20) &amp; interviews (n = 4)</h3></div>
+      <div class="cs-split__body">
+        <p>
+          Working with M. Sahas Manikanta on our Birmingham City University AR/VR module, we surveyed 20 people and interviewed 4 to understand why people disengage when trying to relax, then combined those findings with <em>Inner Garden</em> (Roo et al., 2017) and embodied VR mindfulness literature.
+        </p>
+        <div class="cs-table-wrap" style="margin-top:4px;">
+          <table class="cs-eval-table">
+            <thead>
+              <tr><th>Finding</th><th>Result</th><th>Design implication</th></tr>
+            </thead>
+            <tbody>
+              <tr class="cs-eval-table__summary"><td>Preferred interactive unwinding over passive</td><td class="cs-eval-table__metric">85%</td><td>Give hands something gentle to shape instead of passive viewing</td></tr>
+              <tr><td>Disengage due to distraction, boredom or repetition</td><td><strong>50%</strong></td><td>Keep interaction open-ended rather than scripted loops</td></tr>
+              <tr><td>Found existing relaxation tools very helpful</td><td><strong>1 / 20</strong></td><td>Avoid rigid guided timers and performance streaks</td></tr>
+              <tr><td>Interviewees wanting low-pressure freedom</td><td><strong>4 / 4</strong></td><td>Zero scores, rankings, or failure states anywhere in the world</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="cs-cards-grid" aria-label="Six affinity synthesis principles">
+      <article class="cs-card cs-card--accent">
+        <span class="cs-card__kicker">01 · Focus</span>
+        <h4>Redirect attention drift</h4>
+        <p>Hold wandering attention through gentle hands-on placement rather than forcing stillness.</p>
+      </article>
+      <article class="cs-card">
+        <span class="cs-card__kicker">02 · Agency</span>
+        <h4>No right or wrong answers</h4>
+        <p>Remove timers, targets, and tutorials so users step straight into open creative space.</p>
+      </article>
+      <article class="cs-card">
+        <span class="cs-card__kicker">03 · Sensory balance</span>
+        <h4>Calm, responsive feedback</h4>
+        <p>Keep the low-poly world uncluttered while giving crisp visual and audio confirmation when acting.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="cs-prose-section" id="design">
+    <h2>World and VR interaction</h2>
+    <div class="cs-split">
+      <div class="cs-split__label"><h3>Leading the Unity world &amp; core interactions</h3></div>
+      <div class="cs-split__body">
+        <p>
+          I led the design and Unity build of the VESSEL VR world and its core interactions (movement, in-world object library, spawning, and placement) on Meta Quest 2. Terrain responds naturally to slope and elevation: steep rock stays bare while high ground collects snow.
+        </p>
+        <p>
+          Because drag-and-drop in 3D space is awkward for VR beginners, we replaced it with a clearer four-step ray flow: open the floating library, select a category, place the object in the world, and rearrange it freely.
+        </p>
+      </div>
+    </div>
+
+    <ol class="cs-steps" aria-label="VESSEL four-step VR flow">
+      <li><span class="cs-steps__n">01</span><strong>Enter</strong><span>Step directly into the calm terrain with simple walk, jump, and look controls.</span></li>
+      <li><span class="cs-steps__n">02</span><strong>Select</strong><span>Toggle the floating in-world library for Trees, Stones, and Houses via controller ray.</span></li>
+      <li><span class="cs-steps__n">03</span><strong>Shape</strong><span>Spawn and place objects cleanly on the ground without finicky 3D dragging.</span></li>
+      <li><span class="cs-steps__n">04</span><strong>Experience</strong><span>Pause, rearrange, and listen to optional ambient soundscape at your own pace.</span></li>
+    </ol>
+
+    <figure class="cs-plate">
+      <div class="cs-plate__frame cs-plate__frame--flush">
+        <img src="../../assets/ux/vessel-library.webp" alt="Floating in-world object library showing Trees, Stones, and House buttons above the snowy terrain" width="1226" height="558" loading="lazy" decoding="async">
+      </div>
+      <div class="cs-plate__bar">
+        <figcaption><strong>In-world object library:</strong> a single floating panel with large Trees, Stones, and Houses buttons keeps creation inside the 3D space instead of pulling users into nested menus.</figcaption>
+        <button class="cs-zoom-btn" type="button" data-ux-inspect="../../assets/ux/vessel-library.webp" data-ux-folio="02" data-ux-title="VESSEL: Floating in-world object library" data-ux-note="Large ray-selectable category buttons floating directly inside the Unity VR environment.">View full-size &nearr;</button>
+      </div>
+    </figure>
+
+    <figure class="cs-plate">
+      <div class="cs-plate__frame cs-plate__frame--flush">
+        <img src="../../assets/ux/vessel-interaction.webp" alt="Four-step VR controller interaction sequence: Open Library, Select, Place, and Rearrange" width="1226" height="577" loading="lazy" decoding="async">
+      </div>
+      <div class="cs-plate__bar">
+        <figcaption><strong>Four-step Meta Quest controller sequence:</strong> Open Library, Select, Place, and Rearrange, replacing complex 3D drag-and-drop for first-time VR users.</figcaption>
+        <button class="cs-zoom-btn" type="button" data-ux-inspect="../../assets/ux/vessel-interaction.webp" data-ux-folio="03" data-ux-title="VESSEL: Four-step VR controller interaction" data-ux-note="Step-by-step Meta Quest 2 controller sequence from spawning to rearranging objects.">View full-size &nearr;</button>
+      </div>
+    </figure>
+  </section>
+
+  <section class="cs-prose-section" id="testing">
+    <h2>Meta Quest 2 pilot and iteration</h2>
+    <div class="cs-split">
+      <div class="cs-split__label"><h3>Guerrilla usability sessions (n = 4)</h3></div>
+      <div class="cs-split__body">
+        <p>
+          We ran individual ~25-minute guerrilla usability sessions with four participants on Meta Quest 2, combining safety briefing, orientation, six structured tasks (orient, explore, open library, spawn, place, rearrange), free exploration, SUS, and a short feedback interview.
+        </p>
+        <div class="cs-table-wrap" style="margin-top:4px;">
+          <table class="cs-eval-table">
+            <thead>
+              <tr><th>Pilot measure</th><th>Result</th><th>Participant takeaways</th></tr>
+            </thead>
+            <tbody>
+              <tr class="cs-eval-table__summary"><td>System Usability Scale (SUS)</td><td class="cs-eval-table__metric">80.2 / 100</td><td>n = 4 pilot on Meta Quest 2 (~25 min per session)</td></tr>
+              <tr><td>Direct entry</td><td><strong>Positive</strong></td><td>&ldquo;I liked entering the environment immediately instead of completing a long tutorial.&rdquo;</td></tr>
+              <tr><td>Open-ended play</td><td><strong>Positive</strong></td><td>&ldquo;I liked that there was no fixed objective.&rdquo;</td></tr>
+              <tr><td>Selection clarity</td><td><strong>Fixed in iteration</strong></td><td>&ldquo;I wanted a clearer indication of whether the object had been selected or placed.&rdquo;</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="cs-compare">
+      <div class="cs-compare__col">
+        <h4>What stayed</h4>
+        <ul>
+          <li>Direct entry into the snowy mountain world with no compulsory tutorial.</li>
+          <li>Zero scores, countdown timers, or right/wrong task objectives.</li>
+        </ul>
+      </div>
+      <div class="cs-compare__col cs-compare__col--after">
+        <h4>What changed after pilot</h4>
+        <ul>
+          <li>Added crisp <strong>blue selection highlighting</strong> when the controller ray targets an object.</li>
+          <li>Added soft <strong>audio cues</strong> for selecting and placing objects plus pausable ambient music inside the world.</li>
+        </ul>
+      </div>
+    </div>
+
+    <figure class="cs-plate">
+      <div class="cs-plate__frame cs-plate__frame--flush">
+        <img src="../../assets/ux/vessel-feedback.webp" alt="Snowy VESSEL VR scene with a selected pine tree highlighted in blue and controller ray" width="1226" height="558" loading="lazy" decoding="async">
+      </div>
+      <div class="cs-plate__bar">
+        <figcaption><strong>Post-test visual and audio confirmation:</strong> targeted pine trees now highlight clearly in blue along the controller ray and play a soft chime when picked or placed.</figcaption>
+        <button class="cs-zoom-btn" type="button" data-ux-inspect="../../assets/ux/vessel-feedback.webp" data-ux-folio="04" data-ux-title="VESSEL: Selection highlight and audio confirmation" data-ux-note="Iteration added directly from pilot testing so users always know when an object is selected or placed.">View full-size &nearr;</button>
+      </div>
+    </figure>
+  </section>
+
+  <section class="cs-prose-section" id="outcome">
+    <h2>Outcome and reflection</h2>
+    <div class="cs-split">
+      <div class="cs-split__label"><h3>Calm came from gentle focus, not doing nothing</h3></div>
+      <div class="cs-split__body">
+        <p>
+          We went in assuming calm meant removing activity. Building and testing VESSEL taught us that calm can come from redirecting attention through low-pressure creation where every cue fits quietly together.
+        </p>
+        <p class="cs-scope-note" style="margin-top:0;">
+          <strong>Honest limits &amp; next steps:</strong> This was a small four-person pilot evaluating interaction clarity and usability, not clinical or therapeutic wellbeing outcomes, and fine object placement sometimes needed a second attempt. Next, I would test with a larger, more varied group, sharpen placement precision, and expand the object library without cluttering the world.
+        </p>
+      </div>
+    </div>
 
     <details class="research-details">
-      <summary>Research details</summary>
+      <summary>Research details and key references</summary>
       <div class="research-details__body">
         <p><strong>Primary research:</strong> Survey (n = 20) and semi-structured interviews (n = 4); 85% preferred interactive unwinding, 50% cited distraction, boredom or repetition, and 1 of 20 found existing tools very helpful.</p>
         <p><strong>Pilot evaluation:</strong> Guerrilla usability testing on Meta Quest 2 (n = 4, ~25 min each), SUS mean 80.2.</p>
